@@ -1,4 +1,5 @@
 {% assign _pr = all_products[item.product] %}
+{%- capture price_hidden -%}{%- render 'product-price-hidden', product: _pr -%}{%- endcapture -%}
 {% assign sel_or_first_av_var = _pr.selected_or_first_available_variant %}
 
 {%- assign sale_on = false -%}
@@ -37,7 +38,7 @@
     </div>
     {%- endif -%}
     
-    {%- if item.product_item_show_price -%}
+    {%- if price_hidden == blank and item.product_item_show_price -%}
     {%- unless settings.catalogue_mode -%}
     {%- if sale_on -%}
     <div class="tt-price"><span class="new-price">{{ sel_or_first_av_var.price | money }}</span><span class="old-price">{{ sel_or_first_av_var.compare_at_price | money }}</span></div>
@@ -47,9 +48,13 @@
     {%- endunless -%}
     {%- endif -%}
     
-    {%- if item.product_item_show_button -%}
+    {%- if price_hidden == blank and item.product_item_show_button -%}
     <div class="tt-button-box">
       {% if _pr.variants.size == 1 %}
+      {%- capture discontinued_badge -%}{%- render 'product-discontinued-badge', product: _pr -%}{%- endcapture -%}
+      {%- if discontinued_badge != blank -%}
+        {{ discontinued_badge }}
+      {%- else -%}
       <form action="/cart/add" method="post" enctype="multipart/form-data">
         <input type="hidden" name="id" value="{{ sel_or_first_av_var.id }}">
         <button class="tt-btn-addtocart {% if settings.ajax_addtocart %} addtocart-item-js{% endif %}{% unless sel_or_first_av_var.available %} disable{% endunless %}"
@@ -66,6 +71,7 @@
           {% endunless %}
         </button>
       </form>
+      {%- endif -%}
       {% else %}
       <a href="{{ _pr.url }}" class="btn ttbtnmainstyle">{{ item.product_item_button_secondname }}</a>
       {% endif %}

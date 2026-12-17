@@ -718,3 +718,179 @@ body.no-scroll:has([data-native-collection] .aside.column-open) > .modal-filter 
   .collection-native-search-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .collection-native-search-field input { font-size: 1rem; }
 }
+
+[data-native-collection] .tt-row-btn .collection-product-link {
+  text-align: center;
+  display: block;
+  width: 100%;
+  container-type: inline-size;
+}
+
+[data-native-collection] .tt-description .collection-product-link .tt-btn-addtocart.thumbprod-button-bg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  box-sizing: border-box;
+  max-width: 100%;
+  width: fit-content;
+  min-height: 32px;
+  padding: 5px clamp(3px, 4cqi, 8px);
+  white-space: nowrap;
+  line-height: 1.2;
+  font-size: clamp(9px, 7.5cqi, 12px);
+}
+
+[data-native-collection] .tt-description .collection-product-link .tt-btn-addtocart span.icon,
+[data-native-collection] .tt-description .collection-product-link .tt-btn-addtocart span.icon::before {
+  display: inline-flex;
+  font-size: clamp(13px, 10cqi, 16px);
+  top: 0;
+  margin: 0;
+  line-height: 1;
+}
+
+/* Override the theme's 400px minimum only for collection cards. */
+[data-native-collection] .tt-product-listing .tt-product {
+  min-height: 0 !important;
+  padding: 12px;
+}
+
+[data-native-collection] .tt-product-listing:not(.tt-col-one) .tt-product .tt-description {
+  padding-top: 8px;
+}
+
+/* Stretch each card to the tallest product in its row, including after filtering. */
+[data-native-collection] .tt-product-listing > .tt-col-item {
+  display: flex;
+  align-self: stretch;
+}
+
+[data-native-collection] .tt-product-listing > .tt-col-item > .tt-product {
+  width: 100%;
+  min-width: 0;
+  /* The hover handler adds an inline height. */
+  height: auto !important;
+}
+
+/* Keep list rows and the compact six-column layout uniform across rows. */
+[data-native-collection] .tt-product-listing:is(.tt-col-one, .tt-col-six):not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
+}
+
+[data-native-collection] .tt-product-listing.tt-col-six:not([hidden]) {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+[data-native-collection] .tt-product-listing.tt-col-six > .tt-empty-search {
+  grid-column: 1 / -1;
+}
+
+[data-native-collection] .tt-product-listing.tt-col-six > .tt-col-item {
+  max-width: none;
+  padding-inline: 4px;
+  container-type: inline-size;
+}
+
+[data-native-collection] .tt-col-six .tt-product {
+  padding: 6px;
+}
+
+/* Center both images inside the same frame, respecting the theme's 200px limit. */
+[data-native-collection] .tt-product-listing .tt-product .tt-image-box {
+  height: auto !important;
+  flex-shrink: 0;
+}
+
+[data-native-collection] .tt-product-listing .tt-product .tt-img-parent {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  max-height: 200px;
+}
+
+[data-native-collection] .tt-product-listing .tt-img-parent > :is(.tt-img, .tt-img-roll-over) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100% !important;
+}
+
+[data-native-collection] .tt-product-listing .tt-img-parent img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+  object-position: center;
+}
+
+[data-native-collection] .tt-col-six .tt-product .tt-description .tt-title {
+  font-size: clamp(12px, 9cqi, 13px);
+  line-height: 1.3;
+  min-height: 3.9em;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+[data-native-collection] .tt-col-six .tt-product .tt-description .tt-price {
+  margin-top: 4px;
+  gap: 2px 5px;
+  line-height: 1.25;
+  font-size: clamp(12px, 9cqi, 14px);
+}
+
+[data-native-collection] .tt-col-six .tt-product .tt-price > span {
+  font-size: inherit;
+  margin-left: 0;
+  overflow-wrap: anywhere;
+}
+
+[data-native-collection] .tt-col-six .tt-product .tt-price .new-price {
+  font-size: inherit !important;
+}
+
+[data-native-collection] .tt-col-six .tt-product .tt-price .old-price {
+  font-size: 11px;
+}
+
+[data-native-collection] .tt-col-six .tt-description .collection-product-link .tt-btn-addtocart.thumbprod-button-bg {
+  font-size: clamp(9px, 8cqi, 11px);
+  min-height: 28px;
+  padding: 4px 2px;
+  gap: 2px;
+}
+
+[data-native-collection] .tt-col-six .tt-product .tt-image-box .tt-label-location {
+  top: -7px !important;
+  left: -7px !important;
+}
+
+[data-native-collection] .tt-col-six .tt-product .tt-label-discontinued + .tt-image-box .tt-label-location {
+  top: 18px !important;
+}
+
+[data-native-collection] .tt-col-six .tt-product .tt-image-box .tt-label-location .tt-label-sale {
+  font-size: 10px;
+  padding: 4px 6px !important;
+}
+
+[data-native-collection] .tt-col-six .tt-product .tt-image-box .tt-label-location .tt-label-sale::before {
+  width: 10px;
+  height: 10px;
+  margin-right: 3px;
+}
+
+[data-native-collection] .card-title-six,
+[data-native-collection] .tt-product-listing.tt-col-six .card-title-standard {
+  display: none;
+}
+
+[data-native-collection] .tt-product-listing.tt-col-six .card-title-six {
+  display: inline;
+}

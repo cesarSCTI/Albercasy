@@ -1,0 +1,605 @@
+{%- liquid
+  assign s = section.settings
+
+  case s.card_align
+    when 'center'
+      assign card_items = 'center'
+    else
+      assign card_items = 'flex-start'
+  endcase
+
+  case s.icon_stroke
+    when 'thin'
+      assign stroke_w = '1.2'
+    when 'bold'
+      assign stroke_w = '2'
+    else
+      assign stroke_w = '1.6'
+  endcase
+
+  case s.title_font
+    when 'heading'
+      assign title_font = 'var(--font-heading-family, inherit)'
+    when 'body'
+      assign title_font = 'var(--font-body-family, inherit)'
+    else
+      assign title_font = "Georgia, 'Times New Roman', serif"
+  endcase
+
+  if s.card_shadow
+    assign track_pad = '16px'
+  else
+    assign track_pad = '0px'
+  endif
+-%}
+
+<style>
+  #cv-{{ section.id }} {
+    background: {{ s.bg_color }};
+    padding-top: {{ s.padding_top_mobile }}px;
+    padding-bottom: {{ s.padding_bottom_mobile }}px;
+  }
+  #cv-{{ section.id }} *, #cv-{{ section.id }} *::before, #cv-{{ section.id }} *::after { box-sizing: border-box; }
+  #cv-{{ section.id }} .cv__container {
+    max-width: {{ s.container_width }}px;
+    margin: 0 auto;
+    padding: 0 {{ s.padding_side_mobile }}px;
+  }
+
+  /* ---------- Encabezado opcional ---------- */
+  #cv-{{ section.id }} .cv__header {
+    text-align: {{ s.header_align }};
+    margin-bottom: {{ s.header_margin_mobile }}px;
+  }
+  #cv-{{ section.id }} .cv__heading {
+    font-family: var(--font-heading-family, inherit);
+    font-size: {{ s.heading_size_mobile }}px;
+    font-weight: 700;
+    color: {{ s.heading_color }};
+    line-height: 1.15;
+    margin: 0;
+  }
+  #cv-{{ section.id }} .cv__subheading {
+    font-size: {{ s.subheading_size_mobile }}px;
+    color: {{ s.subheading_color }};
+    line-height: 1.5;
+    margin: 12px 0 0;
+  }
+
+  /* ---------- Carrusel / fila ---------- */
+  #cv-{{ section.id }} .cv__track {
+    --per: {{ s.per_view_mobile }};
+    --gap: {{ s.gap_mobile }}px;
+    --pad: {{ track_pad }};
+    position: relative;
+    display: flex;
+    gap: var(--gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scroll-padding: 0 var(--pad);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    list-style: none;
+    margin: calc(var(--pad) * -1);
+    padding: var(--pad);
+  }
+  #cv-{{ section.id }} .cv__track::-webkit-scrollbar { display: none; }
+  #cv-{{ section.id }} .cv__item {
+    flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));
+    scroll-snap-align: start;
+    display: flex;
+  }
+
+  /* ---------- Tarjeta ---------- */
+  #cv-{{ section.id }} .cv__card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: {{ card_items }};
+    text-align: {{ s.card_align }};
+    padding: {{ s.card_padding_mobile }}px;
+    border-radius: {{ s.radius_tl }}px {{ s.radius_tr }}px {{ s.radius_br }}px {{ s.radius_bl }}px;
+    {%- if s.card_min_height_mobile > 0 -%} min-height: {{ s.card_min_height_mobile }}px; {%- endif -%}
+    {%- if s.card_shadow -%} box-shadow: 0 8px 24px rgba(0, 0, 0, .07); {%- endif -%}
+    text-decoration: none;
+    transition: transform .25s ease;
+  }
+  {%- if s.card_hover_lift -%}
+  #cv-{{ section.id }} .cv__card:hover { transform: translateY(-4px); }
+  {%- endif -%}
+  #cv-{{ section.id }} .cv__card--light { background: {{ s.light_bg }}; }
+  #cv-{{ section.id }} .cv__card--dark  { background: {{ s.dark_bg }}; }
+
+  #cv-{{ section.id }} .cv__icon {
+    display: inline-flex;
+    width: {{ s.icon_size_mobile }}px;
+    height: {{ s.icon_size_mobile }}px;
+    margin-bottom: {{ s.icon_gap }}px;
+  }
+  #cv-{{ section.id }} .cv__card--light .cv__icon { color: {{ s.light_icon }}; }
+  #cv-{{ section.id }} .cv__card--dark .cv__icon  { color: {{ s.dark_icon }}; }
+  #cv-{{ section.id }} .cv__icon svg,
+  #cv-{{ section.id }} .cv__icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+  #cv-{{ section.id }} .cv__title {
+    font-family: {{ title_font }};
+    font-size: {{ s.title_size_mobile }}px;
+    font-weight: {{ s.title_weight }};
+    letter-spacing: {{ s.title_spacing }}px;
+    {% if s.title_uppercase %}text-transform: uppercase;{% endif %}
+    line-height: 1.3;
+    margin: 0;
+  }
+  #cv-{{ section.id }} .cv__card--light .cv__title { color: {{ s.light_title }}; }
+  #cv-{{ section.id }} .cv__card--dark .cv__title  { color: {{ s.dark_title }}; }
+
+  #cv-{{ section.id }} .cv__line {
+    display: block;
+    width: {{ s.line_width }}px;
+    height: {{ s.line_height }}px;
+    background: {{ s.line_color }};
+    border-radius: 2px;
+    margin: {{ s.line_gap }}px 0 {{ s.line_gap }}px;
+  }
+
+  #cv-{{ section.id }} .cv__text {
+    font-size: {{ s.text_size_mobile }}px;
+    line-height: 1.6;
+    margin: 0;
+  }
+  #cv-{{ section.id }} .cv__card--light .cv__text { color: {{ s.light_text }}; }
+  #cv-{{ section.id }} .cv__card--dark .cv__text  { color: {{ s.dark_text }}; }
+
+  /* ---------- Navegación ---------- */
+  #cv-{{ section.id }} .cv__nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  #cv-{{ section.id }} .cv__nav[hidden] { display: none; }
+  #cv-{{ section.id }} .cv__dots { display: flex; gap: 8px; align-items: center; }
+  #cv-{{ section.id }} .cv__dot {
+    width: {{ s.dot_size }}px;
+    height: {{ s.dot_size }}px;
+    border-radius: 50%;
+    border: 0;
+    padding: 0;
+    background: {{ s.dot_color }};
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+  }
+  #cv-{{ section.id }} .cv__dot.is-active { background: {{ s.dot_active_color }}; transform: scale(1.15); }
+  #cv-{{ section.id }} .cv__arrow {
+    display: {% if s.show_arrows %}inline-flex{% else %}none{% endif %};
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid {{ s.arrow_border_color }};
+    background: {{ s.arrow_bg_color }};
+    color: {{ s.arrow_color }};
+    cursor: pointer;
+    padding: 0;
+  }
+  #cv-{{ section.id }} .cv__arrow svg { width: 18px; height: 18px; }
+
+  /* ---------- Escritorio ---------- */
+  @media screen and (min-width: 750px) {
+    #cv-{{ section.id }} {
+      padding-top: {{ s.padding_top_desktop }}px;
+      padding-bottom: {{ s.padding_bottom_desktop }}px;
+    }
+    #cv-{{ section.id }} .cv__container { padding: 0 {{ s.padding_side_desktop }}px; }
+    #cv-{{ section.id }} .cv__header { margin-bottom: {{ s.header_margin_desktop }}px; }
+    #cv-{{ section.id }} .cv__heading { font-size: {{ s.heading_size_desktop }}px; }
+    #cv-{{ section.id }} .cv__subheading { font-size: {{ s.subheading_size_desktop }}px; }
+    #cv-{{ section.id }} .cv__track {
+      --per: {{ s.per_view_desktop }};
+      --gap: {{ s.gap_desktop }}px;
+    }
+    #cv-{{ section.id }} .cv__card {
+      padding: {{ s.card_padding_desktop }}px;
+      {%- if s.card_min_height_desktop > 0 -%} min-height: {{ s.card_min_height_desktop }}px; {%- endif -%}
+    }
+    #cv-{{ section.id }} .cv__icon {
+      width: {{ s.icon_size_desktop }}px;
+      height: {{ s.icon_size_desktop }}px;
+    }
+    #cv-{{ section.id }} .cv__title { font-size: {{ s.title_size_desktop }}px; }
+    #cv-{{ section.id }} .cv__text { font-size: {{ s.text_size_desktop }}px; }
+    #cv-{{ section.id }} .cv__nav { margin-top: 32px; }
+  }
+</style>
+
+<section id="cv-{{ section.id }}" class="cv">
+  <div class="cv__container">
+
+    {%- if s.heading != blank or s.subheading != blank -%}
+      <div class="cv__header">
+        {%- if s.heading != blank -%}
+          <h2 class="cv__heading">{{ s.heading | escape | newline_to_br }}</h2>
+        {%- endif -%}
+        {%- if s.subheading != blank -%}
+          <p class="cv__subheading">{{ s.subheading | escape | newline_to_br }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <cc-values-slider data-autoplay="{{ s.autoplay }}" data-speed="{{ s.autoplay_speed }}">
+      <ul class="cv__track" data-track>
+        {%- for block in section.blocks -%}
+          {%- liquid
+            if block.settings.style == 'dark'
+              assign card_class = 'cv__card cv__card--dark'
+            else
+              assign card_class = 'cv__card cv__card--light'
+            endif
+          -%}
+          <li class="cv__item" {{ block.shopify_attributes }}>
+            {%- if block.settings.link != blank -%}
+              <a href="{{ block.settings.link }}" class="{{ card_class }}">
+            {%- else -%}
+              <div class="{{ card_class }}">
+            {%- endif -%}
+
+              {%- if block.settings.icon_image != blank or block.settings.icon != 'none' -%}
+                <span class="cv__icon" aria-hidden="true">
+                  {%- if block.settings.icon_image != blank -%}
+                    {{ block.settings.icon_image | image_url: width: 300 | image_tag: loading: 'lazy', alt: '' }}
+                  {%- else -%}
+                    {%- case block.settings.icon -%}
+                      {%- when 'diamond' -%}
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="{{ stroke_w }}" stroke-linecap="round" stroke-linejoin="round"><path d="M24 3v5M13 6l3 4M35 6l-3 4"/><path d="M15 14h18l7 8-16 20L8 22z"/><path d="M8 22h32"/><path d="M20 14l-3 8 7 20 7-20-3-8"/></svg>
+                      {%- when 'handshake' -%}
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="{{ stroke_w }}" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14l6-3 5 12-6 3z"/><path d="M45 14l-6-3-5 12 6 3z"/><path d="M14 23l9 8a2.5 2.5 0 0 0 3.5-3.5"/><path d="M19 27l6 5a2.5 2.5 0 0 0 3.5-3.5"/><path d="M23 31l3.5 3a2.5 2.5 0 0 0 3.5-3.5l-1-1"/><path d="M34 23l-3 2"/><path d="M11 13l6-2 6 1-6 5a2.5 2.5 0 0 0 3.5 3.5l5-3 8.5 8a2.5 2.5 0 0 1-3.5 3.5"/><path d="M37 12l-5-1-4 1"/></svg>
+                      {%- when 'certificate' -%}
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="{{ stroke_w }}" stroke-linecap="round" stroke-linejoin="round"><path d="M27 38H9a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h22a2 2 0 0 1 2 2v17"/><path d="M12 11h4M19 11h9M12 17h4M19 17h9M12 23h4M19 23h4"/><circle cx="35" cy="31" r="7"/><path d="M32 31l2 2 4-4"/><path d="M31 37.5L29 45l6-3 6 3-2-7.5"/></svg>
+                      {%- when 'shield' -%}
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="{{ stroke_w }}" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4l16 6v12c0 10-6.8 17.8-16 22-9.2-4.2-16-12-16-22V10z"/><path d="M17 23.5l5 5 9-10"/></svg>
+                      {%- when 'star' -%}
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="{{ stroke_w }}" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l5.9 12 13.1 1.9-9.5 9.3 2.2 13.1L24 35.1l-11.7 6.2 2.2-13.1L5 18.9 18.1 17z"/></svg>
+                      {%- when 'check' -%}
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="{{ stroke_w }}" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="19"/><path d="M15 24.5l6 6 12-13"/></svg>
+                    {%- endcase -%}
+                  {%- endif -%}
+                </span>
+              {%- endif -%}
+
+              {%- if block.settings.title != blank -%}
+                <h3 class="cv__title">{{ block.settings.title | escape | newline_to_br }}</h3>
+              {%- endif -%}
+
+              {%- if s.show_line -%}<span class="cv__line" aria-hidden="true"></span>{%- endif -%}
+
+              {%- if block.settings.text != blank -%}
+                <p class="cv__text">{{ block.settings.text | escape | newline_to_br }}</p>
+              {%- endif -%}
+
+            {%- if block.settings.link != blank -%}
+              </a>
+            {%- else -%}
+              </div>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      <div class="cv__nav" data-nav hidden>
+        <button type="button" class="cv__arrow" data-prev aria-label="Anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        {%- if s.show_dots -%}<div class="cv__dots" data-dots></div>{%- endif -%}
+        <button type="button" class="cv__arrow" data-next aria-label="Siguiente">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </cc-values-slider>
+
+  </div>
+</section>
+
+<script>
+  if (!customElements.get('cc-values-slider')) {
+    customElements.define('cc-values-slider', class extends HTMLElement {
+      connectedCallback() {
+        this.track = this.querySelector('[data-track]');
+        this.nav = this.querySelector('[data-nav]');
+        this.dotsWrap = this.querySelector('[data-dots]');
+        this.prevBtn = this.querySelector('[data-prev]');
+        this.nextBtn = this.querySelector('[data-next]');
+        if (!this.track) return;
+
+        this.cards = Array.from(this.track.children);
+        this.reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        this.autoplay = this.dataset.autoplay === 'true' && !this.reduceMotion;
+        this.speed = (parseInt(this.dataset.speed, 10) || 5) * 1000;
+
+        this.onScroll = () => {
+          cancelAnimationFrame(this.raf);
+          this.raf = requestAnimationFrame(() => this.updateDots());
+        };
+        this.onResize = () => this.build();
+        this.onPrev = () => { this.goTo(this.current() - 1); this.restart(); };
+        this.onNext = () => { this.goTo(this.current() + 1); this.restart(); };
+        this.onEnter = () => this.stop();
+        this.onLeave = () => this.start();
+        this.onBlockSelect = (e) => {
+          const i = this.cards.indexOf(e.target);
+          if (i > -1) { this.stop(); this.scrollToCard(e.target); }
+        };
+
+        this.track.addEventListener('scroll', this.onScroll, { passive: true });
+        window.addEventListener('resize', this.onResize);
+        if (this.prevBtn) this.prevBtn.addEventListener('click', this.onPrev);
+        if (this.nextBtn) this.nextBtn.addEventListener('click', this.onNext);
+        this.addEventListener('mouseenter', this.onEnter);
+        this.addEventListener('mouseleave', this.onLeave);
+        this.addEventListener('touchstart', this.onEnter, { passive: true });
+        document.addEventListener('shopify:block:select', this.onBlockSelect);
+
+        this.build();
+        this.start();
+      }
+
+      disconnectedCallback() {
+        this.stop();
+        window.removeEventListener('resize', this.onResize);
+        document.removeEventListener('shopify:block:select', this.onBlockSelect);
+      }
+
+      styles() { return getComputedStyle(this.track); }
+
+      perView() {
+        const v = parseFloat(this.styles().getPropertyValue('--per'));
+        return v > 0 ? Math.round(v) : 1;
+      }
+
+      pages() { return Math.max(1, Math.ceil(this.cards.length / this.perView())); }
+
+      pageWidth() {
+        const gap = parseFloat(this.styles().columnGap) || 0;
+        return (this.cards[0].offsetWidth + gap) * this.perView();
+      }
+
+      scrollToCard(card) {
+        const pad = parseFloat(this.styles().paddingLeft) || 0;
+        this.track.scrollTo({ left: card.offsetLeft - pad });
+      }
+
+      current() {
+        if (!this.cards.length) return 0;
+        const max = this.track.scrollWidth - this.track.clientWidth;
+        if (max <= 0) return 0;
+        if (this.track.scrollLeft >= max - 2) return this.pages() - 1;
+        return Math.round(this.track.scrollLeft / this.pageWidth());
+      }
+
+      goTo(page) {
+        const total = this.pages();
+        if (page >= total) page = 0;
+        if (page < 0) page = total - 1;
+        const index = Math.min(page * this.perView(), this.cards.length - 1);
+        const card = this.cards[index];
+        if (card) this.scrollToCard(card);
+      }
+
+      build() {
+        const total = this.pages();
+        if (this.nav) this.nav.hidden = total <= 1;
+        if (!this.dotsWrap) return;
+        this.dotsWrap.innerHTML = '';
+        for (let i = 0; i < total; i++) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'cv__dot';
+          b.setAttribute('aria-label', 'Ir al grupo ' + (i + 1));
+          b.addEventListener('click', () => { this.goTo(i); this.restart(); });
+          this.dotsWrap.appendChild(b);
+        }
+        this.updateDots();
+      }
+
+      updateDots() {
+        if (!this.dotsWrap) return;
+        const c = this.current();
+        Array.from(this.dotsWrap.children).forEach((d, i) => d.classList.toggle('is-active', i === c));
+      }
+
+      start() {
+        if (!this.autoplay || this.pages() <= 1) return;
+        this.stop();
+        this.timer = setInterval(() => this.goTo(this.current() + 1), this.speed);
+      }
+      stop() { clearInterval(this.timer); }
+      restart() { this.stop(); this.start(); }
+    });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Valores / Tarjetas",
+  "tag": "div",
+  "class": "section-valores-tarjetas",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "header", "content": "Diseño general" },
+    { "type": "color", "id": "bg_color", "label": "Color de fondo de la sección", "default": "#ffffff" },
+    { "type": "range", "id": "container_width", "label": "Ancho máximo del contenido", "min": 800, "max": 1600, "step": 20, "unit": "px", "default": 1400 },
+
+    { "type": "header", "content": "Espaciado de la sección" },
+    { "type": "range", "id": "padding_top_desktop", "label": "Padding superior (escritorio)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom_desktop", "label": "Padding inferior (escritorio)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_side_desktop", "label": "Padding lateral (escritorio)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Padding superior (móvil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Padding inferior (móvil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_side_mobile", "label": "Padding lateral (móvil)", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 16 },
+
+    { "type": "header", "content": "Encabezado (opcional)" },
+    { "type": "textarea", "id": "heading", "label": "Título de la sección", "info": "Déjalo vacío si no quieres título, como en tu referencia." },
+    { "type": "textarea", "id": "subheading", "label": "Subtítulo" },
+    { "type": "select", "id": "header_align", "label": "Alineación", "default": "center",
+      "options": [
+        { "value": "left", "label": "Izquierda" },
+        { "value": "center", "label": "Centro" }
+      ]
+    },
+    { "type": "range", "id": "heading_size_desktop", "label": "Tamaño del título (escritorio)", "min": 20, "max": 72, "step": 1, "unit": "px", "default": 44 },
+    { "type": "range", "id": "heading_size_mobile", "label": "Tamaño del título (móvil)", "min": 16, "max": 48, "step": 1, "unit": "px", "default": 30 },
+    { "type": "color", "id": "heading_color", "label": "Color del título", "default": "#1a1a1a" },
+    { "type": "range", "id": "subheading_size_desktop", "label": "Tamaño del subtítulo (escritorio)", "min": 12, "max": 28, "step": 1, "unit": "px", "default": 18 },
+    { "type": "range", "id": "subheading_size_mobile", "label": "Tamaño del subtítulo (móvil)", "min": 12, "max": 22, "step": 1, "unit": "px", "default": 15 },
+    { "type": "color", "id": "subheading_color", "label": "Color del subtítulo", "default": "#555555" },
+    { "type": "range", "id": "header_margin_desktop", "label": "Espacio bajo el encabezado (escritorio)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "header_margin_mobile", "label": "Espacio bajo el encabezado (móvil)", "min": 0, "max": 60, "step": 4, "unit": "px", "default": 24 },
+
+    { "type": "header", "content": "Distribución" },
+    { "type": "select", "id": "per_view_desktop", "label": "Tarjetas visibles (escritorio)", "default": "4",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ]
+    },
+    { "type": "select", "id": "per_view_mobile", "label": "Tarjetas visibles (móvil)", "default": "1",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ]
+    },
+    { "type": "range", "id": "gap_desktop", "label": "Separación entre tarjetas (escritorio)", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 24 },
+    { "type": "range", "id": "gap_mobile", "label": "Separación entre tarjetas (móvil)", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 12 },
+
+    { "type": "header", "content": "Forma de las tarjetas" },
+    { "type": "range", "id": "radius_tl", "label": "Redondeo superior izquierdo", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 56 },
+    { "type": "range", "id": "radius_tr", "label": "Redondeo superior derecho", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 12 },
+    { "type": "range", "id": "radius_br", "label": "Redondeo inferior derecho", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 56 },
+    { "type": "range", "id": "radius_bl", "label": "Redondeo inferior izquierdo", "min": 0, "max": 100, "step": 2, "unit": "px", "default": 0 },
+    { "type": "range", "id": "card_padding_desktop", "label": "Padding interno (escritorio)", "min": 16, "max": 80, "step": 2, "unit": "px", "default": 56 },
+    { "type": "range", "id": "card_padding_mobile", "label": "Padding interno (móvil)", "min": 16, "max": 60, "step": 2, "unit": "px", "default": 36 },
+    { "type": "range", "id": "card_min_height_desktop", "label": "Alto mínimo (escritorio)", "info": "0 = automático", "min": 0, "max": 700, "step": 10, "unit": "px", "default": 0 },
+    { "type": "range", "id": "card_min_height_mobile", "label": "Alto mínimo (móvil)", "info": "0 = automático", "min": 0, "max": 600, "step": 10, "unit": "px", "default": 0 },
+    { "type": "select", "id": "card_align", "label": "Alineación del contenido", "default": "left",
+      "options": [
+        { "value": "left", "label": "Izquierda" },
+        { "value": "center", "label": "Centro" }
+      ]
+    },
+    { "type": "checkbox", "id": "card_shadow", "label": "Sombra suave", "default": true },
+    { "type": "checkbox", "id": "card_hover_lift", "label": "Elevar al pasar el mouse", "default": false },
+
+    { "type": "header", "content": "Estilo claro" },
+    { "type": "color", "id": "light_bg", "label": "Fondo", "default": "#f6f3ee" },
+    { "type": "color", "id": "light_icon", "label": "Ícono", "default": "#c9a961" },
+    { "type": "color", "id": "light_title", "label": "Título", "default": "#1a1a1a" },
+    { "type": "color", "id": "light_text", "label": "Texto", "default": "#333333" },
+
+    { "type": "header", "content": "Estilo oscuro" },
+    { "type": "color", "id": "dark_bg", "label": "Fondo", "default": "#1c1c1c" },
+    { "type": "color", "id": "dark_icon", "label": "Ícono", "default": "#c9a961" },
+    { "type": "color", "id": "dark_title", "label": "Título", "default": "#ffffff" },
+    { "type": "color", "id": "dark_text", "label": "Texto", "default": "#e6e6e6" },
+
+    { "type": "header", "content": "Íconos" },
+    { "type": "range", "id": "icon_size_desktop", "label": "Tamaño (escritorio)", "min": 32, "max": 120, "step": 2, "unit": "px", "default": 76 },
+    { "type": "range", "id": "icon_size_mobile", "label": "Tamaño (móvil)", "min": 32, "max": 100, "step": 2, "unit": "px", "default": 60 },
+    { "type": "select", "id": "icon_stroke", "label": "Grosor de línea", "default": "normal",
+      "options": [
+        { "value": "thin", "label": "Delgado" },
+        { "value": "normal", "label": "Normal" },
+        { "value": "bold", "label": "Grueso" }
+      ]
+    },
+    { "type": "range", "id": "icon_gap", "label": "Espacio bajo el ícono", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 28 },
+
+    { "type": "header", "content": "Títulos de tarjeta" },
+    { "type": "select", "id": "title_font", "label": "Fuente", "default": "heading",
+      "options": [
+        { "value": "heading", "label": "Fuente de títulos del tema" },
+        { "value": "body", "label": "Fuente de texto del tema" },
+        { "value": "serif", "label": "Serif clásica" }
+      ]
+    },
+    { "type": "select", "id": "title_weight", "label": "Grosor", "default": "400",
+      "options": [
+        { "value": "300", "label": "Ligero" },
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medio" },
+        { "value": "600", "label": "Semi negrita" },
+        { "value": "700", "label": "Negrita" }
+      ]
+    },
+    { "type": "range", "id": "title_size_desktop", "label": "Tamaño (escritorio)", "min": 14, "max": 36, "step": 1, "unit": "px", "default": 24 },
+    { "type": "range", "id": "title_size_mobile", "label": "Tamaño (móvil)", "min": 14, "max": 30, "step": 1, "unit": "px", "default": 20 },
+    { "type": "range", "id": "title_spacing", "label": "Espaciado entre letras", "min": 0, "max": 10, "step": 1, "unit": "px", "default": 4 },
+    { "type": "checkbox", "id": "title_uppercase", "label": "Mayúsculas", "default": true },
+
+    { "type": "header", "content": "Línea decorativa" },
+    { "type": "checkbox", "id": "show_line", "label": "Mostrar línea", "default": true },
+    { "type": "color", "id": "line_color", "label": "Color", "default": "#c9a961" },
+    { "type": "range", "id": "line_width", "label": "Ancho", "min": 20, "max": 160, "step": 4, "unit": "px", "default": 52 },
+    { "type": "range", "id": "line_height", "label": "Grosor", "min": 1, "max": 6, "step": 1, "unit": "px", "default": 2 },
+    { "type": "range", "id": "line_gap", "label": "Espacio arriba y abajo", "min": 4, "max": 48, "step": 2, "unit": "px", "default": 24 },
+
+    { "type": "header", "content": "Texto de tarjeta" },
+    { "type": "range", "id": "text_size_desktop", "label": "Tamaño (escritorio)", "min": 12, "max": 24, "step": 1, "unit": "px", "default": 18 },
+    { "type": "range", "id": "text_size_mobile", "label": "Tamaño (móvil)", "min": 12, "max": 20, "step": 1, "unit": "px", "default": 15 },
+
+    { "type": "header", "content": "Carrusel" },
+    { "type": "checkbox", "id": "show_dots", "label": "Mostrar puntos", "default": true },
+    { "type": "checkbox", "id": "show_arrows", "label": "Mostrar flechas", "default": true },
+    { "type": "range", "id": "dot_size", "label": "Tamaño de los puntos", "min": 6, "max": 16, "step": 1, "unit": "px", "default": 10 },
+    { "type": "color", "id": "dot_color", "label": "Color de puntos", "default": "#d9d9e3" },
+    { "type": "color", "id": "dot_active_color", "label": "Color del punto activo", "default": "#c9a961" },
+    { "type": "color", "id": "arrow_color", "label": "Color de la flecha", "default": "#1a1a1a" },
+    { "type": "color", "id": "arrow_bg_color", "label": "Fondo de la flecha", "default": "#ffffff" },
+    { "type": "color", "id": "arrow_border_color", "label": "Borde de la flecha", "default": "#c9a961" },
+    { "type": "checkbox", "id": "autoplay", "label": "Avance automático", "default": false },
+    { "type": "range", "id": "autoplay_speed", "label": "Velocidad del avance automático", "min": 2, "max": 10, "step": 1, "unit": "s", "default": 5 }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Tarjeta",
+      "settings": [
+        { "type": "select", "id": "style", "label": "Estilo", "default": "light",
+          "options": [
+            { "value": "light", "label": "Claro" },
+            { "value": "dark", "label": "Oscuro" }
+          ]
+        },
+        { "type": "select", "id": "icon", "label": "Ícono", "default": "diamond",
+          "options": [
+            { "value": "diamond", "label": "Diamante" },
+            { "value": "handshake", "label": "Apretón de manos" },
+            { "value": "certificate", "label": "Certificado" },
+            { "value": "shield", "label": "Escudo" },
+            { "value": "star", "label": "Estrella" },
+            { "value": "check", "label": "Palomita" },
+            { "value": "none", "label": "Sin ícono" }
+          ]
+        },
+        { "type": "image_picker", "id": "icon_image", "label": "Ícono personalizado (opcional)", "info": "Si subes una imagen (PNG o SVG), reemplaza al ícono de la lista." },
+        { "type": "textarea", "id": "title", "label": "Título", "default": "Título" },
+        { "type": "textarea", "id": "text", "label": "Texto", "default": "Descripción de la tarjeta." },
+        { "type": "url", "id": "link", "label": "Link (opcional)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Valores / Tarjetas",
+      "blocks": [
+        { "type": "card", "settings": { "style": "light", "icon": "diamond", "title": "Excelencia", "text": "Todos nuestros productos y servicios están enfocados en ofrecerte la más alta calidad, con soluciones personalizadas para tu proyecto." } },
+        { "type": "card", "settings": { "style": "dark", "icon": "handshake", "title": "Asesoría especializada", "text": "Nuestros asesores con más de 35 años de experiencia te brindan acompañamiento experto en todas las etapas de tu proyecto." } },
+        { "type": "card", "settings": { "style": "light", "icon": "certificate", "title": "Certificación", "text": "Trabajamos con marcas y fabricantes certificados, lo que garantiza que nuestros productos cumplen con los estándares más rigurosos de la industria." } },
+        { "type": "card", "settings": { "style": "dark", "icon": "shield", "title": "Garantía", "text": "Respaldamos plenamente nuestros productos y servicios con garantías sólidas. Nos aseguramos de que tus equipos, proyectos e inversión estén protegidos." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

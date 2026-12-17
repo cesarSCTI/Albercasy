@@ -3165,7 +3165,17 @@ $.fn.initRevolution = function(){
         }
 
         $.extend(set_rev_obj, rev_obj, rev_settings_obj, rev_screen_obj);
-
+        
+        $sliderInit.find('img[data-lazyload-mobile]').each(function() {
+          var $img = $(this);
+          $img.attr('data-lazyload', bp <= 768 ? $img.attr('data-lazyload-mobile') : $img.attr('data-lazyload-desktop'));
+        });
+        $sliderInit.find('.tp-caption[data-x-mobile]').each(function() {
+          var $c = $(this), s = bp <= 768 ? 'mobile' : 'desktop';
+          $c.attr('data-x', $c.attr('data-x-' + s));
+          $c.attr('data-hoffset', $c.attr('data-hoffset-' + s));
+          $c.attr('data-voffset', $c.attr('data-voffset-' + s));
+        });
         $($sliderInit).show().revolution(set_rev_obj);
 
         $(options.functions).each(function() {
@@ -3214,7 +3224,9 @@ $.fn.initRevolution = function(){
   var delay = this.data('speed'),
       fullscreen = this.attr('data-fullscreen') == 'false' ? false : 768,
       width = this.attr('data-width'),
-      height = this.attr('data-height');
+      height = this.attr('data-height'),
+      width_m = this.attr('data-width-mobile'),
+      height_m = this.attr('data-height-mobile');
 
   if(this.hasClass('revolution-default')) {
     this.resizeRevolution(
@@ -3236,7 +3248,8 @@ $.fn.initRevolution = function(){
       [
         {
           bp: [0, 768],
-          startheight: height || 1200
+          startwidth: width_m || width || 1920,
+          startheight: height_m || height || 1200
         }
       ],
       delay
@@ -3261,7 +3274,8 @@ $.fn.initRevolution = function(){
       [
         {
           bp: [0, 768],
-          startheight: height || 1200
+          startwidth: width_m || width || 1920,
+          startheight: height_m || height || 1200
         },
         {
           bp: [0, 1025],

@@ -1,4 +1,6 @@
-{%- if product.available and settings.satc_show -%}
+{%- capture price_hidden -%}{%- render 'product-price-hidden', product: product -%}{%- endcapture -%}
+{%- capture discontinued_badge -%}{%- render 'product-discontinued-badge', product: product -%}{%- endcapture -%}
+{%- if price_hidden == blank and discontinued_badge == blank and product.available and settings.satc_show -%}
 <div class="tt-fixed-product-wrapper" style="display: none;">
   <div class="container">
     <div class="row justify-content-center">

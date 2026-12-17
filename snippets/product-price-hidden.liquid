@@ -1,0 +1,7 @@
+{%- for tag in product.tags -%}
+  {%- assign normalized_tag = tag | strip | downcase -%}
+  {%- if normalized_tag == 'ocultar precio' -%}
+    true
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}

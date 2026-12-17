@@ -1,3 +1,15 @@
+<style>
+  .tt-col-list .col-sm-15 {
+    position: relative;
+    min-height: 1px;
+    padding-right: 15px;
+    padding-left: 15px;
+    flex: 0 0 20%;
+    max-width: 20%;
+    width: 20%;
+  }
+</style>
+
 {%- assign grid = section_block.grid -%}
 {%- assign widget = section_block.widget -%}
 
@@ -6,6 +18,8 @@
 {%- assign img_url = '200x' -%}
 {%- when '3' -%}
 {%- assign img_url = '300x' -%}
+{%- when '15' -%}
+{%- assign img_url = '250x' -%}
 {%- else -%}
 {%- assign img_url = '400x' -%}
 {%- endcase -%}
@@ -74,7 +88,7 @@
       <div class="row tt-col-list">
         {%- for child_level_2 in level_2.links -%}
         <div class="col-sm-{{ grid }}">
-          <a href="{{ child_level_2.url }}" class="tt-title-submenu">
+          <a href="{{ child_level_2.url }}" class="tt-title-submenu" id="{{ child_level_2.url | replace: '/', '' }}">
             {{ child_level_2.title }}
             
             {%- assign image = 'image' | append: forloop.index -%}
@@ -149,6 +163,7 @@
         {%- for product in collection.products limit:collection_limit -%}
         {%- assign product_meta = product.metafields.description -%}
         {%- comment -%} Price to show. {%- endcomment -%}
+        {%- capture price_hidden -%}{%- render 'product-price-hidden', product: product -%}{%- endcapture -%}
         {%- assign sale_on = false -%}
         {%- assign shownewicon = false -%}
         {%- if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price -%}
@@ -179,7 +194,7 @@
               <span class="tt-label-location">
                 {%- if product_meta.icon_new != 'disable' -%}{%- if date_difference < date_limit or product_meta.icon_new == 'always' -%}<span class="tt-label-new">{{ 'products.general.new' | t }}</span>{%- assign shownewicon = true -%}{%- endif -%}{%- endif -%}
 
-                {%- if sale_on and product_meta.icon_sale != 'disable' -%}
+                {%- if price_hidden == blank and sale_on and product_meta.icon_sale != 'disable' -%}
                 {%- assign mc = product.selected_or_first_available_variant.compare_at_price | money_without_currency | replace: ',', '' -%}
                 {%- assign mo = product.selected_or_first_available_variant.price | money_without_currency | replace: ',', '' -%}        
                 {%- assign percent = mc | minus: mo | times: 100.0 | divided_by: mc | round | append: '%' -%}
@@ -195,6 +210,7 @@
             </div>
             <div class="tt-description">
               <h2 class="tt-title">{{ product.title }}</h2>
+              {%- if price_hidden == blank -%}
               <div class="tt-price">
                 {%- if sale_on -%}
                 <div class="tt-price"><span class="new-price">{{ product.selected_or_first_available_variant.price | money }}</span><span class="old-price">{{ product.selected_or_first_available_variant.compare_at_price | money }}</span></div>
@@ -202,6 +218,7 @@
                 <div class="tt-price">{{ product.selected_or_first_available_variant.price | money }}</div>
                 {%- endif -%}
               </div>
+              {%- endif -%}
             </div>
           </a>
         </div>

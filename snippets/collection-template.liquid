@@ -28,7 +28,6 @@
           </div>
 
           {% if native_collection %}
-            {% render 'collection-native-search', section: section %}
             <span class="collection-native-announcement" data-collection-announcement role="status"></span>
             <span data-result-count="{{ paginate.items }}" data-collection-total="{{ paginate.items }} {{ 'collections.toolbar.items' | t | escape }}" hidden></span>
           {% endif %}

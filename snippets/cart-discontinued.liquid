@@ -1,0 +1,11 @@
+{%- for line in cart.items -%}
+  {%- capture badge -%}{%- render 'product-discontinued-badge', product: line.product -%}{%- endcapture -%}
+  {%- capture price_hidden -%}{%- render 'product-price-hidden', product: line.product -%}{%- endcapture -%}
+  {%- if price_hidden != blank -%}
+    Retira los productos no disponibles para compra del carrito para continuar.
+    {%- break -%}
+  {%- elsif badge != blank -%}
+    Retira los productos descontinuados del carrito para continuar.
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}

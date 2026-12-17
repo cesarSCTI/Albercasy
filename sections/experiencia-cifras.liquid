@@ -1,0 +1,392 @@
+{%- liquid
+  assign s = section.settings
+  assign cols = s.columns_desktop | plus: 0
+
+  case s.title_font
+    when 'heading'
+      assign title_font = 'var(--font-heading-family, inherit)'
+    when 'body'
+      assign title_font = 'var(--font-body-family, inherit)'
+    else
+      assign title_font = "Georgia, 'Times New Roman', serif"
+  endcase
+
+  case s.number_font
+    when 'heading'
+      assign number_font = 'var(--font-heading-family, inherit)'
+    when 'body'
+      assign number_font = 'var(--font-body-family, inherit)'
+    else
+      assign number_font = "Georgia, 'Times New Roman', serif"
+  endcase
+-%}
+
+<style>
+  #cs-{{ section.id }} {
+    background: {{ s.bg_color }};
+    padding-top: {{ s.padding_top_mobile }}px;
+    padding-bottom: {{ s.padding_bottom_mobile }}px;
+  }
+  #cs-{{ section.id }} *, #cs-{{ section.id }} *::before, #cs-{{ section.id }} *::after { box-sizing: border-box; }
+  #cs-{{ section.id }} .cs__container {
+    max-width: {{ s.container_width }}px;
+    margin: 0 auto;
+    padding: 0 {{ s.padding_side_mobile }}px;
+  }
+
+  /* ---------- Encabezado ---------- */
+  #cs-{{ section.id }} .cs__header {
+    text-align: {{ s.header_align_mobile }};
+    margin-bottom: {{ s.header_margin_mobile }}px;
+  }
+  #cs-{{ section.id }} .cs__title {
+    font-family: {{ title_font }};
+    font-size: {{ s.title_size_mobile }}px;
+    font-weight: {{ s.title_weight }};
+    color: {{ s.title_color }};
+    line-height: 1.15;
+    margin: 0;
+    max-width: {{ s.title_max_width }}px;
+    {%- if s.header_align_mobile == 'center' -%} margin-left: auto; margin-right: auto; {%- endif -%}
+  }
+  #cs-{{ section.id }} .cs__line {
+    display: block;
+    width: {{ s.line_width }}px;
+    height: {{ s.line_height }}px;
+    background: {{ s.line_color }};
+    border-radius: 2px;
+    margin-top: {{ s.line_gap }}px;
+    {%- if s.header_align_mobile == 'center' -%} margin-left: auto; margin-right: auto; {%- endif -%}
+  }
+
+  /* ---------- Cifras (móvil) ---------- */
+  #cs-{{ section.id }} .cs__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  #cs-{{ section.id }} .cs__item {
+    display: flex;
+    align-items: center;
+    gap: {{ s.item_gap_mobile }}px;
+    padding: {{ s.row_padding_mobile }}px 0;
+    {%- if s.show_row_dividers -%} border-bottom: 1px solid {{ s.row_divider_color }}; {%- endif -%}
+  }
+  {%- unless s.show_last_row_divider -%}
+  #cs-{{ section.id }} .cs__item:last-child { border-bottom: 0; }
+  {%- endunless -%}
+  #cs-{{ section.id }} .cs__number {
+    font-family: {{ number_font }};
+    font-size: {{ s.number_size_mobile }}px;
+    font-weight: {{ s.number_weight }};
+    color: {{ s.number_color }};
+    line-height: 1;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    flex: 0 0 auto;
+    {%- if s.number_min_width_mobile > 0 -%} min-width: {{ s.number_min_width_mobile }}px; {%- endif -%}
+  }
+  #cs-{{ section.id }} .cs__divider {
+    {%- if s.show_vertical_divider -%}
+    display: block;
+    {%- else -%}
+    display: none;
+    {%- endif -%}
+    flex: 0 0 1px;
+    width: 1px;
+    align-self: stretch;
+    margin: 6px 0;
+    background: {{ s.vertical_divider_color }};
+  }
+  #cs-{{ section.id }} .cs__text {
+    font-size: {{ s.text_size_mobile }}px;
+    color: {{ s.text_color }};
+    line-height: 1.35;
+    margin: 0;
+    max-width: {{ s.text_max_width_mobile }}px;
+  }
+
+  /* ---------- Escritorio ---------- */
+  @media screen and (min-width: 750px) {
+    #cs-{{ section.id }} {
+      padding-top: {{ s.padding_top_desktop }}px;
+      padding-bottom: {{ s.padding_bottom_desktop }}px;
+    }
+    #cs-{{ section.id }} .cs__container { padding: 0 {{ s.padding_side_desktop }}px; }
+    #cs-{{ section.id }} .cs__header {
+      text-align: {{ s.header_align_desktop }};
+      margin-bottom: {{ s.header_margin_desktop }}px;
+    }
+    #cs-{{ section.id }} .cs__title {
+      font-size: {{ s.title_size_desktop }}px;
+      {%- if s.header_align_desktop == 'center' -%}
+      margin-left: auto; margin-right: auto;
+      {%- else -%}
+      margin-left: 0; margin-right: 0;
+      {%- endif -%}
+    }
+    #cs-{{ section.id }} .cs__line {
+      {%- if s.header_align_desktop == 'center' -%}
+      margin-left: auto; margin-right: auto;
+      {%- else -%}
+      margin-left: 0; margin-right: 0;
+      {%- endif -%}
+    }
+    #cs-{{ section.id }} .cs__grid {
+      grid-template-columns: repeat({{ cols }}, 1fr);
+      row-gap: 40px;
+    }
+    #cs-{{ section.id }} .cs__item {
+      flex-direction: column;
+      align-items: {% if s.item_align_desktop == 'center' %}center{% else %}flex-start{% endif %};
+      text-align: {{ s.item_align_desktop }};
+      gap: {{ s.number_text_gap_desktop }}px;
+      padding: 0 {{ s.column_padding_desktop }}px;
+      border-bottom: 0;
+    }
+    {%- if s.show_column_dividers -%}
+    #cs-{{ section.id }} .cs__item:not(:nth-child({{ cols }}n+1)) {
+      border-left: 1px solid {{ s.vertical_divider_color }};
+    }
+    {%- endif -%}
+    #cs-{{ section.id }} .cs__divider { display: none; }
+    #cs-{{ section.id }} .cs__number { font-size: {{ s.number_size_desktop }}px; min-width: 0; }
+    #cs-{{ section.id }} .cs__text {
+      font-size: {{ s.text_size_desktop }}px;
+      max-width: {{ s.text_max_width_desktop }}px;
+    }
+  }
+</style>
+
+<section id="cs-{{ section.id }}" class="cs">
+  <div class="cs__container">
+
+    {%- if s.title != blank or s.show_line -%}
+      <div class="cs__header">
+        {%- if s.title != blank -%}
+          <{{ s.heading_tag }} class="cs__title">{{ s.title | escape | newline_to_br }}</{{ s.heading_tag }}>
+        {%- endif -%}
+        {%- if s.show_line -%}<span class="cs__line" aria-hidden="true"></span>{%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <ul class="cs__grid">
+      {%- for block in section.blocks -%}
+        <li class="cs__item" {{ block.shopify_attributes }}>
+          <span class="cs__number">
+            {%- if block.settings.prefix != blank -%}{{ block.settings.prefix | escape }}{%- endif -%}
+            <cc-count-up data-animate="{{ s.count_up }}" data-duration="{{ s.count_up_duration }}">{{ block.settings.number | escape }}</cc-count-up>
+            {%- if block.settings.suffix != blank -%}{{ block.settings.suffix | escape }}{%- endif -%}
+          </span>
+          <span class="cs__divider" aria-hidden="true"></span>
+          {%- if block.settings.text != blank -%}
+            <p class="cs__text">{{ block.settings.text | escape | newline_to_br }}</p>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+
+  </div>
+</section>
+
+<script>
+  if (!customElements.get('cc-count-up')) {
+    customElements.define('cc-count-up', class extends HTMLElement {
+      connectedCallback() {
+        if (this.dataset.animate !== 'true') return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!('IntersectionObserver' in window)) return;
+
+        this.raw = this.textContent.trim();
+        const sepMatch = this.raw.match(/\D/);
+        this.sep = sepMatch ? sepMatch[0] : '';
+        this.target = parseInt(this.raw.replace(/\D/g, ''), 10);
+        if (isNaN(this.target)) return;
+
+        this.duration = parseInt(this.dataset.duration, 10) || 1800;
+        this.textContent = this.format(0);
+
+        this.io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              this.run();
+              this.io.disconnect();
+            }
+          });
+        }, { threshold: 0.4 });
+        this.io.observe(this);
+      }
+
+      disconnectedCallback() {
+        if (this.io) this.io.disconnect();
+        cancelAnimationFrame(this.raf);
+      }
+
+      format(n) {
+        const str = String(n);
+        return this.sep ? str.replace(/\B(?=(\d{3})+(?!\d))/g, this.sep) : str;
+      }
+
+      run() {
+        const start = performance.now();
+        const step = (now) => {
+          const p = Math.min((now - start) / this.duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          this.textContent = this.format(Math.round(this.target * eased));
+          if (p < 1) {
+            this.raf = requestAnimationFrame(step);
+          } else {
+            this.textContent = this.raw;
+          }
+        };
+        this.raf = requestAnimationFrame(step);
+      }
+    });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Experiencia / Cifras",
+  "tag": "div",
+  "class": "section-experiencia-cifras",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "header", "content": "Diseño general" },
+    { "type": "color", "id": "bg_color", "label": "Color de fondo", "default": "#ffffff" },
+    { "type": "range", "id": "container_width", "label": "Ancho máximo del contenido", "min": 800, "max": 1600, "step": 20, "unit": "px", "default": 1200 },
+
+    { "type": "header", "content": "Espaciado de la sección" },
+    { "type": "range", "id": "padding_top_desktop", "label": "Padding superior (escritorio)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom_desktop", "label": "Padding inferior (escritorio)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_side_desktop", "label": "Padding lateral (escritorio)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Padding superior (móvil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Padding inferior (móvil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_side_mobile", "label": "Padding lateral (móvil)", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 16 },
+
+    { "type": "header", "content": "Encabezado" },
+    { "type": "textarea", "id": "title", "label": "Título", "info": "Usa Enter para hacer salto de línea.", "default": "Experiencia que respalda tu proyecto" },
+    { "type": "select", "id": "heading_tag", "label": "Etiqueta HTML (SEO)", "default": "h2",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ]
+    },
+    { "type": "select", "id": "title_font", "label": "Fuente del título", "default": "heading",
+      "options": [
+        { "value": "heading", "label": "Fuente de títulos del tema" },
+        { "value": "body", "label": "Fuente de texto del tema" },
+        { "value": "serif", "label": "Serif clásica" }
+      ]
+    },
+    { "type": "select", "id": "title_weight", "label": "Grosor del título", "default": "700",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medio" },
+        { "value": "600", "label": "Semi negrita" },
+        { "value": "700", "label": "Negrita" },
+        { "value": "800", "label": "Extra negrita" }
+      ]
+    },
+    { "type": "range", "id": "title_size_desktop", "label": "Tamaño del título (escritorio)", "min": 20, "max": 72, "step": 1, "unit": "px", "default": 44 },
+    { "type": "range", "id": "title_size_mobile", "label": "Tamaño del título (móvil)", "min": 16, "max": 48, "step": 1, "unit": "px", "default": 30 },
+    { "type": "range", "id": "title_max_width", "label": "Ancho máximo del título", "min": 300, "max": 1200, "step": 20, "unit": "px", "default": 700 },
+    { "type": "color", "id": "title_color", "label": "Color del título", "default": "#1a1a1a" },
+    { "type": "select", "id": "header_align_desktop", "label": "Alineación del encabezado (escritorio)", "default": "left",
+      "options": [
+        { "value": "left", "label": "Izquierda" },
+        { "value": "center", "label": "Centro" }
+      ]
+    },
+    { "type": "select", "id": "header_align_mobile", "label": "Alineación del encabezado (móvil)", "default": "left",
+      "options": [
+        { "value": "left", "label": "Izquierda" },
+        { "value": "center", "label": "Centro" }
+      ]
+    },
+    { "type": "checkbox", "id": "show_line", "label": "Mostrar línea bajo el título", "default": true },
+    { "type": "color", "id": "line_color", "label": "Color de la línea", "default": "#c9a961" },
+    { "type": "range", "id": "line_width", "label": "Ancho de la línea", "min": 20, "max": 200, "step": 5, "unit": "px", "default": 60 },
+    { "type": "range", "id": "line_height", "label": "Grosor de la línea", "min": 1, "max": 8, "step": 1, "unit": "px", "default": 3 },
+    { "type": "range", "id": "line_gap", "label": "Espacio entre título y línea", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 14 },
+    { "type": "range", "id": "header_margin_desktop", "label": "Espacio bajo el encabezado (escritorio)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "header_margin_mobile", "label": "Espacio bajo el encabezado (móvil)", "min": 0, "max": 60, "step": 4, "unit": "px", "default": 20 },
+
+    { "type": "header", "content": "Números" },
+    { "type": "select", "id": "number_font", "label": "Fuente de los números", "default": "heading",
+      "options": [
+        { "value": "heading", "label": "Fuente de títulos del tema" },
+        { "value": "body", "label": "Fuente de texto del tema" },
+        { "value": "serif", "label": "Serif clásica" }
+      ]
+    },
+    { "type": "select", "id": "number_weight", "label": "Grosor de los números", "default": "700",
+      "options": [
+        { "value": "500", "label": "Medio" },
+        { "value": "600", "label": "Semi negrita" },
+        { "value": "700", "label": "Negrita" },
+        { "value": "800", "label": "Extra negrita" }
+      ]
+    },
+    { "type": "range", "id": "number_size_desktop", "label": "Tamaño de números (escritorio)", "min": 32, "max": 120, "step": 2, "unit": "px", "default": 72 },
+    { "type": "range", "id": "number_size_mobile", "label": "Tamaño de números (móvil)", "min": 24, "max": 96, "step": 2, "unit": "px", "default": 60 },
+    { "type": "range", "id": "number_min_width_mobile", "label": "Ancho fijo del número (móvil)", "info": "0 = automático. Úsalo para alinear las líneas verticales entre filas.", "min": 0, "max": 240, "step": 10, "unit": "px", "default": 0 },
+    { "type": "color", "id": "number_color", "label": "Color de los números", "default": "#c9a961" },
+    { "type": "checkbox", "id": "count_up", "label": "Animar números al aparecer", "default": true },
+    { "type": "range", "id": "count_up_duration", "label": "Duración de la animación", "min": 500, "max": 4000, "step": 100, "unit": "ms", "default": 1800 },
+
+    { "type": "header", "content": "Textos" },
+    { "type": "range", "id": "text_size_desktop", "label": "Tamaño del texto (escritorio)", "min": 12, "max": 24, "step": 1, "unit": "px", "default": 17 },
+    { "type": "range", "id": "text_size_mobile", "label": "Tamaño del texto (móvil)", "min": 12, "max": 20, "step": 1, "unit": "px", "default": 15 },
+    { "type": "range", "id": "text_max_width_desktop", "label": "Ancho máximo del texto (escritorio)", "min": 120, "max": 400, "step": 10, "unit": "px", "default": 260 },
+    { "type": "range", "id": "text_max_width_mobile", "label": "Ancho máximo del texto (móvil)", "min": 100, "max": 300, "step": 10, "unit": "px", "default": 160 },
+    { "type": "color", "id": "text_color", "label": "Color del texto", "default": "#444444" },
+
+    { "type": "header", "content": "Distribución en móvil" },
+    { "type": "range", "id": "item_gap_mobile", "label": "Espacio entre número, línea y texto", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 24 },
+    { "type": "range", "id": "row_padding_mobile", "label": "Espacio vertical de cada fila", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 18 },
+    { "type": "checkbox", "id": "show_vertical_divider", "label": "Mostrar línea vertical", "default": true },
+    { "type": "checkbox", "id": "show_row_dividers", "label": "Mostrar separadores entre filas", "default": true },
+    { "type": "checkbox", "id": "show_last_row_divider", "label": "Mostrar separador en la última fila", "default": false },
+    { "type": "color", "id": "row_divider_color", "label": "Color de separadores entre filas", "default": "#eeeeee" },
+
+    { "type": "header", "content": "Distribución en escritorio" },
+    { "type": "range", "id": "columns_desktop", "label": "Columnas", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "select", "id": "item_align_desktop", "label": "Alineación de cada cifra", "default": "center",
+      "options": [
+        { "value": "center", "label": "Centro" },
+        { "value": "left", "label": "Izquierda" }
+      ]
+    },
+    { "type": "range", "id": "number_text_gap_desktop", "label": "Espacio entre número y texto", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 12 },
+    { "type": "range", "id": "column_padding_desktop", "label": "Padding interno de columnas", "min": 0, "max": 60, "step": 4, "unit": "px", "default": 24 },
+    { "type": "checkbox", "id": "show_column_dividers", "label": "Mostrar líneas entre columnas", "default": true },
+    { "type": "color", "id": "vertical_divider_color", "label": "Color de líneas verticales", "default": "#dddddd" }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Cifra",
+      "settings": [
+        { "type": "text", "id": "prefix", "label": "Prefijo", "default": "+" },
+        { "type": "text", "id": "number", "label": "Número", "info": "Solo números enteros. Puedes usar coma para miles, ej: 1,700", "default": "100" },
+        { "type": "text", "id": "suffix", "label": "Sufijo (opcional)", "info": "Ej: %, K, años" },
+        { "type": "textarea", "id": "text", "label": "Texto", "default": "Proyectos culminados" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Experiencia / Cifras",
+      "blocks": [
+        { "type": "stat", "settings": { "prefix": "+", "number": "250", "text": "Proyectos gubernamentales culminados" } },
+        { "type": "stat", "settings": { "prefix": "+", "number": "1,700", "text": "Proyectos residenciales culminados" } },
+        { "type": "stat", "settings": { "prefix": "+", "number": "75", "text": "Proyectos industriales culminados" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -2,12 +2,13 @@
 {% capture results %}
   {% for item in search.results %}
     {% assign product = item %}
+    {%- capture price_hidden -%}{%- render 'product-price-hidden', product: product -%}{%- endcapture -%}
     { 
       "title"    : {{ product.title | json }},
       "url"      : {{ product.url | within: product.collections.last | json }},
       "thumbnail": {{ product.featured_image.src | product_img_url: '250x' | json }},
-      "price"    : {{ product.price | money | json }},
-      "compare"  : {{ product.compare_at_price_max | money | json }}
+      "price"    : {% if price_hidden != blank %}""{% else %}{{ product.price | money | json }}{% endif %},
+      "compare"  : {% if price_hidden != blank %}""{% else %}{{ product.compare_at_price_max | money | json }}{% endif %}
     }
     {% unless forloop.last %},{% endunless %}
   {% endfor %}

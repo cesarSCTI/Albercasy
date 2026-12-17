@@ -1,0 +1,10 @@
+{%- assign title_text = product.title -%}
+{%- if settings.truncate_product_title -%}
+  {%- assign title_text = title_text | strip_html | truncatewords: settings.truncate_product_title_w, settings.truncate_product_title_s -%}
+{%- endif -%}
+{%- if native_collection and title_text.size > 32 -%}
+  <span class="card-title-standard">{{ title_text | escape }}</span>
+  <span class="card-title-six" title="{{ product.title | escape }}" aria-label="{{ product.title | escape }}">{{ title_text | truncate: 32, '…' | escape }}</span>
+{%- else -%}
+  {{ title_text | escape }}
+{%- endif -%}

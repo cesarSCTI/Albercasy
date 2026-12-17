@@ -29,7 +29,8 @@
           {%- if settings.terms_cond_checkbox_show -%}
           <li><a href="/cart"><i class="icon-f-39"></i>{{ 'layout.customer.view_cart' | t }}</a></li>
           {%- else -%}
-          <li><a href="/checkout"><i class="icon-f-68"></i>{{ "layout.customer.checkout" | t }}</a></li>
+          {%- capture cart_warning -%}{%- render 'cart-discontinued', cart: cart -%}{%- endcapture -%}
+          <li><a href="{% if cart_warning != blank %}{{ routes.cart_url }}{% else %}/checkout{% endif %}"><i class="icon-f-68"></i>{{ "layout.customer.checkout" | t }}</a></li>
           {%- endif -%}
           
           {% if settings.show_wishlist %}<li><a href="/pages/wishlist">{% include "svg-heart" %}{{ "wishlist.header.wishlist" | t }}</a></li>{% endif %}

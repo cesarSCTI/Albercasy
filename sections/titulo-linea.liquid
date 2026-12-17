@@ -1,0 +1,172 @@
+{%- liquid
+  assign s = section.settings
+  case s.title_font
+    when 'heading'
+      assign title_font = 'var(--font-heading-family, inherit)'
+    when 'body'
+      assign title_font = 'var(--font-body-family, inherit)'
+    else
+      assign title_font = "Georgia, 'Times New Roman', serif"
+  endcase
+-%}
+
+<style>
+  #tl-{{ section.id }} {
+    background: {{ s.bg_color }};
+    padding-top: {{ s.padding_top_mobile }}px;
+    padding-bottom: {{ s.padding_bottom_mobile }}px;
+  }
+  #tl-{{ section.id }} .tl__container {
+    max-width: {{ s.container_width }}px;
+    margin: 0 auto;
+    padding: 0 {{ s.padding_side_mobile }}px;
+    text-align: {{ s.align_mobile }};
+  }
+  #tl-{{ section.id }} .tl__title {
+    font-family: {{ title_font }};
+    font-size: {{ s.title_size_mobile }}px;
+    font-weight: {{ s.title_weight }};
+    color: {{ s.title_color }};
+    line-height: 1.2;
+    letter-spacing: {{ s.letter_spacing }}px;
+    {% if s.uppercase %}text-transform: uppercase;{% endif %}
+    margin: 0;
+  }
+  #tl-{{ section.id }} .tl__line {
+    display: block;
+    width: {{ s.line_width_mobile }}px;
+    height: {{ s.line_height }}px;
+    background: {{ s.line_color }};
+    border-radius: {{ s.line_radius }}px;
+    margin-top: {{ s.line_gap }}px;
+    {%- case s.align_mobile -%}
+      {%- when 'center' -%} margin-left: auto; margin-right: auto;
+      {%- when 'right' -%} margin-left: auto; margin-right: 0;
+      {%- else -%} margin-left: 0; margin-right: auto;
+    {%- endcase -%}
+  }
+  #tl-{{ section.id }} .tl__subtitle {
+    font-size: {{ s.subtitle_size_mobile }}px;
+    color: {{ s.subtitle_color }};
+    line-height: 1.5;
+    margin: 14px 0 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    #tl-{{ section.id }} {
+      padding-top: {{ s.padding_top_desktop }}px;
+      padding-bottom: {{ s.padding_bottom_desktop }}px;
+    }
+    #tl-{{ section.id }} .tl__container {
+      padding: 0 {{ s.padding_side_desktop }}px;
+      text-align: {{ s.align_desktop }};
+    }
+    #tl-{{ section.id }} .tl__title { font-size: {{ s.title_size_desktop }}px; }
+    #tl-{{ section.id }} .tl__line {
+      width: {{ s.line_width_desktop }}px;
+      {%- case s.align_desktop -%}
+        {%- when 'center' -%} margin-left: auto; margin-right: auto;
+        {%- when 'right' -%} margin-left: auto; margin-right: 0;
+        {%- else -%} margin-left: 0; margin-right: auto;
+      {%- endcase -%}
+    }
+    #tl-{{ section.id }} .tl__subtitle { font-size: {{ s.subtitle_size_desktop }}px; }
+  }
+</style>
+
+<section id="tl-{{ section.id }}" class="tl">
+  <div class="tl__container">
+    {%- if s.title != blank -%}
+      <{{ s.heading_tag }} class="tl__title">{{ s.title | escape }}</{{ s.heading_tag }}>
+    {%- endif -%}
+    {%- if s.show_line -%}<span class="tl__line" aria-hidden="true"></span>{%- endif -%}
+    {%- if s.subtitle != blank -%}
+      <p class="tl__subtitle">{{ s.subtitle | escape | newline_to_br }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Título con línea",
+  "tag": "div",
+  "class": "section-titulo-linea",
+  "settings": [
+    { "type": "header", "content": "Diseño general" },
+    { "type": "color", "id": "bg_color", "label": "Color de fondo", "default": "#ffffff" },
+    { "type": "range", "id": "container_width", "label": "Ancho máximo del contenido", "min": 800, "max": 1600, "step": 20, "unit": "px", "default": 1200 },
+    { "type": "select", "id": "align_desktop", "label": "Alineación (escritorio)", "default": "left",
+      "options": [
+        { "value": "left", "label": "Izquierda" },
+        { "value": "center", "label": "Centro" },
+        { "value": "right", "label": "Derecha" }
+      ]
+    },
+    { "type": "select", "id": "align_mobile", "label": "Alineación (móvil)", "default": "left",
+      "options": [
+        { "value": "left", "label": "Izquierda" },
+        { "value": "center", "label": "Centro" },
+        { "value": "right", "label": "Derecha" }
+      ]
+    },
+
+    { "type": "header", "content": "Espaciado de la sección" },
+    { "type": "range", "id": "padding_top_desktop", "label": "Padding superior (escritorio)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom_desktop", "label": "Padding inferior (escritorio)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_side_desktop", "label": "Padding lateral (escritorio)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Padding superior (móvil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Padding inferior (móvil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 16 },
+    { "type": "range", "id": "padding_side_mobile", "label": "Padding lateral (móvil)", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 16 },
+
+    { "type": "header", "content": "Título" },
+    { "type": "text", "id": "title", "label": "Título", "default": "Aliados comerciales" },
+    { "type": "select", "id": "heading_tag", "label": "Etiqueta HTML (SEO)", "default": "h2",
+      "info": "Usa H2 para títulos de sección. H1 solo si es el título principal de la página.",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ]
+    },
+    { "type": "select", "id": "title_font", "label": "Fuente", "default": "heading",
+      "options": [
+        { "value": "heading", "label": "Fuente de títulos del tema" },
+        { "value": "body", "label": "Fuente de texto del tema" },
+        { "value": "serif", "label": "Serif clásica" }
+      ]
+    },
+    { "type": "select", "id": "title_weight", "label": "Grosor", "default": "700",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medio" },
+        { "value": "600", "label": "Semi negrita" },
+        { "value": "700", "label": "Negrita" },
+        { "value": "800", "label": "Extra negrita" }
+      ]
+    },
+    { "type": "range", "id": "title_size_desktop", "label": "Tamaño (escritorio)", "min": 16, "max": 72, "step": 1, "unit": "px", "default": 36 },
+    { "type": "range", "id": "title_size_mobile", "label": "Tamaño (móvil)", "min": 14, "max": 48, "step": 1, "unit": "px", "default": 26 },
+    { "type": "range", "id": "letter_spacing", "label": "Espaciado entre letras", "min": 0, "max": 10, "step": 1, "unit": "px", "default": 0 },
+    { "type": "checkbox", "id": "uppercase", "label": "Mayúsculas", "default": false },
+    { "type": "color", "id": "title_color", "label": "Color del título", "default": "#1a1a1a" },
+
+    { "type": "header", "content": "Línea decorativa" },
+    { "type": "checkbox", "id": "show_line", "label": "Mostrar línea", "default": true },
+    { "type": "color", "id": "line_color", "label": "Color de la línea", "default": "#c9a961" },
+    { "type": "range", "id": "line_width_desktop", "label": "Ancho (escritorio)", "min": 20, "max": 200, "step": 5, "unit": "px", "default": 70 },
+    { "type": "range", "id": "line_width_mobile", "label": "Ancho (móvil)", "min": 20, "max": 200, "step": 5, "unit": "px", "default": 50 },
+    { "type": "range", "id": "line_height", "label": "Grosor", "min": 1, "max": 8, "step": 1, "unit": "px", "default": 3 },
+    { "type": "range", "id": "line_radius", "label": "Redondeo", "min": 0, "max": 4, "step": 1, "unit": "px", "default": 2 },
+    { "type": "range", "id": "line_gap", "label": "Espacio entre título y línea", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 12 },
+
+    { "type": "header", "content": "Subtítulo (opcional)" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtítulo" },
+    { "type": "range", "id": "subtitle_size_desktop", "label": "Tamaño (escritorio)", "min": 12, "max": 28, "step": 1, "unit": "px", "default": 18 },
+    { "type": "range", "id": "subtitle_size_mobile", "label": "Tamaño (móvil)", "min": 12, "max": 22, "step": 1, "unit": "px", "default": 15 },
+    { "type": "color", "id": "subtitle_color", "label": "Color del subtítulo", "default": "#555555" }
+  ],
+  "presets": [
+    { "name": "Título con línea" }
+  ]
+}
+{% endschema %}

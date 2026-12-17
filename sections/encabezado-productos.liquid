@@ -1,0 +1,279 @@
+{%- liquid
+  assign s = section.settings
+
+  case s.title_font
+    when 'google'
+      assign gf_name = s.google_font | strip
+      assign gf_query = gf_name | replace: ' ', '+'
+      assign title_font = "'" | append: gf_name | append: "', Georgia, serif"
+    when 'heading'
+      assign title_font = 'var(--font-heading-family, inherit)'
+    when 'body'
+      assign title_font = 'var(--font-body-family, inherit)'
+    else
+      assign title_font = "Georgia, 'Times New Roman', serif"
+  endcase
+-%}
+
+{%- if s.title_font == 'google' and gf_name != blank -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ gf_query }}:wght@{{ s.title_weight }}&display=swap">
+{%- endif -%}
+
+<style>
+  #eh-{{ section.id }} {
+    background: {{ s.bg_color }};
+    padding-top: {{ s.padding_top_mobile }}px;
+    padding-bottom: {{ s.padding_bottom_mobile }}px;
+  }
+  #eh-{{ section.id }} *, #eh-{{ section.id }} *::before, #eh-{{ section.id }} *::after { box-sizing: border-box; }
+  #eh-{{ section.id }} .eh__container {
+    max-width: {{ s.container_width }}px;
+    margin: 0 auto;
+    padding: 0 {{ s.padding_side_mobile }}px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* ---------- Título y subtítulo ---------- */
+  #eh-{{ section.id }} .eh__title {
+    font-family: {{ title_font }};
+    font-size: {{ s.title_size_mobile }}px;
+    font-weight: {{ s.title_weight }};
+    color: {{ s.title_color }};
+    line-height: {{ s.title_line_height | divided_by: 100.0 }};
+    letter-spacing: {{ s.title_spacing }}px;
+    {% if s.title_uppercase %}text-transform: uppercase;{% endif %}
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #eh-{{ section.id }} .eh__subtitle {
+    font-size: {{ s.subtitle_size_mobile }}px;
+    color: {{ s.subtitle_color }};
+    line-height: 1.45;
+    margin: {{ s.subtitle_gap }}px 0 0 !important;
+    padding: 0 !important;
+  }
+
+  /* ---------- Link / botón ---------- */
+  #eh-{{ section.id }} .eh__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: {{ s.link_gap_mobile }}px;
+    font-size: {{ s.link_size_mobile }}px;
+    font-weight: {{ s.link_weight }};
+    color: {{ s.link_color }};
+    text-decoration: none;
+    transition: opacity .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  #eh-{{ section.id }} .eh__link svg { width: 1em; height: 1em; transition: transform .2s ease; }
+  #eh-{{ section.id }} .eh__link:hover svg { transform: translateX(3px); }
+
+  {%- if s.link_style == 'outline' -%}
+  #eh-{{ section.id }} .eh__link {
+    min-height: {{ s.btn_height }}px;
+    padding: 0 {{ s.btn_padding_x }}px;
+    border: {{ s.btn_border_width }}px solid {{ s.btn_border_color }};
+    border-radius: {{ s.btn_radius }}px;
+    background: {{ s.btn_bg }};
+  }
+  {%- if s.btn_hover_fill -%}
+  #eh-{{ section.id }} .eh__link:hover {
+    background: {{ s.btn_border_color }};
+    border-color: {{ s.btn_border_color }};
+    color: {{ s.btn_hover_text }};
+  }
+  {%- else -%}
+  #eh-{{ section.id }} .eh__link:hover { opacity: .8; }
+  {%- endif -%}
+  {%- else -%}
+  #eh-{{ section.id }} .eh__link {
+    padding-bottom: {{ s.link_underline_gap }}px;
+    border-bottom: {{ s.link_underline_height }}px solid {{ s.btn_border_color }};
+  }
+  #eh-{{ section.id }} .eh__link:hover { opacity: .8; }
+  {%- endif -%}
+
+  /* ---------- Escritorio ---------- */
+  @media screen and (min-width: 750px) {
+    #eh-{{ section.id }} {
+      padding-top: {{ s.padding_top_desktop }}px;
+      padding-bottom: {{ s.padding_bottom_desktop }}px;
+    }
+    #eh-{{ section.id }} .eh__container { padding: 0 {{ s.padding_side_desktop }}px; }
+
+    {%- if s.layout_desktop == 'center_right' -%}
+    #eh-{{ section.id }} .eh__container {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      column-gap: 32px;
+    }
+    #eh-{{ section.id }} .eh__text { grid-column: 2; }
+    #eh-{{ section.id }} .eh__link { grid-column: 3; justify-self: end; margin-top: 0; }
+    {%- endif -%}
+
+    {%- if s.layout_desktop == 'split' -%}
+    #eh-{{ section.id }} .eh__container {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      gap: 32px;
+    }
+    #eh-{{ section.id }} .eh__link { margin-top: 0; flex: 0 0 auto; }
+    {%- endif -%}
+
+    #eh-{{ section.id }} .eh__title { font-size: {{ s.title_size_desktop }}px; }
+    #eh-{{ section.id }} .eh__subtitle { font-size: {{ s.subtitle_size_desktop }}px; }
+    #eh-{{ section.id }} .eh__link {
+      font-size: {{ s.link_size_desktop }}px;
+      {%- if s.layout_desktop == 'center' -%} margin-top: {{ s.link_gap_desktop }}px; {%- endif -%}
+    }
+  }
+</style>
+
+<section id="eh-{{ section.id }}" class="eh">
+  <div class="eh__container">
+    <div class="eh__text">
+      {%- if s.title != blank -%}
+        <{{ s.heading_tag }} class="eh__title">{{ s.title | escape }}</{{ s.heading_tag }}>
+      {%- endif -%}
+      {%- if s.subtitle != blank -%}
+        <p class="eh__subtitle">{{ s.subtitle | escape }}</p>
+      {%- endif -%}
+    </div>
+    {%- if s.link_label != blank -%}
+      <a class="eh__link" href="{{ s.link_url | default: routes.all_products_collection_url }}">
+        <span>{{ s.link_label | escape }}</span>
+        {%- case s.link_icon -%}
+          {%- when 'arrow' -%}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          {%- when 'chevron' -%}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        {%- endcase -%}
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Encabezado con link",
+  "tag": "div",
+  "class": "section-encabezado-productos",
+  "settings": [
+    { "type": "header", "content": "Diseño general" },
+    { "type": "color", "id": "bg_color", "label": "Color de fondo", "default": "#ffffff" },
+    { "type": "range", "id": "container_width", "label": "Ancho máximo del contenido", "min": 800, "max": 1600, "step": 20, "unit": "px", "default": 1200 },
+    { "type": "select", "id": "layout_desktop", "label": "Distribución en escritorio", "default": "center_right",
+      "options": [
+        { "value": "center_right", "label": "Texto al centro, link a la derecha" },
+        { "value": "center", "label": "Todo centrado (como en móvil)" },
+        { "value": "split", "label": "Texto a la izquierda, link a la derecha" }
+      ]
+    },
+
+    { "type": "header", "content": "Espaciado de la sección" },
+    { "type": "range", "id": "padding_top_desktop", "label": "Padding superior (escritorio)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom_desktop", "label": "Padding inferior (escritorio)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_side_desktop", "label": "Padding lateral (escritorio)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Padding superior (móvil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Padding inferior (móvil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_side_mobile", "label": "Padding lateral (móvil)", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 16 },
+
+    { "type": "header", "content": "Título" },
+    { "type": "text", "id": "title", "label": "Título", "default": "Productos seleccionados" },
+    { "type": "select", "id": "heading_tag", "label": "Etiqueta HTML (SEO)", "default": "h2",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ]
+    },
+    { "type": "select", "id": "title_font", "label": "Fuente", "default": "google",
+      "options": [
+        { "value": "google", "label": "Google Fonts (escribe el nombre abajo)" },
+        { "value": "heading", "label": "Fuente de títulos del tema" },
+        { "value": "body", "label": "Fuente de texto del tema" },
+        { "value": "serif", "label": "Serif clásica (Georgia)" }
+      ]
+    },
+    { "type": "text", "id": "google_font", "label": "Nombre de la fuente de Google Fonts", "info": "Escríbelo exactamente como aparece en fonts.google.com. Ej: Cormorant Garamond, Playfair Display, EB Garamond, Libre Caslon Text.", "default": "Cormorant Garamond" },
+    { "type": "select", "id": "title_weight", "label": "Grosor", "info": "Si eliges un grosor que la fuente no tiene, se mostrará Georgia en su lugar.", "default": "500",
+      "options": [
+        { "value": "300", "label": "Ligero" },
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medio" },
+        { "value": "600", "label": "Semi negrita" },
+        { "value": "700", "label": "Negrita" }
+      ]
+    },
+    { "type": "range", "id": "title_size_desktop", "label": "Tamaño (escritorio)", "min": 20, "max": 96, "step": 1, "unit": "px", "default": 56 },
+    { "type": "range", "id": "title_size_mobile", "label": "Tamaño (móvil)", "min": 16, "max": 64, "step": 1, "unit": "px", "default": 40 },
+    { "type": "range", "id": "title_line_height", "label": "Interlineado", "min": 90, "max": 150, "step": 5, "unit": "%", "default": 110 },
+    { "type": "range", "id": "title_spacing", "label": "Espaciado entre letras", "min": 0, "max": 10, "step": 1, "unit": "px", "default": 0 },
+    { "type": "checkbox", "id": "title_uppercase", "label": "Mayúsculas", "default": false },
+    { "type": "color", "id": "title_color", "label": "Color", "default": "#1a1a1a" },
+
+    { "type": "header", "content": "Subtítulo" },
+    { "type": "text", "id": "subtitle", "label": "Subtítulo", "default": "Los productos que marcan la diferencia en cada proyecto" },
+    { "type": "range", "id": "subtitle_size_desktop", "label": "Tamaño (escritorio)", "min": 12, "max": 28, "step": 1, "unit": "px", "default": 19 },
+    { "type": "range", "id": "subtitle_size_mobile", "label": "Tamaño (móvil)", "min": 12, "max": 22, "step": 1, "unit": "px", "default": 16 },
+    { "type": "range", "id": "subtitle_gap", "label": "Espacio entre título y subtítulo", "min": -20, "max": 40, "step": 2, "unit": "px", "default": 4 },
+    { "type": "color", "id": "subtitle_color", "label": "Color", "default": "#444444" },
+
+    { "type": "header", "content": "Link 'Ver todos'" },
+    { "type": "text", "id": "link_label", "label": "Texto", "info": "Déjalo vacío para ocultarlo.", "default": "Ver todos" },
+    { "type": "url", "id": "link_url", "label": "Link", "info": "Si lo dejas vacío, lleva a todos los productos." },
+    { "type": "select", "id": "link_style", "label": "Estilo", "default": "outline",
+      "options": [
+        { "value": "outline", "label": "Botón con borde" },
+        { "value": "underline", "label": "Texto subrayado" }
+      ]
+    },
+    { "type": "select", "id": "link_icon", "label": "Ícono", "default": "arrow",
+      "options": [
+        { "value": "arrow", "label": "Flecha →" },
+        { "value": "chevron", "label": "Chevron ›" },
+        { "value": "none", "label": "Sin ícono" }
+      ]
+    },
+    { "type": "range", "id": "link_size_desktop", "label": "Tamaño de texto (escritorio)", "min": 12, "max": 28, "step": 1, "unit": "px", "default": 18 },
+    { "type": "range", "id": "link_size_mobile", "label": "Tamaño de texto (móvil)", "min": 12, "max": 24, "step": 1, "unit": "px", "default": 17 },
+    { "type": "select", "id": "link_weight", "label": "Grosor", "default": "600",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medio" },
+        { "value": "600", "label": "Semi negrita" },
+        { "value": "700", "label": "Negrita" }
+      ]
+    },
+    { "type": "color", "id": "link_color", "label": "Color del texto", "default": "#b8975a" },
+    { "type": "color", "id": "btn_border_color", "label": "Color del borde o línea", "default": "#c9a961" },
+    { "type": "range", "id": "link_gap_desktop", "label": "Espacio sobre el link (escritorio, solo en 'Todo centrado')", "min": 0, "max": 48, "step": 2, "unit": "px", "default": 18 },
+    { "type": "range", "id": "link_gap_mobile", "label": "Espacio sobre el link (móvil)", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 18 },
+
+    { "type": "header", "content": "Botón con borde" },
+    { "type": "range", "id": "btn_height", "label": "Alto", "min": 36, "max": 72, "step": 2, "unit": "px", "default": 52 },
+    { "type": "range", "id": "btn_padding_x", "label": "Padding lateral", "min": 12, "max": 60, "step": 2, "unit": "px", "default": 30 },
+    { "type": "range", "id": "btn_radius", "label": "Redondeo", "info": "Al máximo queda como píldora.", "min": 0, "max": 50, "step": 1, "unit": "px", "default": 50 },
+    { "type": "range", "id": "btn_border_width", "label": "Grosor del borde", "min": 1, "max": 4, "step": 1, "unit": "px", "default": 2 },
+    { "type": "color", "id": "btn_bg", "label": "Fondo", "default": "#ffffff" },
+    { "type": "checkbox", "id": "btn_hover_fill", "label": "Rellenar al pasar el mouse", "default": true },
+    { "type": "color", "id": "btn_hover_text", "label": "Texto al pasar el mouse", "default": "#ffffff" },
+
+    { "type": "header", "content": "Texto subrayado" },
+    { "type": "range", "id": "link_underline_height", "label": "Grosor de la línea", "min": 1, "max": 6, "step": 1, "unit": "px", "default": 2 },
+    { "type": "range", "id": "link_underline_gap", "label": "Espacio entre texto y línea", "min": 0, "max": 16, "step": 1, "unit": "px", "default": 6 }
+  ],
+  "presets": [
+    { "name": "Encabezado con link" }
+  ]
+}
+{% endschema %}

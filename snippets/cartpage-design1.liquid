@@ -1,3 +1,4 @@
+{%- capture cart_warning -%}{%- render 'cart-discontinued', cart: cart -%}{%- endcapture -%}
 <div class="container-indent">
   <div class="container">
     <form action="/cart" method="post" novalidate id="updateform">
@@ -41,14 +42,21 @@
               </td>
               <td>
                 <div class="detach-quantity-desctope">
+                  {%- capture discontinued_badge -%}{%- render 'product-discontinued-badge', product: item.product -%}{%- endcapture -%}
+                  {%- capture price_hidden -%}{%- render 'product-price-hidden', product: item.product -%}{%- endcapture -%}
+                  {% if price_hidden != blank or discontinued_badge != blank %}
+                    {{ discontinued_badge | default: "No disponible para compra" }}
+                    <input type="hidden" name="updates[]" value="{{ item.quantity }}">
+                  {% else %}
                   <div class="tt-input-counter style-01 input-counter">
                     <span class="minus-btn"{% if item.quantity == 1 %} style="display: none;"{% endif %}></span>
-                    <input{% if inv_qua == 1 %} disabled{% endif %} type="text" name="updates[]" id="updates_{{ item.id }}" value="{{ item.quantity }}" size="{{ inv_qua }}" title="{% if inv_qua < 100000 %}{{inv_qua}} {{ 'products.product.in_stock' | t }}{% else %}{{ 'products.product.many_in_stock' | t }}{% endif %}">
+                    <input {% if inv_qua == 1 %}disabled{% endif %} type="text" name="updates[]" id="updates_{{ item.id }}" value="{{ item.quantity }}" size="{{ inv_qua }}" title="{% if inv_qua < 100000 %}{{inv_qua}} {{ 'products.product.in_stock' | t }}{% else %}{{ 'products.product.many_in_stock' | t }}{% endif %}">
                     <span class="plus-btn"
                           title="{% if inv_qua < 100000 %}{{inv_qua}} {{ 'products.product.in_stock' | t }}{% else %}{{ 'products.product.many_in_stock' | t }}{% endif %}"
                           {% if item.quantity == inv_qua %} style="display: none;"{% endif %}
                           ></span>
                   </div>
+                  {% endif %}
                 </div>
               </td>
               <td>
@@ -133,7 +141,11 @@
                 </label>
               </div>
               {% endif %}
-              <button type="submit" class="btn btn-lg" name="checkout"{% if settings.terms_cond_checkbox_show %} disabled{% endif %}><span class="icon icon-check_circle"></span>{{ 'cart.general.checkout' | t }}</button>
+              {% if cart_warning != blank %}
+                <p role="alert">{{ cart_warning }}</p>
+              {% else %}
+                <button type="submit" class="btn btn-lg" name="checkout"{% if settings.terms_cond_checkbox_show %} disabled{% endif %}><span class="icon icon-check_circle"></span>{{ 'cart.general.checkout' | t }}</button>
+              {% endif %}
             </div>
           </div>
         </div>

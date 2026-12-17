@@ -1,0 +1,516 @@
+{%- liquid
+  assign s = section.settings
+  case s.title_font
+    when 'heading'
+      assign title_font = 'var(--font-heading-family, inherit)'
+    when 'body'
+      assign title_font = 'var(--font-body-family, inherit)'
+    else
+      assign title_font = "Georgia, 'Times New Roman', serif"
+  endcase
+-%}
+
+<style>
+  #ct-{{ section.id }} {
+    background: {{ s.bg_color }};
+    padding-top: {{ s.padding_top_mobile }}px;
+    padding-bottom: {{ s.padding_bottom_mobile }}px;
+  }
+  #ct-{{ section.id }} *, #ct-{{ section.id }} *::before, #ct-{{ section.id }} *::after { box-sizing: border-box; }
+  #ct-{{ section.id }} .ct__container {
+    max-width: {{ s.container_width }}px;
+    margin: 0 auto;
+    padding: 0 {{ s.padding_side_mobile }}px;
+  }
+
+  /* ---------- Encabezado ---------- */
+  #ct-{{ section.id }} .ct__header {
+    text-align: {{ s.header_align }};
+    margin-bottom: {{ s.header_margin_mobile }}px;
+  }
+  #ct-{{ section.id }} .ct__eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: {% if s.header_align == 'center' %}center{% else %}flex-start{% endif %};
+    gap: 16px;
+    margin: 0 0 12px;
+    font-size: {{ s.eyebrow_size }}px;
+    letter-spacing: {{ s.eyebrow_spacing }}px;
+    text-transform: uppercase;
+    color: {{ s.eyebrow_color }};
+  }
+  {%- if s.show_eyebrow_lines -%}
+  #ct-{{ section.id }} .ct__eyebrow::before,
+  #ct-{{ section.id }} .ct__eyebrow::after {
+    content: "";
+    width: {{ s.eyebrow_line_width }}px;
+    height: 1px;
+    background: {{ s.eyebrow_color }};
+    flex: 0 1 auto;
+  }
+  {%- if s.header_align == 'left' -%}
+  #ct-{{ section.id }} .ct__eyebrow::before { display: none; }
+  {%- endif -%}
+  {%- endif -%}
+  #ct-{{ section.id }} .ct__title {
+    font-family: {{ title_font }};
+    font-size: {{ s.title_size_mobile }}px;
+    font-weight: {{ s.title_weight }};
+    line-height: 1.1;
+    color: {{ s.title_color }};
+    margin: 0 0 14px;
+  }
+  #ct-{{ section.id }} .ct__highlight {
+    color: {{ s.highlight_color }};
+    {% if s.highlight_italic %}font-style: italic;{% endif %}
+  }
+  #ct-{{ section.id }} .ct__subtitle {
+    font-size: {{ s.subtitle_size_mobile }}px;
+    color: {{ s.subtitle_color }};
+    line-height: 1.45;
+    margin: 0 auto;
+    max-width: {{ s.subtitle_max_width }}px;
+  }
+  {%- if s.header_align == 'left' -%}
+  #ct-{{ section.id }} .ct__subtitle { margin-left: 0; }
+  {%- endif -%}
+
+  /* ---------- Slider ---------- */
+  #ct-{{ section.id }} .ct__track {
+    --per: {{ s.per_view_mobile }};
+    --gap: {{ s.gap_mobile }}px;
+    position: relative;
+    display: flex;
+    gap: var(--gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  #ct-{{ section.id }} .ct__track::-webkit-scrollbar { display: none; }
+  #ct-{{ section.id }} .ct__card {
+    flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));
+    scroll-snap-align: start;
+    text-align: {{ s.card_align }};
+  }
+  #ct-{{ section.id }} .ct__card a { color: inherit; text-decoration: none; display: block; }
+  #ct-{{ section.id }} .ct__media {
+    aspect-ratio: {{ s.image_ratio }};
+    border-radius: {{ s.image_radius }}px;
+    overflow: hidden;
+    background: #e9e9e9;
+  }
+  #ct-{{ section.id }} .ct__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: {{ s.image_position }};
+    display: block;
+    transition: transform .4s ease;
+  }
+  {%- if s.image_hover_zoom -%}
+  #ct-{{ section.id }} .ct__card:hover .ct__img { transform: scale(1.05); }
+  {%- endif -%}
+  #ct-{{ section.id }} .ct__name {
+    font-size: {{ s.name_size_mobile }}px;
+    font-weight: {{ s.name_weight }};
+    color: {{ s.name_color }};
+    margin: 12px 0 2px;
+    line-height: 1.3;
+  }
+  #ct-{{ section.id }} .ct__role {
+    font-size: {{ s.role_size_mobile }}px;
+    color: {{ s.role_color }};
+    margin: 0;
+    line-height: 1.35;
+  }
+
+  /* ---------- Navegación ---------- */
+  #ct-{{ section.id }} .ct__nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 22px;
+  }
+  #ct-{{ section.id }} .ct__nav[hidden] { display: none; }
+  #ct-{{ section.id }} .ct__dots { display: flex; gap: 8px; align-items: center; }
+  #ct-{{ section.id }} .ct__dot {
+    width: {{ s.dot_size }}px;
+    height: {{ s.dot_size }}px;
+    border-radius: 50%;
+    border: 0;
+    padding: 0;
+    background: {{ s.dot_color }};
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+  }
+  #ct-{{ section.id }} .ct__dot.is-active { background: {{ s.dot_active_color }}; transform: scale(1.15); }
+  #ct-{{ section.id }} .ct__arrow {
+    display: {% if s.show_arrows_mobile %}inline-flex{% else %}none{% endif %};
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid {{ s.arrow_border_color }};
+    background: {{ s.arrow_bg_color }};
+    color: {{ s.arrow_color }};
+    cursor: pointer;
+    padding: 0;
+    transition: opacity .2s ease;
+  }
+  #ct-{{ section.id }} .ct__arrow:hover { opacity: .8; }
+  #ct-{{ section.id }} .ct__arrow svg { width: 18px; height: 18px; }
+
+  /* ---------- Escritorio ---------- */
+  @media screen and (min-width: 750px) {
+    #ct-{{ section.id }} {
+      padding-top: {{ s.padding_top_desktop }}px;
+      padding-bottom: {{ s.padding_bottom_desktop }}px;
+    }
+    #ct-{{ section.id }} .ct__container { padding: 0 {{ s.padding_side_desktop }}px; }
+    #ct-{{ section.id }} .ct__header { margin-bottom: {{ s.header_margin_desktop }}px; }
+    #ct-{{ section.id }} .ct__title { font-size: {{ s.title_size_desktop }}px; }
+    #ct-{{ section.id }} .ct__subtitle { font-size: {{ s.subtitle_size_desktop }}px; }
+    #ct-{{ section.id }} .ct__track {
+      --per: {{ s.per_view_desktop }};
+      --gap: {{ s.gap_desktop }}px;
+    }
+    #ct-{{ section.id }} .ct__name { font-size: {{ s.name_size_desktop }}px; margin-top: 16px; }
+    #ct-{{ section.id }} .ct__role { font-size: {{ s.role_size_desktop }}px; }
+    #ct-{{ section.id }} .ct__arrow { display: {% if s.show_arrows_desktop %}inline-flex{% else %}none{% endif %}; }
+    #ct-{{ section.id }} .ct__nav { margin-top: 32px; }
+  }
+</style>
+
+<section id="ct-{{ section.id }}" class="ct">
+  <div class="ct__container">
+
+    {%- comment -%} Encabezado {%- endcomment -%}
+    <div class="ct__header">
+      {%- if s.eyebrow != blank -%}
+        <p class="ct__eyebrow">{{ s.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if s.title != blank or s.title_highlight != blank -%}
+        <h2 class="ct__title">
+          {{- s.title | escape -}}
+          {%- if s.title_highlight != blank -%}
+            {%- if s.highlight_new_line -%}<br>{%- else -%}{{ ' ' }}{%- endif -%}
+            <span class="ct__highlight">{{ s.title_highlight | escape }}</span>
+          {%- endif -%}
+        </h2>
+      {%- endif -%}
+      {%- if s.subtitle != blank -%}
+        <p class="ct__subtitle">{{ s.subtitle | escape | newline_to_br }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Slider {%- endcomment -%}
+    <cc-team-slider data-autoplay="{{ s.autoplay }}" data-speed="{{ s.autoplay_speed }}">
+      <ul class="ct__track" data-track>
+        {%- for block in section.blocks -%}
+          <li class="ct__card" {{ block.shopify_attributes }}>
+            {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{%- endif -%}
+              <div class="ct__media">
+                {%- if block.settings.image != blank -%}
+                  {{ block.settings.image | image_url: width: 900 | image_tag:
+                    loading: 'lazy',
+                    widths: '300, 450, 600, 900',
+                    sizes: '(min-width: 750px) 25vw, 50vw',
+                    class: 'ct__img',
+                    alt: block.settings.name
+                  }}
+                {%- else -%}
+                  {{ 'image' | placeholder_svg_tag: 'ct__img' }}
+                {%- endif -%}
+              </div>
+              {%- if block.settings.name != blank -%}
+                <p class="ct__name">{{ block.settings.name | escape }}</p>
+              {%- endif -%}
+              {%- if block.settings.role != blank -%}
+                <p class="ct__role">{{ block.settings.role | escape }}</p>
+              {%- endif -%}
+            {%- if block.settings.link != blank -%}</a>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      <div class="ct__nav" data-nav hidden>
+        <button type="button" class="ct__arrow" data-prev aria-label="Anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        {%- if s.show_dots -%}<div class="ct__dots" data-dots></div>{%- endif -%}
+        <button type="button" class="ct__arrow" data-next aria-label="Siguiente">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </cc-team-slider>
+
+  </div>
+</section>
+
+<script>
+  if (!customElements.get('cc-team-slider')) {
+    customElements.define('cc-team-slider', class extends HTMLElement {
+      connectedCallback() {
+        this.track = this.querySelector('[data-track]');
+        this.nav = this.querySelector('[data-nav]');
+        this.dotsWrap = this.querySelector('[data-dots]');
+        this.prevBtn = this.querySelector('[data-prev]');
+        this.nextBtn = this.querySelector('[data-next]');
+        if (!this.track) return;
+
+        this.cards = Array.from(this.track.children);
+        this.reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        this.autoplay = this.dataset.autoplay === 'true' && !this.reduceMotion;
+        this.speed = (parseInt(this.dataset.speed, 10) || 5) * 1000;
+
+        this.onScroll = () => {
+          cancelAnimationFrame(this.raf);
+          this.raf = requestAnimationFrame(() => this.updateDots());
+        };
+        this.onResize = () => this.build();
+        this.onPrev = () => { this.goTo(this.current() - 1); this.restart(); };
+        this.onNext = () => { this.goTo(this.current() + 1); this.restart(); };
+        this.onEnter = () => this.stop();
+        this.onLeave = () => this.start();
+        this.onBlockSelect = (e) => {
+          const i = this.cards.indexOf(e.target);
+          if (i > -1) { this.stop(); this.track.scrollTo({ left: e.target.offsetLeft }); }
+        };
+
+        this.track.addEventListener('scroll', this.onScroll, { passive: true });
+        window.addEventListener('resize', this.onResize);
+        if (this.prevBtn) this.prevBtn.addEventListener('click', this.onPrev);
+        if (this.nextBtn) this.nextBtn.addEventListener('click', this.onNext);
+        this.addEventListener('mouseenter', this.onEnter);
+        this.addEventListener('mouseleave', this.onLeave);
+        this.addEventListener('touchstart', this.onEnter, { passive: true });
+        document.addEventListener('shopify:block:select', this.onBlockSelect);
+
+        this.build();
+        this.start();
+      }
+
+      disconnectedCallback() {
+        this.stop();
+        window.removeEventListener('resize', this.onResize);
+        document.removeEventListener('shopify:block:select', this.onBlockSelect);
+      }
+
+      perView() {
+        const v = parseFloat(getComputedStyle(this.track).getPropertyValue('--per'));
+        return v > 0 ? v : 1;
+      }
+
+      pages() { return Math.max(1, Math.ceil(this.cards.length / this.perView())); }
+
+      pageWidth() {
+        const gap = parseFloat(getComputedStyle(this.track).columnGap) || 0;
+        return (this.cards[0].offsetWidth + gap) * this.perView();
+      }
+
+      current() {
+        if (!this.cards.length) return 0;
+        const max = this.track.scrollWidth - this.track.clientWidth;
+        if (this.track.scrollLeft >= max - 2) return this.pages() - 1;
+        return Math.round(this.track.scrollLeft / this.pageWidth());
+      }
+
+      goTo(page) {
+        const total = this.pages();
+        if (page >= total) page = 0;
+        if (page < 0) page = total - 1;
+        const index = Math.min(page * this.perView(), this.cards.length - 1);
+        const card = this.cards[index];
+        if (card) this.track.scrollTo({ left: card.offsetLeft });
+      }
+
+      build() {
+        const total = this.pages();
+        if (this.nav) this.nav.hidden = total <= 1;
+        if (!this.dotsWrap) return;
+        this.dotsWrap.innerHTML = '';
+        for (let i = 0; i < total; i++) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'ct__dot';
+          b.setAttribute('aria-label', 'Ir al grupo ' + (i + 1));
+          b.addEventListener('click', () => { this.goTo(i); this.restart(); });
+          this.dotsWrap.appendChild(b);
+        }
+        this.updateDots();
+      }
+
+      updateDots() {
+        if (!this.dotsWrap) return;
+        const c = this.current();
+        Array.from(this.dotsWrap.children).forEach((d, i) => d.classList.toggle('is-active', i === c));
+      }
+
+      start() {
+        if (!this.autoplay || this.pages() <= 1) return;
+        this.stop();
+        this.timer = setInterval(() => this.goTo(this.current() + 1), this.speed);
+      }
+      stop() { clearInterval(this.timer); }
+      restart() { this.stop(); this.start(); }
+    });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Equipo / Slider",
+  "tag": "div",
+  "class": "section-equipo-slider",
+  "max_blocks": 20,
+  "settings": [
+    { "type": "header", "content": "Diseño general" },
+    { "type": "color", "id": "bg_color", "label": "Color de fondo", "default": "#ffffff" },
+    { "type": "range", "id": "container_width", "label": "Ancho máximo del contenido", "min": 800, "max": 1600, "step": 20, "unit": "px", "default": 1200 },
+
+    { "type": "header", "content": "Espaciado de la sección" },
+    { "type": "range", "id": "padding_top_desktop", "label": "Padding superior (escritorio)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom_desktop", "label": "Padding inferior (escritorio)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_side_desktop", "label": "Padding lateral (escritorio)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Padding superior (móvil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Padding inferior (móvil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_side_mobile", "label": "Padding lateral (móvil)", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 16 },
+
+    { "type": "header", "content": "Encabezado" },
+    { "type": "select", "id": "header_align", "label": "Alineación", "default": "center",
+      "options": [
+        { "value": "center", "label": "Centro" },
+        { "value": "left", "label": "Izquierda" }
+      ]
+    },
+    { "type": "text", "id": "eyebrow", "label": "Texto superior", "default": "Nuestro equipo" },
+    { "type": "range", "id": "eyebrow_size", "label": "Tamaño del texto superior", "min": 10, "max": 20, "step": 1, "unit": "px", "default": 13 },
+    { "type": "range", "id": "eyebrow_spacing", "label": "Espaciado entre letras", "min": 0, "max": 10, "step": 1, "unit": "px", "default": 4 },
+    { "type": "color", "id": "eyebrow_color", "label": "Color del texto superior y líneas", "default": "#c9a961" },
+    { "type": "checkbox", "id": "show_eyebrow_lines", "label": "Mostrar líneas decorativas", "default": true },
+    { "type": "range", "id": "eyebrow_line_width", "label": "Ancho de las líneas", "min": 20, "max": 120, "step": 4, "unit": "px", "default": 60 },
+    { "type": "text", "id": "title", "label": "Título", "default": "Conoce a nuestro" },
+    { "type": "text", "id": "title_highlight", "label": "Palabra destacada", "default": "equipo" },
+    { "type": "checkbox", "id": "highlight_new_line", "label": "Palabra destacada en nueva línea", "default": true },
+    { "type": "checkbox", "id": "highlight_italic", "label": "Palabra destacada en cursiva", "default": false },
+    { "type": "select", "id": "title_font", "label": "Fuente del título", "default": "serif",
+      "options": [
+        { "value": "heading", "label": "Fuente de títulos del tema" },
+        { "value": "body", "label": "Fuente de texto del tema" },
+        { "value": "serif", "label": "Serif clásica" }
+      ]
+    },
+    { "type": "select", "id": "title_weight", "label": "Grosor del título", "default": "600",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medio" },
+        { "value": "600", "label": "Semi negrita" },
+        { "value": "700", "label": "Negrita" }
+      ]
+    },
+    { "type": "range", "id": "title_size_desktop", "label": "Tamaño del título (escritorio)", "min": 20, "max": 72, "step": 1, "unit": "px", "default": 52 },
+    { "type": "range", "id": "title_size_mobile", "label": "Tamaño del título (móvil)", "min": 16, "max": 48, "step": 1, "unit": "px", "default": 34 },
+    { "type": "color", "id": "title_color", "label": "Color del título", "default": "#1a1a1a" },
+    { "type": "color", "id": "highlight_color", "label": "Color de la palabra destacada", "default": "#c9a961" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtítulo", "default": "Profesionales que te acompañan en cada proyecto." },
+    { "type": "range", "id": "subtitle_size_desktop", "label": "Tamaño del subtítulo (escritorio)", "min": 12, "max": 28, "step": 1, "unit": "px", "default": 19 },
+    { "type": "range", "id": "subtitle_size_mobile", "label": "Tamaño del subtítulo (móvil)", "min": 12, "max": 22, "step": 1, "unit": "px", "default": 16 },
+    { "type": "range", "id": "subtitle_max_width", "label": "Ancho máximo del subtítulo", "min": 200, "max": 900, "step": 10, "unit": "px", "default": 420 },
+    { "type": "color", "id": "subtitle_color", "label": "Color del subtítulo", "default": "#555555" },
+    { "type": "range", "id": "header_margin_desktop", "label": "Espacio bajo el encabezado (escritorio)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "header_margin_mobile", "label": "Espacio bajo el encabezado (móvil)", "min": 0, "max": 60, "step": 4, "unit": "px", "default": 24 },
+
+    { "type": "header", "content": "Slider" },
+    { "type": "range", "id": "per_view_desktop", "label": "Tarjetas visibles (escritorio)", "min": 2, "max": 6, "step": 1, "default": 4 },
+    { "type": "range", "id": "per_view_mobile", "label": "Tarjetas visibles (móvil)", "min": 1, "max": 3, "step": 1, "default": 2 },
+    { "type": "range", "id": "gap_desktop", "label": "Separación entre tarjetas (escritorio)", "min": 0, "max": 48, "step": 2, "unit": "px", "default": 24 },
+    { "type": "range", "id": "gap_mobile", "label": "Separación entre tarjetas (móvil)", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 12 },
+    { "type": "checkbox", "id": "autoplay", "label": "Avance automático", "default": false },
+    { "type": "range", "id": "autoplay_speed", "label": "Velocidad del avance automático", "min": 2, "max": 10, "step": 1, "unit": "s", "default": 5 },
+
+    { "type": "header", "content": "Tarjetas" },
+    { "type": "select", "id": "image_ratio", "label": "Proporción de la foto", "default": "4 / 5",
+      "options": [
+        { "value": "1 / 1", "label": "Cuadrada (1:1)" },
+        { "value": "4 / 5", "label": "Vertical (4:5)" },
+        { "value": "3 / 4", "label": "Vertical (3:4)" },
+        { "value": "2 / 3", "label": "Vertical alta (2:3)" }
+      ]
+    },
+    { "type": "select", "id": "image_position", "label": "Enfoque de la foto", "default": "top",
+      "options": [
+        { "value": "top", "label": "Arriba" },
+        { "value": "center", "label": "Centro" },
+        { "value": "bottom", "label": "Abajo" }
+      ]
+    },
+    { "type": "range", "id": "image_radius", "label": "Redondeo de la foto", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 12 },
+    { "type": "checkbox", "id": "image_hover_zoom", "label": "Zoom al pasar el mouse", "default": true },
+    { "type": "select", "id": "card_align", "label": "Alineación del texto", "default": "center",
+      "options": [
+        { "value": "center", "label": "Centro" },
+        { "value": "left", "label": "Izquierda" }
+      ]
+    },
+    { "type": "range", "id": "name_size_desktop", "label": "Tamaño del nombre (escritorio)", "min": 12, "max": 28, "step": 1, "unit": "px", "default": 19 },
+    { "type": "range", "id": "name_size_mobile", "label": "Tamaño del nombre (móvil)", "min": 12, "max": 22, "step": 1, "unit": "px", "default": 16 },
+    { "type": "select", "id": "name_weight", "label": "Grosor del nombre", "default": "600",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medio" },
+        { "value": "600", "label": "Semi negrita" },
+        { "value": "700", "label": "Negrita" }
+      ]
+    },
+    { "type": "color", "id": "name_color", "label": "Color del nombre", "default": "#1a1a1a" },
+    { "type": "range", "id": "role_size_desktop", "label": "Tamaño del puesto (escritorio)", "min": 11, "max": 22, "step": 1, "unit": "px", "default": 16 },
+    { "type": "range", "id": "role_size_mobile", "label": "Tamaño del puesto (móvil)", "min": 11, "max": 18, "step": 1, "unit": "px", "default": 14 },
+    { "type": "color", "id": "role_color", "label": "Color del puesto", "default": "#666666" },
+
+    { "type": "header", "content": "Navegación" },
+    { "type": "checkbox", "id": "show_dots", "label": "Mostrar puntos", "default": true },
+    { "type": "range", "id": "dot_size", "label": "Tamaño de los puntos", "min": 6, "max": 16, "step": 1, "unit": "px", "default": 10 },
+    { "type": "color", "id": "dot_color", "label": "Color de puntos", "default": "#d9d9e3" },
+    { "type": "color", "id": "dot_active_color", "label": "Color del punto activo", "default": "#c9a961" },
+    { "type": "checkbox", "id": "show_arrows_desktop", "label": "Mostrar flechas en escritorio", "default": true },
+    { "type": "checkbox", "id": "show_arrows_mobile", "label": "Mostrar flechas en móvil", "default": false },
+    { "type": "color", "id": "arrow_color", "label": "Color de la flecha", "default": "#1a1a1a" },
+    { "type": "color", "id": "arrow_bg_color", "label": "Fondo de la flecha", "default": "#ffffff" },
+    { "type": "color", "id": "arrow_border_color", "label": "Borde de la flecha", "default": "#c9a961" }
+  ],
+  "blocks": [
+    {
+      "type": "member",
+      "name": "Integrante",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Foto" },
+        { "type": "text", "id": "name", "label": "Nombre", "default": "Nombre Apellido" },
+        { "type": "text", "id": "role", "label": "Puesto", "default": "Asesora Comercial" },
+        { "type": "url", "id": "link", "label": "Link (opcional)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Equipo / Slider",
+      "blocks": [
+        { "type": "member", "settings": { "name": "Ana Martínez", "role": "Asesora Comercial" } },
+        { "type": "member", "settings": { "name": "Sofía Ramírez", "role": "Asesora Comercial" } },
+        { "type": "member" },
+        { "type": "member" },
+        { "type": "member" },
+        { "type": "member" },
+        { "type": "member" },
+        { "type": "member" }
+      ]
+    }
+  ]
+}
+{% endschema %}

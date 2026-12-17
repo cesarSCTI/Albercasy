@@ -1,6 +1,9 @@
+{%- capture price_hidden -%}{%- render 'product-price-hidden', product: product -%}{%- endcapture -%}
+{%- capture discontinued_badge -%}{%- render 'product-discontinued-badge', product: product -%}{%- endcapture -%}
 {% capture tabshideallelements %}{% if template == "collection.collectiontabshorizontal" and template_ == "index" and settings.hideallelementsonindex %}true{% else %}false{% endif %}{% endcapture %}
 {% if settings.hideallelementsonindex and template == 'index' or tabshideallelements == "true" %}
 <div class="respimgsize tt-product product-parent">
+  {{ discontinued_badge }}
   <div class="tt-image-box">
     <a href="{{ product.url | within: collection }}">
       <span class="tt-img">
@@ -21,9 +24,10 @@
 </div>
 {% else %}
 <div class="respimgsize tt-product product-parent options-js{% if settings.center_product_information %} thumbprod-center{% endif %}{% if settings.show_product_without_hover %} product-nohover{% endif %}">
+  {{ discontinued_badge }}
   <div class="tt-image-box">
     {%- unless settings.catalogue_mode -%}
-    {%- if settings.product_item_show_quickview and template.suffix != "wishlist" -%}
+    {%- if price_hidden == blank and discontinued_badge == blank and settings.product_item_show_quickview and template.suffix != "wishlist" -%}
     <a href="#"
        data-toggle="modal"
        data-target="#ModalquickView"
@@ -58,7 +62,7 @@
       <span class="tt-label-location">
         {%- if product_meta.icon_new != 'disable' -%}{%- if date_difference < date_limit or product_meta.icon_new == 'always' -%}<span class="tt-label-new">{{ 'products.general.new' | t }}</span>{%- assign shownewicon = true -%}{%- endif -%}{%- endif -%}
 
-        {%- if product_meta.icon_sale != 'disable' and settings.show_sale_badge_product -%}
+        {%- if price_hidden == blank and product_meta.icon_sale != 'disable' and settings.show_sale_badge_product -%}
         {%- if sale_on -%}
         {%- assign mc = pr_variant.compare_at_price | money_without_currency | replace: ',', '' -%}
         {%- assign mo = pr_variant.price | money_without_currency | replace: ',', '' -%}        
@@ -115,11 +119,7 @@
 
     <h2 class="tt-title prod-thumb-title-color">
       <a href="{{ product.url | within: collection }}">
-        {%- if settings.truncate_product_title -%}
-        {{ product.title | strip_html | truncatewords: settings.truncate_product_title_w, settings.truncate_product_title_s }}
-        {%- else -%}
-        {{ product.title }}
-        {%- endif -%}
+        {%- render 'product-card-title', product: product, native_collection: native_collection -%}
       </a>
     </h2>
 
@@ -129,7 +129,7 @@
     </div>
     {%- endif -%}
     
-    {%- unless settings.catalogue_mode -%}
+    {%- unless settings.catalogue_mode or price_hidden != blank -%}
     {%- if sale_on -%}
     <div class="tt-price"><span class="new-price">{{ pr_variant.price | money }}</span><span class="old-price">{{ pr_variant.compare_at_price | money }}</span></div>
     {%- else -%}
@@ -148,17 +148,17 @@
 
     <div class="description" style="display:none;">{%- if product_meta.small_description != blank -%}{{ product_meta.small_description }}{%- else -%}{{ product.description | strip | strip_html | truncatewords: settings.truncate_product_description, settings.truncate_product_description_last_symbols }}{%- endif -%}</div>
     
-    {%- if product.available or settings.show_unavailable_variants -%}
+    {%- if price_hidden == blank and discontinued_badge == blank and product.available or settings.show_unavailable_variants -%}
     {%- include 'product-grid-options' -%}
 	{%- endif -%}
     
     {%- unless settings.catalogue_mode -%}
-    {%- if product.available -%}
+    {%- if product.available or discontinued_badge != blank or price_hidden != blank -%}
     {%- if settings.product_item_show_cart or settings.product_item_show_quickview -%}
     <div class="tt-product-inside-hover">
       {%- if settings.product_item_show_cart -%}
       <div class="tt-row-btn">
-        <a href="{{ product.url | within: collection }}">
+        <a class="collection-product-link" href="{{ product.url | within: collection }}">
           <button class="tt-btn-addtocart thumbprod-button-bg">
             <span class="icon icon-shopping_basket"></span>
             VER PRODUCTO
@@ -194,7 +194,7 @@
       </div>
       {%- endif -%}
       <div class="tt-row-btn">
-      {%- if settings.product_item_show_quickview and template.suffix != "wishlist" -%}
+      {%- if price_hidden == blank and discontinued_badge == blank and settings.product_item_show_quickview and template.suffix != "wishlist" -%}
         <a href="#"
            data-toggle="modal"
            data-target="#ModalquickView"

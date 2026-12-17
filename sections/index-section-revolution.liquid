@@ -4,7 +4,7 @@
       {% if section.settings.usebanner contains 'emptygap' %}<div class="col-md-3 for-categories-menu tt-hidden-mobile"></div>{% endif %}
       {% if section.settings.usebanner != 'none' %}<div class="{% if section.settings.usebanner contains 'emptygap_' %}col-12 col-md-8 col-lg-6{% elsif section.settings.usebanner contains 'emptygap' %}col-12 col-md-12 col-lg-9{% else %}col-12 col-md-8 col-lg-9{% endif %}">{% endif %}
       {%- if section.blocks.size > 0 -%}
-      <div class="slider-revolution{% unless settings.header_position %} revolution-default{% endunless %}" data-speed="{{ section.settings.delay_time }}"{% unless section.settings.img_fullscreen %} data-fullscreen="false" data-width="{{ section.settings.customwidthvalue }}" data-height="{{ section.settings.customheightvalue }}"{% endunless %}>
+      <div class="slider-revolution{% unless settings.header_position %} revolution-default{% endunless %}" data-speed="{{ section.settings.delay_time }}" data-width-mobile="{{ section.settings.customwidthvalue_mobile }}" data-height-mobile="{{ section.settings.customheightvalue_mobile }}"{% unless section.settings.img_fullscreen %} data-fullscreen="false" data-width="{{ section.settings.customwidthvalue }}" data-height="{{ section.settings.customheightvalue }}"{% endunless %}>
         <div class="tp-banner-container">
           <div class="tp-banner revolution" style="display: none;">
             <ul>
@@ -12,6 +12,11 @@
               {%- if block.type == 'banner_item' -%}{%- continue -%}{%- endif -%}
               {%- if block.settings.image != blank -%}{%- assign img_url = block.settings.image | img_url: 'x1024' -%}
               {%- else -%}{%- assign img_url = 'template_slider.png' | asset_url -%}
+              {%- endif -%}
+              {%- if block.settings.image_mobile != blank -%}
+              {%- assign img_url_mobile = block.settings.image_mobile | img_url: '1024x' -%}
+              {%- else -%}
+              {%- assign img_url_mobile = img_url -%}
               {%- endif -%}
               <li data-slideitem="{{ section.id }}{{ forloop.index }}" data-thumb="{{ img_url }}" data-transition="fade" data-slotamount="1" data-masterspeed="1000" data-saveperformance="off"  data-title="Slide"{% if block.settings.show_item_button != 'yes' and block.settings.show_item_button != 'aslink' and block.settings.banner_link != blank %} data-link="{{ block.settings.banner_link }}"{% endif %}>
                 {%- if block.settings.show_customhtml == 'no' -%}
@@ -54,13 +59,17 @@
                   </div>
                 </div>
                 {%- else -%}
-                <img src="{{ 'dummy.png' | asset_url }}" data-lazyload="{{ img_url }}" alt="{{ block.settings.image.alt }}" data-bgposition="{{ block.settings.position }} {{ block.settings.imgpositionvertical }}" data-bgfit="cover" data-bgrepeat="no-repeat" >
+                <img src="{{ 'dummy.png' | asset_url }}" data-lazyload="{{ img_url }}" data-lazyload-desktop="{{ img_url }}" data-lazyload-mobile="{{ img_url_mobile }}" alt="{{ block.settings.image.alt }}" data-bgposition="{{ block.settings.position }} {{ block.settings.imgpositionvertical }}" data-bgfit="cover" data-bgrepeat="no-repeat" >
                 {%- endif -%}
 
                 {%- capture infoposition -%}{%- if block.settings.infoposition == "value" -%}{{ block.settings.info_point }}{%- else -%}{{ block.settings.infoposition }}{%- endif -%}{%- endcapture -%}
                 {%- capture textaligment -%}{{ block.settings.textaligment }}{%- endcapture -%}
                 {%- capture ani -%}{%- if block.settings.infoposition == "value" -%}lfl{%- elsif block.settings.infoposition == "right" -%}lfr{%- else -%}lfb{%- endif -%}{%- endcapture -%}
                 {%- capture offset -%}{%- if block.settings.infoposition == "value" -%}0{%- elsif block.settings.infoposition == "right" -%}-{{ block.settings.info_point }}{%- else -%}0{%- endif -%}{%- endcapture -%}
+                {%- assign info_point_m = block.settings.info_point_mobile | default: block.settings.info_point -%}
+                {%- assign info_point_v_m = block.settings.info_point_v_mobile | default: block.settings.info_point_v -%}
+                {%- capture infoposition_m -%}{%- if block.settings.infoposition == "value" -%}{{ info_point_m }}{%- else -%}{{ block.settings.infoposition }}{%- endif -%}{%- endcapture -%}
+                {%- capture offset_m -%}{%- if block.settings.infoposition == "right" -%}-{{ info_point_m }}{%- else -%}0{%- endif -%}{%- endcapture -%}
                 {%- if block.settings.show_infoblock == 'yes' -%}
                 <div class="tp-caption tp-caption1 {{ ani }} stb text-{{ textaligment }} textsdescription{% if block.settings.textbackground_s %} usebackground{% endif %}"
                      {% if block.settings.textbackground_s %}
@@ -70,6 +79,12 @@
                      data-y="{{ block.settings.infoposition_v }}"
                      data-hoffset="{{ offset }}"
                      data-voffset="{{ block.settings.info_point_v }}"
+                     data-x-desktop="{{ infoposition }}"
+                     data-x-mobile="{{ infoposition_m }}"
+                     data-hoffset-desktop="{{ offset }}"
+                     data-hoffset-mobile="{{ offset_m }}"
+                     data-voffset-desktop="{{ block.settings.info_point_v }}"
+                     data-voffset-mobile="{{ info_point_v_m }}"
                      data-speed="600"
                      data-start="900"
                      data-easing="Power4.easeOut"
@@ -78,12 +93,24 @@
                   {% if block.settings.text2 != '' %}<div class="tp-caption1-wd-2" style="color:{{ block.settings.color_text2 }}">{{ block.settings.text2 }}</div>{% endif %}
                   {% if block.settings.text3 != '' %}<div class="tp-caption1-wd-3" style="color:{{ block.settings.color_text3 }}">{{ block.settings.text3 }}</div>{% endif %}
                   {% if block.settings.show_item_button == 'yes' or block.settings.show_item_button == 'aslink' %}
-                  {%- assign radius = '-moz-border-radius:' | append: section.settings.bg_round_r | append: 'px;' | append: '-webkit-border-radius:' | append: section.settings.bg_round_r | append: 'px;' | append: 'border-radius:' | append: section.settings.bg_round_r | append: 'px;' | append: '-khtml-border-radius:' | append: section.settings.bg_round_r | append: 'px;' %}
-                  <div class="tp-caption1-wd-4">
-                    {% if block.settings.show_item_button == 'aslink' %}<a href="{{ block.settings.banner_link }}" class="hover-underline fnt-we-500">{{ block.settings.button_title }}</a>
-                    {% else %}<a href="{{ block.settings.banner_link }}" class="btn btn-xl fnt-we-500" style="color:{{ block.settings.color_textbase }}; background:{{ block.settings.color_bgbase }}; {{ radius }}" data-c="{{ block.settings.color_textbase }}" data-ac="{{ block.settings.color_textactive }}" data-bgc="{{ block.settings.color_bgbase }}" data-abgc="{{ block.settings.color_bgactive }}" data-hovercolors>{{ block.settings.button_title }}</a>
+                  <div class="tp-caption1-wd-4 revolution-buttons-{{ block.id }}">
+                    {% if block.settings.show_item_button == 'aslink' %}
+                      <a href="{{ block.settings.banner_link }}" class="hover-underline fnt-we-500 revolution-slide-button revolution-slide-button--1{% if block.settings.btn1_icon != blank %} has-icon{% endif %}">
+                        {% if block.settings.btn1_icon != blank %}<img class="revolution-slide-button__icon" src="{{ block.settings.btn1_icon | image_url: width: 128 }}" alt="" loading="lazy" width="{{ block.settings.btn1_icon_width }}" height="{{ block.settings.btn1_icon_width }}">{% endif %}
+                        <span>{{ block.settings.button_title | escape }}</span>
+                      </a>
+                    {% else %}
+                      <a href="{{ block.settings.banner_link }}" class="btn btn-xl fnt-we-500 revolution-slide-button revolution-slide-button--1{% if block.settings.btn1_icon != blank %} has-icon{% endif %}">
+                        {% if block.settings.btn1_icon != blank %}<img class="revolution-slide-button__icon" src="{{ block.settings.btn1_icon | image_url: width: 128 }}" alt="" loading="lazy" width="{{ block.settings.btn1_icon_width }}" height="{{ block.settings.btn1_icon_width }}">{% endif %}
+                        <span>{{ block.settings.button_title | escape }}</span>
+                      </a>
                     {% endif %}
-                    {% if block.settings.button2 %}<a href="{{ block.settings.banner_link2 }}" class="btn btn-xl fnt-we-500" style="color:{{ block.settings.color_textbase2 }}; background:{{ block.settings.color_bgbase2 }}; {{ radius }}" data-c="{{ block.settings.color_textbase2 }}" data-ac="{{ block.settings.color_textactive2 }}" data-bgc="{{ block.settings.color_bgbase2 }}" data-abgc="{{ block.settings.color_bgactive2 }}" data-hovercolors>{{ block.settings.button_title2 }}</a>{% endif %}
+                    {% if block.settings.button2 %}
+                      <a href="{{ block.settings.banner_link2 }}" class="btn btn-xl fnt-we-500 revolution-slide-button revolution-slide-button--2{% if block.settings.btn2_icon != blank %} has-icon{% endif %}">
+                        {% if block.settings.btn2_icon != blank %}<img class="revolution-slide-button__icon" src="{{ block.settings.btn2_icon | image_url: width: 128 }}" alt="" loading="lazy" width="{{ block.settings.btn2_icon_width }}" height="{{ block.settings.btn2_icon_width }}">{% endif %}
+                        <span>{{ block.settings.button_title2 | escape }}</span>
+                      </a>
+                    {% endif %}
                   </div>
                   {%- endif -%}
                 </div>
@@ -153,6 +180,70 @@
 {%- endif -%}
 {%- endif -%}
 
+{%- if block.type == 'slider_list' -%}
+[data-slideitem="{{ section.id }}{{ forloop.index }}"] .revolution-slide-button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  vertical-align: middle;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+[data-slideitem="{{ section.id }}{{ forloop.index }}"] .revolution-slide-button__icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  object-fit: contain;
+  max-width: none;
+  vertical-align: middle;
+}
+[data-slideitem="{{ section.id }}{{ forloop.index }}"] .revolution-slide-button--1 {
+  color: {{ b_i.color_textbase }} !important;
+  background: {{ b_i.color_bgbase }} !important;
+  border: {{ b_i.btn1_border_width }}px solid {{ b_i.btn1_border_color }} !important;
+  border-radius: {{ b_i.btn1_radius }}px !important;
+  padding: {{ b_i.btn1_padding_y }}px {{ b_i.btn1_padding_x }}px !important;
+  font-size: {{ b_i.btn1_font_size }}px !important;
+  font-weight: {{ b_i.btn1_font_weight }} !important;
+  box-shadow: {{ b_i.btn1_shadow_x }}px {{ b_i.btn1_shadow_y }}px {{ b_i.btn1_shadow_blur }}px {{ b_i.btn1_shadow_color }};
+}
+[data-slideitem="{{ section.id }}{{ forloop.index }}"] .revolution-slide-button--1 .revolution-slide-button__icon {
+  width: {{ b_i.btn1_icon_width }}px;
+  height: {{ b_i.btn1_icon_width }}px;
+  order: {% if b_i.btn1_icon_side == 'right' %}2{% else %}0{% endif %};
+}
+[data-slideitem="{{ section.id }}{{ forloop.index }}"] .revolution-slide-button--1:hover,
+[data-slideitem="{{ section.id }}{{ forloop.index }}"] .revolution-slide-button--1:focus-visible {
+  color: {{ b_i.color_textactive }} !important;
+  background: {{ b_i.color_bgactive }} !important;
+  border-color: {{ b_i.btn1_border_hover }} !important;
+  transform: translateY(-{{ b_i.btn1_hover_lift }}px);
+}
+[data-slideitem="{{ section.id }}{{ forloop.index }}"] .revolution-slide-button--2 {
+  color: {{ b_i.color_textbase2 }} !important;
+  background: {{ b_i.color_bgbase2 }} !important;
+  border: {{ b_i.btn2_border_width }}px solid {{ b_i.btn2_border_color }} !important;
+  border-radius: {{ b_i.btn2_radius }}px !important;
+  padding: {{ b_i.btn2_padding_y }}px {{ b_i.btn2_padding_x }}px !important;
+  font-size: {{ b_i.btn2_font_size }}px !important;
+  font-weight: {{ b_i.btn2_font_weight }} !important;
+  box-shadow: {{ b_i.btn2_shadow_x }}px {{ b_i.btn2_shadow_y }}px {{ b_i.btn2_shadow_blur }}px {{ b_i.btn2_shadow_color }};
+}
+[data-slideitem="{{ section.id }}{{ forloop.index }}"] .revolution-slide-button--2 .revolution-slide-button__icon {
+  width: {{ b_i.btn2_icon_width }}px;
+  height: {{ b_i.btn2_icon_width }}px;
+  order: {% if b_i.btn2_icon_side == 'right' %}2{% else %}0{% endif %};
+}
+[data-slideitem="{{ section.id }}{{ forloop.index }}"] .revolution-slide-button--2:hover,
+[data-slideitem="{{ section.id }}{{ forloop.index }}"] .revolution-slide-button--2:focus-visible {
+  color: {{ b_i.color_textactive2 }} !important;
+  background: {{ b_i.color_bgactive2 }} !important;
+  border-color: {{ b_i.btn2_border_hover }} !important;
+  transform: translateY(-{{ b_i.btn2_hover_lift }}px);
+}
+{%- endif -%}
+
 {%- if block.type == 'banner_item' or block.settings.show_item_button != 'aslink' -%}{%- continue -%}{%- endif -%}
 [data-slideitem="{{ section.id }}{{ forloop.index }}"] .hover-underline{
 font-size: {{ block.settings.button_link_size }}px;
@@ -199,7 +290,7 @@ margin-top: 20px;
   "settings": [
     {
       "type": "paragraph",
-      "content": "[Slider Documantation](\/\/zulijani.com\/slider-revolution\/documentation\/documentation.html)"
+      "content": "[Slider Documantation](//zulijani.com/slider-revolution/documentation/documentation.html)"
     },
     {
       "type": "select",
@@ -226,7 +317,7 @@ margin-top: 20px;
       "id": "usebanner",
       "label": "Use banner with slider",
       "default": "none",
-	  "info": "Empty gap used with categorie button from header type 3",
+      "info": "Empty gap used with categorie button from header type 3",
       "options": [
         {
           "value": "none",
@@ -257,14 +348,14 @@ margin-top: 20px;
       "default": true
     },
     {
-        "type":      "range",
-        "id":        "bg_round_r",
-        "min":       0,
-        "max":       50,
-        "step":      1,
-        "unit":      "px",
-        "label":     "Button roundness",
-        "default":   6
+      "type": "range",
+      "id": "bg_round_r",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Button roundness",
+      "default": 6
     },
     {
       "type": "header",
@@ -285,38 +376,110 @@ margin-top: 20px;
       "id": "customwidthvalue",
       "label": "Image width. In pixel",
       "default": "1180",
-	  "info": "Disable \"Fullscreen image size\""
+      "info": "Disable \"Fullscreen image size\""
     },
     {
       "type": "text",
       "id": "customheightvalue",
       "label": "Image height. In pixel",
       "default": "650",
-	  "info": "Disable \"Fullscreen image size\""
+      "info": "Disable \"Fullscreen image size\""
+    },
+    {
+      "type": "header",
+      "content": "Mobile (767px or less)"
+    },
+    {
+      "type": "text",
+      "id": "customwidthvalue_mobile",
+      "label": "Mobile image width. In pixel",
+      "default": "750",
+      "info": "Works with or without Fullscreen image size. Empty = use desktop value"
+    },
+    {
+      "type": "text",
+      "id": "customheightvalue_mobile",
+      "label": "Mobile image height. In pixel",
+      "default": "1000",
+      "info": "Empty = use desktop value"
     },
     {
       "type": "select",
       "id": "delay_time",
       "label": "Change slides every",
       "options": [
-        { "value": "3000", "label": "3 seconds" },
-        { "value": "4000", "label": "4 seconds" },
-        { "value": "5000", "label": "5 seconds" },
-        { "value": "6000", "label": "6 seconds" },
-        { "value": "7000", "label": "7 seconds" },
-        { "value": "8000", "label": "8 seconds" },
-        { "value": "9000", "label": "9 seconds" },
-        { "value": "10000", "label": "10 seconds" },
-        { "value": "12000", "label": "12 seconds" },
-        { "value": "14000", "label": "14 seconds" },
-        { "value": "16000", "label": "16 seconds" },
-        { "value": "18000", "label": "18 seconds" },
-        { "value": "20000", "label": "20 seconds" },
-        { "value": "22000", "label": "22 seconds" },
-        { "value": "24000", "label": "24 seconds" },
-        { "value": "26000", "label": "26 seconds" },
-        { "value": "28000", "label": "28 seconds" },
-        { "value": "30000", "label": "30 seconds" }
+        {
+          "value": "3000",
+          "label": "3 seconds"
+        },
+        {
+          "value": "4000",
+          "label": "4 seconds"
+        },
+        {
+          "value": "5000",
+          "label": "5 seconds"
+        },
+        {
+          "value": "6000",
+          "label": "6 seconds"
+        },
+        {
+          "value": "7000",
+          "label": "7 seconds"
+        },
+        {
+          "value": "8000",
+          "label": "8 seconds"
+        },
+        {
+          "value": "9000",
+          "label": "9 seconds"
+        },
+        {
+          "value": "10000",
+          "label": "10 seconds"
+        },
+        {
+          "value": "12000",
+          "label": "12 seconds"
+        },
+        {
+          "value": "14000",
+          "label": "14 seconds"
+        },
+        {
+          "value": "16000",
+          "label": "16 seconds"
+        },
+        {
+          "value": "18000",
+          "label": "18 seconds"
+        },
+        {
+          "value": "20000",
+          "label": "20 seconds"
+        },
+        {
+          "value": "22000",
+          "label": "22 seconds"
+        },
+        {
+          "value": "24000",
+          "label": "24 seconds"
+        },
+        {
+          "value": "26000",
+          "label": "26 seconds"
+        },
+        {
+          "value": "28000",
+          "label": "28 seconds"
+        },
+        {
+          "value": "30000",
+          "label": "30 seconds"
+        }
       ],
       "default": "16000"
     },
@@ -335,37 +498,37 @@ margin-top: 20px;
       "id": "same_width",
       "label": "Width",
       "default": "330",
-	  "info": "Integer in px"
+      "info": "Integer in px"
     },
     {
-        "type": "header",
-        "content": "Border"
+      "type": "header",
+      "content": "Border"
     },
     {
-        "type": "checkbox",
-        "id": "show_border",
-        "label": "Show border",
-        "default": false
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show border",
+      "default": false
     },
     {
-        "type": "color",
-        "id": "border_color",
-        "label": "Border color",
-        "default": "#e9e7e7"
+      "type": "color",
+      "id": "border_color",
+      "label": "Border color",
+      "default": "#e9e7e7"
     },
     {
-        "type": "header",
-        "content": "Description background roundness"
+      "type": "header",
+      "content": "Description background roundness"
     },
     {
-        "type":      "range",
-        "id":        "bg_round",
-        "min":       0,
-        "max":       50,
-        "step":      1,
-        "unit":      "px",
-        "label":     "Description background roundness",
-        "default":   6
+      "type": "range",
+      "id": "bg_round",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "label": "Description background roundness",
+      "default": 6
     }
   ],
   "blocks": [
@@ -379,6 +542,12 @@ margin-top: 20px;
           "label": "Image"
         },
         {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Mobile image",
+          "info": "Optional. If empty, the desktop image is used"
+        },
+        {
           "type": "url",
           "id": "banner_link",
           "label": "Link",
@@ -389,9 +558,18 @@ margin-top: 20px;
           "id": "position",
           "label": "Image Position",
           "options": [
-            { "value": "left", "label": "Left" },
-            { "value": "center", "label": "Center" },
-			{ "value": "right", "label": "Right" }
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
           ],
           "default": "center"
         },
@@ -400,9 +578,18 @@ margin-top: 20px;
           "id": "imgpositionvertical",
           "label": "Image Vertical Position",
           "options": [
-            { "value": "top", "label": "Top" },
-            { "value": "center", "label": "Center" },
-			{ "value": "bottom", "label": "Bottom" }
+            {
+              "value": "top",
+              "label": "Top"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "bottom",
+              "label": "Bottom"
+            }
           ],
           "default": "center"
         },
@@ -430,8 +617,8 @@ margin-top: 20px;
           "type": "textarea",
           "id": "video_url",
           "label": "Paste Video Url",
-		  "default": "\/\/cdn.shopify.com\/s\/files\/1\/0130\/5041\/3114\/files\/pexels-video.mp4?v=1606911432",
-		  "info": "Video type \"mp4\". Use IMAGE for the slide!"
+          "default": "//cdn.shopify.com/s/files/1/0130/5041/3114/files/pexels-video.mp4?v=1606911432",
+          "info": "Video type \"mp4\". Use IMAGE for the slide!"
         },
         {
           "type": "checkbox",
@@ -444,7 +631,7 @@ margin-top: 20px;
           "id": "muted_video",
           "label": "Muted video",
           "default": true,
-		  "info": "Need for autoplay"
+          "info": "Need for autoplay"
         },
         {
           "type": "header",
@@ -485,15 +672,24 @@ margin-top: 20px;
               "label": "Show button 1 as link"
             }
           ]
-		},
+        },
         {
           "type": "radio",
           "id": "infoposition",
           "label": "Info Position",
           "options": [
-			{ "value": "value", "label": "Left" },
-            { "value": "center", "label": "Center" },
-			{ "value": "right", "label": "Right" }
+            {
+              "value": "value",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
           ],
           "default": "value"
         },
@@ -502,9 +698,18 @@ margin-top: 20px;
           "id": "infoposition_v",
           "label": "Info Position Vertical",
           "options": [
-			{ "value": "top", "label": "Top" },
-            { "value": "center", "label": "Center" },
-			{ "value": "bottom", "label": "Bottom" }
+            {
+              "value": "top",
+              "label": "Top"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "bottom",
+              "label": "Bottom"
+            }
           ],
           "default": "center"
         },
@@ -513,9 +718,18 @@ margin-top: 20px;
           "id": "textaligment",
           "label": "Text Aligment",
           "options": [
-			{ "value": "value", "label": "Left" },
-            { "value": "center", "label": "Center" },
-			{ "value": "right", "label": "Right" }
+            {
+              "value": "value",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
           ],
           "default": "center"
         },
@@ -523,13 +737,25 @@ margin-top: 20px;
           "type": "text",
           "id": "info_point",
           "label": "Left and Rigth Offset, integer",
-		  "default": "351"
+          "default": "351"
         },
         {
           "type": "text",
           "id": "info_point_v",
           "label": "Top and Bottom Offset, integer",
-		  "default": "-20"
+          "default": "-20"
+        },
+        {
+          "type": "text",
+          "id": "info_point_mobile",
+          "label": "Mobile: Left and Right Offset, integer",
+          "info": "767px or less. Empty = use desktop value"
+        },
+        {
+          "type": "text",
+          "id": "info_point_v_mobile",
+          "label": "Mobile: Top and Bottom Offset, integer",
+          "info": "767px or less. Empty = use desktop value"
         },
         {
           "type": "header",
@@ -542,14 +768,14 @@ margin-top: 20px;
           "default": false
         },
         {
-            "type":      "range",
-            "id":        "textbackground_r",
-            "min":       0,
-            "max":       50,
-            "step":      1,
-            "unit":      "px",
-            "label":     "Background roundness",
-            "default":   6
+          "type": "range",
+          "id": "textbackground_r",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Background roundness",
+          "default": 6
         },
         {
           "type": "color",
@@ -558,11 +784,11 @@ margin-top: 20px;
           "default": "#191919"
         },
         {
-            "type": "text",
-            "id": "textbackground_a",
-            "label": "Background opacity",
-            "default": "80",
-            "info": "Range: 0-100 Percent"
+          "type": "text",
+          "id": "textbackground_a",
+          "label": "Background opacity",
+          "default": "80",
+          "info": "Range: 0-100 Percent"
         },
         {
           "type": "header",
@@ -572,22 +798,22 @@ margin-top: 20px;
           "type": "textarea",
           "id": "text1",
           "label": "Text 1",
-		  "default": "Ready To",
-		  "info": "Empty field delete text"
+          "default": "Ready To",
+          "info": "Empty field delete text"
         },
         {
           "type": "textarea",
           "id": "text2",
           "label": "Text 2",
-		  "default": "Use Unique<br>Demos",
-		  "info": "<br> = new string. Empty field delete text"
+          "default": "Use Unique<br>Demos",
+          "info": "<br> = new string. Empty field delete text"
         },
         {
           "type": "textarea",
           "id": "text3",
           "label": "Text 3",
-		  "default": "Optimized for speed, website that sells",
-		  "info": "<br> = new string. Empty field delete text"
+          "default": "Optimized for speed, website that sells",
+          "info": "<br> = new string. Empty field delete text"
         },
         {
           "type": "text",
@@ -600,14 +826,14 @@ margin-top: 20px;
           "id": "button_link_size",
           "label": "Button as link size",
           "default": "17",
-		  "info": "Integer in px"
+          "info": "Integer in px"
         },
         {
           "type": "text",
           "id": "button_link_top",
           "label": "Button as link top offset",
           "default": "5",
-		  "info": "Integer in px"
+          "info": "Integer in px"
         },
         {
           "type": "header",
@@ -618,7 +844,7 @@ margin-top: 20px;
           "id": "button2",
           "label": "Show button 2",
           "default": false,
-		  "info": "Work with option \"Show Button?\""
+          "info": "Work with option \"Show Button?\""
         },
         {
           "type": "url",
@@ -664,9 +890,9 @@ margin-top: 20px;
           "default": "#ffffff"
         },
         {
-          "type": "color",
+          "type": "color_background",
           "id": "color_bgbase",
-          "label": "Background Color",
+          "label": "Background Color (color sólido o degradado)",
           "default": "#2879fe"
         },
         {
@@ -676,9 +902,9 @@ margin-top: 20px;
           "default": "#ffffff"
         },
         {
-          "type": "color",
+          "type": "color_background",
           "id": "color_bgactive",
-          "label": "Background Active Color",
+          "label": "Background Active Color (color sólido o degradado)",
           "default": "#2267d8"
         },
         {
@@ -692,9 +918,9 @@ margin-top: 20px;
           "default": "#ffffff"
         },
         {
-          "type": "color",
+          "type": "color_background",
           "id": "color_bgbase2",
-          "label": "Button 2 Background Color",
+          "label": "Button 2 Background Color (color sólido o degradado)",
           "default": "#2879fe"
         },
         {
@@ -704,9 +930,9 @@ margin-top: 20px;
           "default": "#ffffff"
         },
         {
-          "type": "color",
+          "type": "color_background",
           "id": "color_bgactive2",
-          "label": "Button 2 Background Active Color",
+          "label": "Button 2 Background Active Color (color sólido o degradado)",
           "default": "#2267d8"
         },
         {
@@ -727,11 +953,345 @@ margin-top: 20px;
         },
         {
           "type": "header",
+          "content": "Botón 1: Diseño e icono"
+        },
+        {
+          "type": "image_picker",
+          "id": "btn1_icon",
+          "label": "Botón 1: Imagen del icono"
+        },
+        {
+          "type": "range",
+          "id": "btn1_icon_width",
+          "label": "Botón 1: Tamaño del icono",
+          "min": 12,
+          "max": 64,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "type": "select",
+          "id": "btn1_icon_side",
+          "label": "Botón 1: Posición del icono",
+          "options": [
+            {
+              "value": "left",
+              "label": "Izquierda"
+            },
+            {
+              "value": "right",
+              "label": "Derecha"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "range",
+          "id": "btn1_font_size",
+          "label": "Botón 1: Tamaño del texto",
+          "min": 10,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "type": "select",
+          "id": "btn1_font_weight",
+          "label": "Botón 1: Grosor del texto",
+          "options": [
+            {
+              "value": "400",
+              "label": "Normal"
+            },
+            {
+              "value": "500",
+              "label": "Medio"
+            },
+            {
+              "value": "600",
+              "label": "Seminegrita"
+            },
+            {
+              "value": "700",
+              "label": "Negrita"
+            }
+          ],
+          "default": "500"
+        },
+        {
+          "type": "range",
+          "id": "btn1_padding_x",
+          "label": "Botón 1: Espacio horizontal",
+          "min": 0,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 24
+        },
+        {
+          "type": "range",
+          "id": "btn1_padding_y",
+          "label": "Botón 1: Espacio vertical",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "type": "range",
+          "id": "btn1_radius",
+          "label": "Botón 1: Esquinas redondeadas",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "default": 6
+        },
+        {
+          "type": "range",
+          "id": "btn1_border_width",
+          "label": "Botón 1: Grosor del borde",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "color",
+          "id": "btn1_border_color",
+          "label": "Botón 1: Color del borde",
+          "default": "#2879fe"
+        },
+        {
+          "type": "color",
+          "id": "btn1_border_hover",
+          "label": "Botón 1: Borde en hover",
+          "default": "#2267d8"
+        },
+        {
+          "type": "range",
+          "id": "btn1_hover_lift",
+          "label": "Botón 1: Elevación en hover",
+          "min": 0,
+          "max": 12,
+          "step": 1,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "btn1_shadow_x",
+          "label": "Botón 1: Sombra horizontal",
+          "min": -20,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "btn1_shadow_y",
+          "label": "Botón 1: Sombra vertical",
+          "min": -20,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "btn1_shadow_blur",
+          "label": "Botón 1: Difuminado sombra",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "color",
+          "id": "btn1_shadow_color",
+          "label": "Botón 1: Color sombra",
+          "default": "#000000"
+        },
+        {
+          "type": "header",
+          "content": "Botón 2: Diseño e icono"
+        },
+        {
+          "type": "image_picker",
+          "id": "btn2_icon",
+          "label": "Botón 2: Imagen del icono"
+        },
+        {
+          "type": "range",
+          "id": "btn2_icon_width",
+          "label": "Botón 2: Tamaño del icono",
+          "min": 12,
+          "max": 64,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "type": "select",
+          "id": "btn2_icon_side",
+          "label": "Botón 2: Posición del icono",
+          "options": [
+            {
+              "value": "left",
+              "label": "Izquierda"
+            },
+            {
+              "value": "right",
+              "label": "Derecha"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "range",
+          "id": "btn2_font_size",
+          "label": "Botón 2: Tamaño del texto",
+          "min": 10,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "type": "select",
+          "id": "btn2_font_weight",
+          "label": "Botón 2: Grosor del texto",
+          "options": [
+            {
+              "value": "400",
+              "label": "Normal"
+            },
+            {
+              "value": "500",
+              "label": "Medio"
+            },
+            {
+              "value": "600",
+              "label": "Seminegrita"
+            },
+            {
+              "value": "700",
+              "label": "Negrita"
+            }
+          ],
+          "default": "500"
+        },
+        {
+          "type": "range",
+          "id": "btn2_padding_x",
+          "label": "Botón 2: Espacio horizontal",
+          "min": 0,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 24
+        },
+        {
+          "type": "range",
+          "id": "btn2_padding_y",
+          "label": "Botón 2: Espacio vertical",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "type": "range",
+          "id": "btn2_radius",
+          "label": "Botón 2: Esquinas redondeadas",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "default": 6
+        },
+        {
+          "type": "range",
+          "id": "btn2_border_width",
+          "label": "Botón 2: Grosor del borde",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "color",
+          "id": "btn2_border_color",
+          "label": "Botón 2: Color del borde",
+          "default": "#2879fe"
+        },
+        {
+          "type": "color",
+          "id": "btn2_border_hover",
+          "label": "Botón 2: Borde en hover",
+          "default": "#2267d8"
+        },
+        {
+          "type": "range",
+          "id": "btn2_hover_lift",
+          "label": "Botón 2: Elevación en hover",
+          "min": 0,
+          "max": 12,
+          "step": 1,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "btn2_shadow_x",
+          "label": "Botón 2: Sombra horizontal",
+          "min": -20,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "btn2_shadow_y",
+          "label": "Botón 2: Sombra vertical",
+          "min": -20,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "btn2_shadow_blur",
+          "label": "Botón 2: Difuminado sombra",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "color",
+          "id": "btn2_shadow_color",
+          "label": "Botón 2: Color sombra",
+          "default": "#000000"
+        },
+        {
+          "type": "header",
           "content": "Custom Html"
         },
         {
           "type": "paragraph",
-          "content": "Edit variables and content by [Documentation: Options](\/\/zulijani.com\/slider-revolution\/documentation\/documentation.html\/documentation.html#options). Create your custom information."
+          "content": "Edit variables and content by [Documentation: Options](//zulijani.com/slider-revolution/documentation/documentation.html/documentation.html#options). Create your custom information."
         },
         {
           "type": "select",
@@ -753,8 +1313,8 @@ margin-top: 20px;
           "type": "textarea",
           "id": "code",
           "label": "Custom Html",
-          "info": "[Documentation: Options](http:\/\/zulijani.com\/slider-revolution\/documentation\/documentation.html)",
-		  "default": "<img src=\"\/\/cdn.shopify.com\/s\/files\/1\/0130\/5041\/3114\/files\/home1_01.png?v=1530224249\" alt=\"slide1\" data-bgposition=\"center center\" data-bgfit=\"cover\" data-bgrepeat=\"no-repeat\"><div class=\"tp-caption tp-caption1 lfb stb text-center\" data-x=\"center\" data-y=\"center\" data-hoffset=\"0\" data-voffset=\"-20\" data-speed=\"600\" data-start=\"900\" data-easing=\"Power4.easeOut\" data-endeasing=\"Power4.easeIn\">\n<div class=\"tp-caption1-wd-1\">Multipurpose<\/div>\n<div class=\"tp-caption1-wd-2\">Premium<br>Shopify Theme<\/div>\n<div class=\"tp-caption1-wd-3\">30 skins, powerful features, great support, exclusive offer<\/div>\n<div class=\"tp-caption1-wd-4\"><a href=\"#\" class=\"btn btn-xl\" data-text=\"SHOP NOW!\">SHOP NOW!<\/a><\/div>\n<\/div>"
+          "info": "[Documentation: Options](http://zulijani.com/slider-revolution/documentation/documentation.html)",
+          "default": "<img src=\"//cdn.shopify.com/s/files/1/0130/5041/3114/files/home1_01.png?v=1530224249\" alt=\"slide1\" data-bgposition=\"center center\" data-bgfit=\"cover\" data-bgrepeat=\"no-repeat\"><div class=\"tp-caption tp-caption1 lfb stb text-center\" data-x=\"center\" data-y=\"center\" data-hoffset=\"0\" data-voffset=\"-20\" data-speed=\"600\" data-start=\"900\" data-easing=\"Power4.easeOut\" data-endeasing=\"Power4.easeIn\">\n<div class=\"tp-caption1-wd-1\">Multipurpose</div>\n<div class=\"tp-caption1-wd-2\">Premium<br>Shopify Theme</div>\n<div class=\"tp-caption1-wd-3\">30 skins, powerful features, great support, exclusive offer</div>\n<div class=\"tp-caption1-wd-4\"><a href=\"#\" class=\"btn btn-xl\" data-text=\"SHOP NOW!\">SHOP NOW!</a></div>\n</div>"
         },
         {
           "type": "header",
@@ -773,21 +1333,21 @@ margin-top: 20px;
           "default": "#191919"
         },
         {
-          "type":      "range",
-          "id":        "show_mask_alpha",
-          "min":       0,
-          "max":       100,
-          "step":      1,
-          "unit":      "%",
-          "label":     "Image mask opacity",
-          "default":   30
+          "type": "range",
+          "id": "show_mask_alpha",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Image mask opacity",
+          "default": 30
         }
       ]
     },
     {
       "type": "banner_item",
       "name": "Banner",
-	  "limit": 1,
+      "limit": 1,
       "settings": [
         {
           "type": "image_picker",
@@ -920,14 +1480,14 @@ margin-top: 20px;
           "id": "text1",
           "label": "Small Text",
           "default": "GREAT SUMMER CLEARANCE SALES",
-		  "info": "New line = <br>"
+          "info": "New line = <br>"
         },
         {
           "type": "textarea",
           "id": "text2",
           "label": "Big Text",
-          "default": "GET UP TO <span style=\"color: #2879fe\">70% OFF<\/span>",
-		  "info": "New line = <br>"
+          "default": "GET UP TO <span style=\"color: #2879fe\">70% OFF</span>",
+          "info": "New line = <br>"
         },
         {
           "type": "header",
@@ -943,14 +1503,14 @@ margin-top: 20px;
           "type": "image_picker",
           "id": "icon_image",
           "label": "Icon image",
-		  "info": "Use PNG image. Recommended size 124x38px"
+          "info": "Use PNG image. Recommended size 124x38px"
         },
         {
           "type": "text",
           "id": "width",
           "label": "Icon width. In pixel",
           "default": "128",
-		  "info": "Integer"
+          "info": "Integer"
         },
         {
           "type": "header",
@@ -991,11 +1551,11 @@ margin-top: 20px;
           "default": "#ffffff"
         },
         {
-            "type": "text",
-            "id": "background_alpha",
-            "label": "Base background opacity",
-            "default": "90",
-            "info": "Range: 0-100 Percent"
+          "type": "text",
+          "id": "background_alpha",
+          "label": "Base background opacity",
+          "default": "90",
+          "info": "Range: 0-100 Percent"
         },
         {
           "type": "color",
@@ -1004,46 +1564,46 @@ margin-top: 20px;
           "default": "#2879fe"
         },
         {
-            "type": "text",
-            "id": "background_alpha_a",
-            "label": "Active background opacity",
-            "default": "90",
-            "info": "Range: 0-100 Percent"
+          "type": "text",
+          "id": "background_alpha_a",
+          "label": "Active background opacity",
+          "default": "90",
+          "info": "Range: 0-100 Percent"
         },
         {
           "type": "paragraph",
           "content": "Border color"
         },
         {
-            "type": "color",
-            "id": "cbtnbor",
-            "label": "Base border color",
-            "default": "rgba(0,0,0,0)"
+          "type": "color",
+          "id": "cbtnbor",
+          "label": "Base border color",
+          "default": "rgba(0,0,0,0)"
         },
         {
-            "type": "text",
-            "id": "border_alpha",
-            "label": "Active border opacity",
-            "default": "0",
-            "info": "Range: 0-100 Percent"
+          "type": "text",
+          "id": "border_alpha",
+          "label": "Active border opacity",
+          "default": "0",
+          "info": "Range: 0-100 Percent"
         },
         {
-            "type": "color",
-            "id": "acbtnbor",
-            "label": "Active border color",
-            "default": "rgba(0,0,0,0)"
+          "type": "color",
+          "id": "acbtnbor",
+          "label": "Active border color",
+          "default": "rgba(0,0,0,0)"
         },
         {
-            "type": "text",
-            "id": "border_alpha_a",
-            "label": "Active border opacity",
-            "default": "0",
-            "info": "Range: 0-100 Percent"
+          "type": "text",
+          "id": "border_alpha_a",
+          "label": "Active border opacity",
+          "default": "0",
+          "info": "Range: 0-100 Percent"
         },
-		{
+        {
           "type": "header",
           "content": "Custom html block",
-		  "info": "If you are want to use custom buttons, please uncheck option \"Use link\" for the banner. You can not use custom link with enabled option \"Use link\", html of the banner will broke. Option you can find after banner image."
+          "info": "If you are want to use custom buttons, please uncheck option \"Use link\" for the banner. You can not use custom link with enabled option \"Use link\", html of the banner will broke. Option you can find after banner image."
         },
         {
           "type": "checkbox",
@@ -1103,7 +1663,7 @@ margin-top: 20px;
           "type": "textarea",
           "id": "custom_html",
           "label": "Custom html",
-          "info": "Buttons code: <div class=\"custom-buttons\"><a href=\"#your_link\" class=\"btn\">Women’s<\/a><a href=\"#your_link\" class=\"btn\">Men’s<\/a><\/div>"
+          "info": "Buttons code: <div class=\"custom-buttons\"><a href=\"#your_link\" class=\"btn\">Women’s</a><a href=\"#your_link\" class=\"btn\">Men’s</a></div>"
         },
         {
           "type": "checkbox",
@@ -1124,10 +1684,10 @@ margin-top: 20px;
           "info": "Optional"
         },
         {
-            "type": "text",
-            "id": "text_b_1",
-            "label": "Text button 1",
-            "default": "SHOP WOMEN"
+          "type": "text",
+          "id": "text_b_1",
+          "label": "Text button 1",
+          "default": "SHOP WOMEN"
         },
         {
           "type": "checkbox",
@@ -1142,10 +1702,10 @@ margin-top: 20px;
           "info": "Optional"
         },
         {
-            "type": "text",
-            "id": "text_b_2",
-            "label": "Text button 2",
-            "default": "SHOP MEN"
+          "type": "text",
+          "id": "text_b_2",
+          "label": "Text button 2",
+          "default": "SHOP MEN"
         },
         {
           "type": "header",
@@ -1174,11 +1734,11 @@ margin-top: 20px;
           "default": "#ffffff"
         },
         {
-            "type": "text",
-            "id": "background_alpha_1",
-            "label": "Base background opacity",
-            "default": "90",
-            "info": "Range: 0-100 Percent"
+          "type": "text",
+          "id": "background_alpha_1",
+          "label": "Base background opacity",
+          "default": "90",
+          "info": "Range: 0-100 Percent"
         },
         {
           "type": "color",
@@ -1187,11 +1747,11 @@ margin-top: 20px;
           "default": "#2879fe"
         },
         {
-            "type": "text",
-            "id": "background_alpha_a_1",
-            "label": "Active background opacity",
-            "default": "90",
-            "info": "Range: 0-100 Percent"
+          "type": "text",
+          "id": "background_alpha_a_1",
+          "label": "Active background opacity",
+          "default": "90",
+          "info": "Range: 0-100 Percent"
         },
         {
           "type": "header",
@@ -1220,11 +1780,11 @@ margin-top: 20px;
           "default": "#ffffff"
         },
         {
-            "type": "text",
-            "id": "background_alpha_2",
-            "label": "Base background opacity",
-            "default": "90",
-            "info": "Range: 0-100 Percent"
+          "type": "text",
+          "id": "background_alpha_2",
+          "label": "Base background opacity",
+          "default": "90",
+          "info": "Range: 0-100 Percent"
         },
         {
           "type": "color",
@@ -1233,11 +1793,11 @@ margin-top: 20px;
           "default": "#2879fe"
         },
         {
-            "type": "text",
-            "id": "background_alpha_a_2",
-            "label": "Active background opacity",
-            "default": "90",
-            "info": "Range: 0-100 Percent"
+          "type": "text",
+          "id": "background_alpha_a_2",
+          "label": "Active background opacity",
+          "default": "90",
+          "info": "Range: 0-100 Percent"
         }
       ]
     }

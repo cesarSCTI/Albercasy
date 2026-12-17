@@ -19,7 +19,9 @@
             <li>
               <a href="{{ child_level_3.url }}"><span>{{ child_level_3.title }}</span></a>
 
-              {%- capture return -%}{%- include "get_linklist_dropdown", link: child_level_3 -%}{%- endcapture -%}{%- assign return = return | split: "%%" -%}{%- assign has_drop_down = return | first | strip -%}{%- assign child_list_handle = return | last | strip -%}
+              {%- capture return -%}{%- include "get_linklist_dropdown", link: child_level_3 -%}{%- endcapture -%}
+              {%- assign return = return | split: "%%" -%}{%- assign has_drop_down = return | first | strip -%}
+              {%- assign child_list_handle = return | last | strip -%}
 
               {%- assign level_4 = linklists[child_list_handle] -%}
               {%- if level_4.empty? -%}

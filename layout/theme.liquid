@@ -1,5 +1,6 @@
 <!doctype html>
- <html{% if settings.use_boxed %} id="tt-boxed"{% endif %} class="no-js{% if settings.use_rtl %} rtlstyle{% endif %}" lang="{{ shop.locale }}">
+<!--[if IE 9]> <html class="ie9 no-js{% if settings.use_rtl %} rtlstyle{% endif %}" lang="{{ shop.locale }}"> <![endif]-->
+<!--[if (gt IE 9)|!(IE)]><!--> <html{% if settings.use_boxed %} id="tt-boxed"{% endif %} class="no-js{% if settings.use_rtl %} rtlstyle{% endif %}" lang="{{ shop.locale }}"> <!--<![endif]-->
 <head>
   <!-- Basic page needs ================================================== -->
   <meta charset="utf-8">
@@ -9,6 +10,8 @@
   <meta name="keywords" content="{{ "general.meta.keywords" | t }}" />
   <meta name="author" content="{{ "general.meta.author" | t }}">
   <link rel="canonical" href="{{ canonical_url }}">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+
 
   {%- if settings.favicon != blank and settings.use_favicon -%}
   	<link rel="shortcut icon" href="{{ settings.favicon | img_url: '32x32' }}" type="image/png">
@@ -35,343 +38,114 @@
 
   {%- if settings.use_countdown_timezone -%}<meta name="timezone" content="{{ settings.countdown_timezone }}">{%- endif -%}
   
+  <!-- Social meta ================================================== -->
   {%- include 'social-meta-tags' -%}
 
-  {%- comment -%} === CRITICAL INLINE (no bloquear) === {%- endcomment -%}
-<style id="critical-css">
-  /* Aísla layouts del contenido principal y permite paint parcial */
-  #tt-pageContent{ 
-    contain: layout paint style;
-    content-visibility: auto;
-    contain-intrinsic-size: 1000px;
-  }
+  <!-- Helpers ================================================== -->
 
-  /* ====== RESET + BOX-SIZING ====== */
-  *, *::before, *::after { box-sizing: border-box; }
+  <!-- CSS ================================================== -->
+  {%- if settings.font1_is_google_font -%}
+  <link href="https://fonts.googleapis.com/css?family={{ settings.font_name1 }}:100,200,300,400,500,600,700,800,900" rel="stylesheet" defer>
+  {%- endif -%}
+  {%- if settings.font_name1 != settings.font_name2 and settings.font_name2 != '' and settings.font2_is_google_font -%}
+  <link href="https://fonts.googleapis.com/css?family={{ settings.font_name2 }}:100,200,300,400,500,600,700,800,900" rel="stylesheet" defer>
+  {%- endif -%}
+  {%- if settings.popup_newsletter_show and settings.use_as_simple_popup and settings.popup_simple_fonts != "" -%}
+  {{ settings.popup_simple_fonts }}
+  {%- endif -%}
+  {{ settings.google_font_links }}
+  
+  {%- include "include_css" -%}
+  <script src="{{ 'jquery.min.js' | asset_url }}" defer="defer"></script>
+  {%- if template contains 'customers' -%}
+  {{ 'shopify_common.js' | shopify_asset_url | script_tag | remove: ' type="text/javascript"' }}
+  {{ 'customer_area.js'  | shopify_asset_url | script_tag | remove: ' type="text/javascript"' }}
+  {%- endif -%}
+  
+  <!-- Header hook for plugins ================================================== -->
+  {% unless content_for_layout contains 'data-native-collection' %}
+    {% render 'boost-sd-fallback' %}
+  {% endunless %}
+    {{ content_for_header }}
+  <!-- /Header hook for plugins ================================================== -->
 
-  /* ====== HTML / BODY ====== */
-  html { line-height: 1.15; -webkit-text-size-adjust:100%; }
-  body {
-    margin: 0;
-    font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,Arial,sans-serif;
-    color: #111;
-    background-color: #fff;
-    overflow-x: hidden;
-  }
-
-  /* ====== TIPOGRAFÍA BASE ====== */
-  h1,h2,h3,h4,h5,h6 { margin: 0 0 .5rem; font-weight: 600; line-height: 1.2; }
-  p { margin: 0 0 1rem; }
-  b,strong { font-weight: 700; }
-  a { color: #d7bd60; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  img { max-width: 100%; height: auto; border-style: none; vertical-align: middle; }
-
-  /* ====== CONTENEDOR + GRID MÍNIMO ====== */
-  .container { width:100%; margin:0 auto; padding: 0 12px; }
-  @media (min-width: 576px){ .container{ max-width: 540px; } }
-  @media (min-width: 768px){ .container{ max-width: 720px; } }
-  @media (min-width:1024px){ .container{ max-width: 960px; } }
-  @media (min-width:1200px){ .container{ max-width:1140px; } }
-
-  .row { display:flex; flex-wrap:wrap; margin-right:-12px; margin-left:-12px; }
-  .col-6 { flex:0 0 50%; max-width:50%; padding:0 12px; }
-  .col-12 { flex:0 0 100%; max-width:100%; padding:0 12px; }
-
-  /* ====== BOTONES ====== */
-  .btn { display:inline-block; padding:.6rem 1.1rem; font-weight:600; line-height:1.2; border:1px solid transparent; border-radius:.25rem; cursor:pointer; text-align:center; }
-  .btn:focus { outline: none; }
-  .btn-primary { background:#d7bd60; border-color:#d7bd60; color:#111; }
-  .btn-primary:hover { filter: brightness(.95); }
-  .btn-outline { background:transparent; border-color:#d7bd60; color:#d7bd60; }
-  .btn-outline:hover { background:#d7bd60; color:#111; }
-
-  /* ====== CABECERA ====== */
-  header, .tt-stuck-nav { background:#fff; color:#111; }
-  .header-top { font-size:.9rem; background:#f7f7f7; color:#333; }
-  .header-top a { color: inherit; text-decoration:none; }
-
-  .tt-header-holder { position:relative; z-index:10; }
-  .tt-logo img { display:block; height:auto; max-height:56px; }
-
-  .tt-desctop-menu { display:flex; align-items:center; gap: 20px; }
-  .tt-desctop-menu a { color:#111; font-weight:500; }
-  .tt-desctop-menu a:hover { color:#d7bd60; }
-
-  /* ====== BUSCADOR HEADER ====== */
-  .tt-search { position:relative; }
-  .tt-search .tt-dropdown-menu { position:relative; }
-  .tt-search .tt-dropdown-menu form { display:flex; align-items:center; gap:8px; width:100%; }
-  .tt-search .tt-search-input {
-    width: calc(80% - 40px); min-height: 40px; padding: 8px 12px;
-    border:1px solid #ddd; border-radius:4px;
-  }
-  .tt-search button[type="submit"] {
-    min-height: 40px; padding: 0 14px; border: 1px solid #d7bd60; border-radius:4px;
-    background:#d7bd60; color:#111; font-weight:600;
-  }
-
-  /* ====== NAV PEGADA ====== */
-  .tt-stuck-nav { position: sticky; top: 0; left:0; right:0; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
-
-  /* ====== HERO ====== */
-  .hero, .tt-promo-fullwidth, .banner--hero {
-    position:relative; display:flex; align-items:center; min-height: 48vh;
-    background-position:center; background-size:cover; background-repeat:no-repeat;
-  }
-  .hero .container, .tt-promo-fullwidth .container { padding-top:24px; padding-bottom:24px; }
-  .hero h1 { font-size: clamp(28px, 4vw, 44px); margin-bottom: .5rem; }
-  .hero p.lead { font-size: clamp(16px, 2vw, 20px); color:#444; margin-bottom: 1rem; }
-
-  /* ====== PRECIO ====== */
-  span.money { color:#111; font-weight:700; }
-  span.moneyCompare { color:#888; text-decoration: line-through; }
-
-  /* ====== CLS helpers ====== */
-  [hidden]{ display:none !important; }
-  img[loading="lazy"] { min-height:1px; }
-  .lazy-image { display:block; min-height: 1px; }
-  .placeholder-rect { background:#f1f1f1; }
-
-  @media (max-width: 991px){
-    .tt-desctop-menu { display:none; }
-    .tt-logo img { max-height:48px; }
-    .hero, .tt-promo-fullwidth, .banner--hero { min-height: 40vh; }
-  }
-
-  .boost-sd__product-price-content, .price, .tt-price { 
-    display: inline-block; min-height: 1.4em; min-width: 4.5ch;
-  }
-
-  .boost-sd__format-currency.is-zero{ visibility: hidden; }
-  /* ===== HOME ONLY (Shopify) ===== */
-body.template-index {
-  /* Usa sistema para reducir bloqueo por webfonts (puedes quitar si necesitas tu tipografía) */
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
-  text-rendering: optimizeLegibility;
-}
-
-/* Header estable: evita CLS por cambio de altura en sticky */
-body.template-index .site-header,
-body.template-index header[role="banner"] {
-  min-height: 64px;
-  contain: layout paint; /* menos reflows cuando cambia el menú */
-}
-
-/* HERO de portada: reserva espacio y evita parpadeo */
-body.template-index .layout-box01-wrapper {
-  position: relative;
-  overflow: hidden;
-  /* reserva de relación (ajusta 16/9 o 21/9 según tu creatividad) */
-  aspect-ratio: 16/9;
-  background-color: #f6f6f6; /* color neutro para evitar flash en carga */
-}
-
-/* Si el hero usa <img> absoluto tipo "cover" */
-body.template-index .layout-box01-wrapper > img,
-body.template-index .layout-box01-wrapper > picture > img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;           /* emula background-size: cover */
-  object-position: center;     /* puedes cambiar a top|bottom según diseño */
-  transform: translateZ(0);    /* acelera compositing */
-}
-
-/* Botones above-fold: transiciones cortas y baratas */
-body.template-index .btn,
-body.template-index a.button,
-body.template-index .tt-btn,
-body.template-index .shopify-payment-button__button {
-  transition: transform .15s ease, opacity .15s ease;
-  will-change: transform;
-}
-body.template-index .btn:hover,
-body.template-index a.button:hover,
-body.template-index .tt-btn:hover {
-  transform: translateY(-1px);
-}
-
-/* Mensajes/Badges (OFERTA, etc.) sin sombras pesadas */
-body.template-index .badge,
-body.template-index [class*="badge"],
-body.template-index .sale-badge {
-  box-shadow: none !important;
-  filter: none !important;
-}
-
-/* ===== Producto destacado / carruseles del home ===== */
-
-/* Contenedor de imagen: bloque y relación cuadrada para evitar CLS */
-body.template-index .product-card__image,
-body.template-index .product-item__image,
-body.template-index .boost-sd__product-item .boost-sd__image-wrapper,
-body.template-index [class*="product"] .media,
-body.template-index .grid__item .media {
-  aspect-ratio: 1/1;           /* ajusta a 4/3 si tus fotos son rectangulares */
-  background-color: #f2f2f2;   /* placeholder */
-  overflow: hidden;
-}
-
-/* Imágenes dentro de tarjetas: ocupan todo el wrapper */
-body.template-index .product-card__image img,
-body.template-index .product-item__image img,
-body.template-index .boost-sd__product-item img,
-body.template-index [class*="product"] .media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;               /* elimina gaps en inline images */
-}
-
-/* Prevenir saltos por precio/título */
-body.template-index .product-card__title,
-body.template-index .product-item__title,
-body.template-index .boost-sd__product-title {
-  min-height: 2.6em;           /* reserva 2 líneas aprox. */
-}
-body.template-index .price,
-body.template-index .product-card__price {
-  min-height: 1.4em;           /* espacio reservado para precio */
-}
-
-/* Carruseles: animar solo con transform/opacity (no layout) */
-body.template-index .slick-track,
-body.template-index .swiper-wrapper {
-  will-change: transform;
-}
-body.template-index .slick-slide,
-body.template-index .swiper-slide {
-  backface-visibility: hidden;
-  transform: translateZ(0);
-}
-
-/* ===== Imágenes genéricas: reglas seguras ===== */
-body.template-index img {
-  max-width: 100%;
-  height: auto;
-}
-
-/* ===== Menos trabajo en el main thread ===== */
-@media (prefers-reduced-motion: reduce) {
-  body.template-index * {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* Parallax/desenfoques (si el tema los usa) → desactivados en home */
-body.template-index .parallax,
-body.template-index .jarallax,
-body.template-index [class*="parallax"] {
-  background-attachment: scroll !important;
-  transform: none !important;
-  filter: none !important;
-}
-
-</style>
-
-{%- comment -%} Preconnect: solo lo esencial (≤4) {%- endcomment -%}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-{%- comment -%} Google Fonts CSS2 no bloqueante {%- endcomment -%}
-<link rel="preload" as="style"
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap"></noscript>
-
-{{ 'theme.css' | asset_url | stylesheet_tag }}
-
-{%- comment -%} CSS no crítico → print hack
- <link rel="stylesheet" href="{{ 'core.css' | asset_url }}" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{{ 'components.css' | asset_url }}" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{{ 'grid.css'       | asset_url }}" media="print" onload="this.media='all'">
-
-{%- comment -%} CSS base (estructura) con preload + onload {%- endcomment -%}
-<link rel="preload" href="{{ 'pages.css' | asset_url }}" onload="this.onload=null;this.rel='stylesheet'">
-
-<noscript>
-
-  <link rel="stylesheet" href="{{ 'components.css' | asset_url }}">
-  <link rel="stylesheet" href="{{ 'grid.css'  | asset_url }}">
-  <link rel="stylesheet" href="{{ 'core.css'  | asset_url }}">
-  <link rel="stylesheet" href="{{ 'pages.css'      | asset_url }}">
-
-</noscript>
- {%- endcomment -%}
-
-{%- if settings.use_rtl -%}
-<link rel="stylesheet" href="{{ 'style-rtl.css' | asset_url }}" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="{{ 'style-rtl.css' | asset_url }}"></noscript>
-{%- endif -%}
-
-<!-- jQuery local (defer) -->
-<script src="{{ 'jquery.min.js' | asset_url }}" defer></script>
-
-{{ content_for_header }}
-
-{%- unless settings.show_emptyreview -%}
-<style>[data-rating="0.0"]{ display:none !important; }</style>
-{%- endunless -%}
-
-<!-- ======= Google Tag Manager: mover a idle para reducir TBT ======= -->
-<script>
-(function(w,d,s,l,i){
-  function start(){
-    w[l]=w[l]||[]; w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
-    var f=d.getElementsByTagName(s)[0], j=d.createElement(s), dl=l!='dataLayer' ? '&l='+l : '';
-    j.async=1; j.defer=1; j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
-    f.parentNode.insertBefore(j,f);
-  }
-  if ('requestIdleCallback' in window) requestIdleCallback(start, {timeout:1500});
-  else setTimeout(start, 1000);
-})(window,document,'script','dataLayer','GTM-M9QVPXNJ');
-</script>
-<!-- ======= /GTM ======= -->
-
+  {%- unless settings.show_emptyreview -%}
+  <style>
+    [data-rating="0.0"]{
+      display:none !important;
+    }
+  </style>
+  {%- endunless -%}
+  <!-- Google Tag Manager --> <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-53RX83T');</script> <!-- End Google Tag Manager -->
 <style>
-  button.slick-arrow { z-index: 99999 !important; }
-  button.tt-btn-zomm.tt-top-right.tt-btn-zomm-product-page { display: none; }
+  button.slick-arrow {
+    z-index: 99999 !important;
+}
+  button.tt-btn-zomm.tt-top-right.tt-btn-zomm-product-page {
+    display: none;
+}
 </style>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "o8urjbd8xg");
+</script>
+  <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-M9QVPXNJ');</script>
+<!-- End Google Tag Manager -->
 
+<script>
+// Limpiar el parámetro srsltid cuando la página carga
+(function() {
+    if (window.location.search.includes('srsltid')) {
+        const cleanUrl = window.location.href.split('?')[0];
+        window.history.replaceState({}, document.title, cleanUrl);
+    }
+})();
+</script>
 </head>
-<body class="page{{ template }}"
-      {% if template contains '404' %}id="template404"{% elsif settings.use_scale_product_image %}
+<body class="page{{ template }}" {% if template contains '404' %}id="template404"{% elsif settings.use_scale_product_image %}
       id="same_product_height"{% if settings.notsamewidth %} data-type="not_same_width"{% endif %}{% endif %}
       {% if request.design_mode %} data-supportcode="{{ settings.supportcode }}"{% endif %}>
+  
+  <!-- Google Tag Manager (noscript) --> <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-53RX83T" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript> <!-- End Google Tag Manager (noscript) -->
 
   <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M9QVPXNJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
-
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M9QVPXNJ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+  
   {%- if settings.show_helper -%}{%- section "show-helper" -%}{%- endif -%}
   {%- if settings.show_preloader -%}{%- include "main-loader" -%}{%- endif -%}
 
   {%- if settings.header_design == "header_type_1" -%}
-    {%- capture var_header -%}{%- section "header-template" -%}{%- endcapture -%}
-    {{ var_header }}
+  {%- capture var_header -%}{%- section "header-template" -%}{%- endcapture -%}
+  {{ var_header }}
   {%- else -%}
-    {%- if settings.header_design == "header_type_2" -%}
-      {%- capture var_header -%}{% section 'header-template-2' %}{%- endcapture -%}
-    {%- elsif settings.header_design == "header_type_3" -%}
-      {%- capture var_header -%}{% section 'header-template-3' %}{%- endcapture -%}
-    {%- elsif settings.header_design == "header_type_4" -%}
-      {%- capture var_header -%}{% section 'header-template-4' %}{%- endcapture -%}
-    {%- elsif settings.header_design == "header_type_5" -%}
-      {%- capture var_header -%}{% section 'header-template-5' %}{%- endcapture -%}
-    {%- endif -%}
-    {%- if var_header contains '<div class="CATEGORIE MOBILE"></div>' -%}
-      {%- capture var_categorie_button -%}{% if settings.header_design == "header_type_4" %}{% section 'categorie-button-icons-menu' %}{% else %}{% section 'categorie-button' %}{% endif %}{%- endcapture -%}
-      {{ var_categorie_button | split:"[PARTMOBILE]" | first | append: "</div>" }}
-      {%- assign var_categorie_mobile = var_categorie_button | split:"[PARTMOBILE]" | last | split: "[/PARTMOBILE]" | first -%}
-      {%- assign var_categorie_button = var_categorie_button | split:"[PART]" | last | split: "[/PART]" | first -%}
-      {{ var_header | replace: '<div class="CATEGORIE MOBILE"></div>', var_categorie_mobile | replace: "[CATEGORIE, PLEASE SAVE PAGE]", var_categorie_button }}
-    {%- else -%}
-      {{ var_header }}
-    {%- endif -%}
+  {%- if settings.header_design == "header_type_2" -%}
+  {%- capture var_header -%}{% section 'header-template-2' %}{%- endcapture -%}
+  {%- elsif settings.header_design == "header_type_3" -%}
+  {%- capture var_header -%}{% section 'header-template-3' %}{%- endcapture -%}
+  {%- elsif settings.header_design == "header_type_4" -%}
+  {%- capture var_header -%}{% section 'header-template-4' %}{%- endcapture -%}
+  {%- elsif settings.header_design == "header_type_5" -%}
+  {%- capture var_header -%}{% section 'header-template-5' %}{%- endcapture -%}
+  {%- endif -%}
+  {%- if var_header contains '<div class="CATEGORIE MOBILE"></div>' -%}
+  {%- capture var_categorie_button -%}{% if settings.header_design == "header_type_4" %}{% section 'categorie-button-icons-menu' %}{% else %}{% section 'categorie-button' %}{% endif %}{%- endcapture -%}
+  {{ var_categorie_button | split:"[PARTMOBILE]" | first | append: "</div>" }}
+  {%- assign var_categorie_mobile = var_categorie_button | split:"[PARTMOBILE]" | last | split: "[/PARTMOBILE]" | first -%}
+  {%- assign var_categorie_button = var_categorie_button | split:"[PART]" | last | split: "[/PART]" | first -%}
+  {{ var_header | replace: '<div class="CATEGORIE MOBILE"></div>', var_categorie_mobile | replace: "[CATEGORIE, PLEASE SAVE PAGE]", var_categorie_button }}
+  {%- else -%}
+  {{ var_header }}
+  {%- endif -%}
   {%- endif -%}
   
   {% if settings.show_breadcrumbs %}{%- include "breadcrumb" -%}{% endif %}
@@ -382,29 +156,27 @@ body.template-index [class*="parallax"] {
   {% section 'icon-banners-footer' %}
   {%- assign blockinuse = '' -%}
   {%- for i in (1..5) -%}
-    {%- assign footer_position = 'footer_position_' | append: i -%}{%- assign csection = settings[footer_position] -%}
-    {%- if csection != 'none' -%}
-      {%- unless blockinuse contains csection -%}{%- assign blockinuse = blockinuse | append: csection | append: '%%' -%}
-        {%- case csection -%}
-          {%- when "footer-section-subscribe" -%}{%- section "footer-section-subscribe" -%}
-          {%- when "footer-section-blurbs" -%}{%- section "footer-section-blurbs" -%}
-          {%- when "footer-section-text_plus_image_vertical" -%}{%- section "footer-section-text_plus_image_vertical" -%}
-          {%- when "footer-section-iconbanners" -%}{%- section "footer-section-iconbanners" -%}
-          {%- else -%}{%- section "footer-template" -%}
-        {%- endcase -%}
-      {%- endunless -%}
-    {%- endif -%}
+  {%- assign footer_position = 'footer_position_' | append: i -%}{%- assign csection = settings[footer_position] -%}
+  {%- if csection != 'none' -%}
+  {%- unless blockinuse contains csection -%}{%- assign blockinuse = blockinuse | append: csection | append: '%%' -%}
+  {%- case csection -%}
+  {%- when "footer-section-subscribe" -%}{%- section "footer-section-subscribe" -%}
+  {%- when "footer-section-blurbs" -%}{%- section "footer-section-blurbs" -%}
+  {%- when "footer-section-text_plus_image_vertical" -%}{%- section "footer-section-text_plus_image_vertical" -%}
+  {%- when "footer-section-iconbanners" -%}{%- section "footer-section-iconbanners" -%}
+  {%- else -%}{%- section "footer-template" -%}
+  {%- endcase -%}
+  {%- endunless -%}{%- endif -%}
   {%- endfor -%}
 
   {%- if settings.show_footer_instagram_section -%}
-    {%- section "footer-section-instagram" -%}
+  {%- section "footer-section-instagram" -%}
   {%- endif -%}
-  {%- if settings.show_back_to_top_button -%}<a href="#" class="tt-back-to-top">{{ 'general.general.to_top_button' | t }}</a>{% endif -%}
+  {%- if settings.show_back_to_top_button -%}<a href="#" class="tt-back-to-top">{{ 'general.general.to_top_button' | t }}</a>{% endif %}
   {%- if settings.product_item_show_quickview -%}
-    {%- if content_for_layout contains 'data-target="#ModalquickView"' or content_for_layout contains "index_sectiontabs" or template contains "product" -%}{%- include "modal-quickview" -%}
-    {%- elsif template == "index" and settings.home_page_layout == 'home-page_layout-2' -%}{%- include "modal-quickview" -%}
-    {%- endif -%}
-  {%- endif -%}
+  {%- if content_for_layout contains 'data-target="#ModalquickView"' or content_for_layout contains "index_sectiontabs" or template contains "product" -%}{%- include "modal-quickview" -%}
+  {%- elsif template == "index" and settings.home_page_layout == 'home-page_layout-2' -%}{%- include "modal-quickview" -%}
+  {%- endif -%}{%- endif -%}
   {%- if settings.show_addtocart_popup -%}{%- include "modal-addtocart" -%}{%- endif -%}
   {%- include "preloader-ajax" -%}
 
@@ -458,6 +230,44 @@ body.template-index [class*="parallax"] {
         seeallresults = '{{ "general.search.see_all_results" | t | strip_newlines }}';
         
     var small_image = '{{ 'dummy.png' | asset_url }}';
+    
+    {% if settings.terms_cond_checkbox_show %}
+    window.addEventListener('DOMContentLoaded', function() {      
+      var $buyinoneclick = $('.buyinoneclick');
+      if($buyinoneclick.length){
+        $buyinoneclick.first().bind('DOMNodeInserted', function() {
+          setTimeout(function(){
+            var $shopifypaymentbutton = $('.buyinoneclick').find(".shopify-payment-button__button");
+            if($shopifypaymentbutton.length){
+              $buyinoneclick.hide();
+              setTimeout(function(){
+                $(".shopify-payment-button__button").attr('disabled', true);
+                $buyinoneclick.fadeIn()
+              }, 300);
+            }
+          }, 0);
+        });
+      }
+
+      $('body').on('click', '.term-conditions-checkbox-js input', function(e){
+        var _ = $(this).closest('.term-conditions-checkbox-js').parent().parent(),
+            a = _.find('a[href*="checkout"]'),
+            b = _.find('button[name=checkout]'),
+            b2 = _.find('.buyinoneclick button'),
+            text = '{{ settings.terms_cond_checkbox_texterr }}';
+            if($(this).is(':checked')){
+              a.length && a.removeClass('disabled');
+              b.length && b.removeAttr('disabled');
+              b2.length && b2.removeAttr('disabled');
+            }
+        else{
+          a.length && a.addClass('disabled');
+          b.length && b.attr('disabled', true);
+          b2.length && b2.attr('disabled', true);
+        }
+      });
+    });
+    {% endif %}
   </script>
   
   {%- include "include_js" -%}
@@ -467,117 +277,358 @@ body.template-index [class*="parallax"] {
   {%- include 'modal-wishlist-alert' -%}
   {%- section "promo-fixed" -%}
 
-  {%- comment -%} ====== Slider Revolution: cargar SOLO si está presente en la página ====== {%- endcomment -%}
-  {%- assign uses_rev = false -%}
-  {%- if content_for_layout contains 'rev_slider' or content_for_layout contains 'tp-revslider-mainul' -%}{% assign uses_rev = true %}{%- endif -%}
-  {%- if template == 'index' and uses_rev -%}
-    <script defer src="{{ 'jquery.themepunch.revolution_full.min.js' | asset_url }}"></script>
-    {%- comment -%} Si tienes CSS propio de Revolution, hazlo no-bloqueante igual que el resto {%- endcomment -%}
-    {%- if 'revolution.css' -%}
-      <link rel="preload" as="style" href="{{ 'revolution.css' | asset_url }}" onload="this.onload=null;this.rel='stylesheet'">
-      <noscript><link rel="stylesheet" href="{{ 'revolution.css' | asset_url }}"></noscript>
-    {%- endif -%}
-  {%- endif -%}
-
   {%- if settings.all_links_is_external or settings.menu_links_is_external or settings.external_links_is_external -%}
-  <script defer>
+  <script>
     window.addEventListener('DOMContentLoaded', function() {
       {% if settings.all_links_is_external %}
-      document.querySelectorAll('a').forEach(a => a.setAttribute('target','_blank'));
+      jQuery('a').attr('target', '_blank');
       {% endif %}
       {% if settings.menu_links_is_external %}
-      document.querySelectorAll('.tt-desctop-menu a, .panel-menu a').forEach(a => a.setAttribute('target','_blank'));
+      jQuery('.tt-desctop-menu a').attr('target', '_blank');
+      jQuery('.panel-menu a').attr('target', '_blank');
       {% endif %}
       {% if settings.external_links_is_external %}
-      document.querySelectorAll('a[href^="http"]').forEach(a => a.setAttribute('target','_blank'));
+      jQuery('a[href^="http"]').attr('target', '_blank')
       {% endif %}
     });
   </script>
   {%- endif -%}
-
+  
+  {% comment %}
+  {%- if settings.show_helper -%}
+    <script>
+      var adminlinks = '{{ settings.helper_info }}';
+    </script>
+    <script src="{{ 'admin-panel.js' | asset_url }}" defer="defer"></script>
+  {%- endif -%}
+  {% endcomment %}
+  
   {{ settings.some_code_field }}
 
-  <!-- ====== JS de clientes Shopify SOLO en vistas de cliente, defer ====== -->
-  {%- if template contains 'customers' -%}
-    {{ 'shopify_common.js' | shopify_asset_url | script_tag | replace: '<script ', '<script defer ' | remove: ' type="text/javascript"' }}
-    {{ 'customer_area.js'  | shopify_asset_url | script_tag | replace: '<script ', '<script defer ' | remove: ' type="text/javascript"' }}
-  {%- endif -%}
+  
 
-  <!-- ====== Script personalizado (Vanilla) ====== -->
-  <script defer>
-  (function(){
-    function markZeroPrices(){
-      document.querySelectorAll(".boost-sd__format-currency").forEach(function(el){
-        var txt = (el.textContent || '').replace(/\s/g,'');
-        if (txt === '$0' || txt === '$0.00' || txt === '$0,00') {
-          el.classList.add('is-zero');
-        }
-      });
-    }
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', markZeroPrices);
-    } else { markZeroPrices(); }
-    document.addEventListener('boost:updated', markZeroPrices);
-  })();
-  </script>
-
-  <!-- ====== Loader de terceros (reduce TBT) ====== -->
-  <script>
-  (function(){
-    function onIdle(fn){ 'requestIdleCallback' in window ? requestIdleCallback(fn,{timeout:3000}) : setTimeout(fn,1200); }
-    function onFirstInput(fn){
-      var done=false; function wrap(){ if(done) return; done=true; fn(); }
-      ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){ addEventListener(e, wrap, {once:true, passive:true}); });
-      setTimeout(wrap, 4000); // fallback
-    }
-    function loadJS(src, attrs){
-      return new Promise(function(res,rej){
-        var s=document.createElement('script'); s.src=src; s.async=1; s.defer=1;
-        if(attrs) for (var k in attrs) s.setAttribute(k, attrs[k]);
-        s.onload=res; s.onerror=rej; document.head.appendChild(s);
-      });
-    }
-
-    // Clarity → idle
-    onIdle(function(){ loadJS('https://www.clarity.ms/tag/o8urjbd8xg'); });
-
-    // Otros widgets → al primer input (descomenta los que uses)
-    onFirstInput(function(){
-      // Reputon
-      // loadJS('https://cdn.gnw.reputon.com/assets/widget.js?shop={{ shop.permanent_domain }}');
-      // SalesPop
-      // loadJS('https://cdn.shopify.com/s/files/1/0000/0000/t/0/assets/salespop-widget.js');
-      // Chaty
-      // loadJS('https://cdn.chaty.app/pixel.js?id=SaFsvROS&shop={{ shop.permanent_domain }}');
-      // Facebook Pixel (si no necesitas disparo inmediato)
-      // loadJS('https://connect.facebook.net/en_US/fbevents.js');
-    });
-  })();
-  </script>
-
-  <!-- ====== Estilos inline (se conservan) ====== -->
-  <style>
-    span.new-price { color:#B21F1F !important; font-weight:800; font-size:16px !important; }
-    span.boost-sd__format-currency { font-size:16px; font-weight:600; }
-    span.boost-sd__product-price-content:nth-child(1) { color:#B21F1F !important; }
-    .boost-sd__format-currency--price-compare { color:#000 !important; }
-    span.old-price { color:#000 !important; }
-    .tt-product-single-info .new-price { font-size:30px !important; color:#121212 !important; }
-    .tt-product-single-info .tt-price .sale-price { color:#f8353e; margin-right:7px; font-weight:700; }
-  </style>
-  <!-- Shopify injects (apps, storefront, etc.) -->
-  {% unless content_for_layout contains 'data-native-collection' %}
-    {% render 'boost-sd-fallback' %}
-  {% endunless %}
 </body>
+<script type="text/javascript">
+/*
+window.addEventListener("load", (event) => {
+  let x = document.getElementsByClassName("boost-sd__format-currency")
+	for(let i=0; i<x.length; i++){
+	    if(x[i].innerText == "$ 0"){
+	      x[i].style.display = "none";
+	      x[i].style.visibility = "hidden";
+          console.log("eliminando precio")
+	    }
+        x[i].style.color = "#B21F1F";
+	}
+});
+
+let btn = document.getElementById("same_product_height");
+  btn.addEventListener("click", () => {
+    setTimeout(()=>{
+      let x = document.getElementsByClassName("boost-sd__format-currency")
+      for(let i=0; i<x.length; i++){
+    	    if(x[i].innerText == "$ 0"){
+    	      x[i].style.display = "none";
+    	      x[i].style.visibility = "hidden";
+              console.log("eliminando precio")
+    	    }
+          x[i].style.color = "#B21F1F";
+    	}
+    },1500)
+})
+
+btn.addEventListener("keydown", () => {
+    setTimeout(()=>{
+      let x = document.getElementsByClassName("boost-sd__format-currency")
+      for(let i=0; i<x.length; i++){
+    	    if(x[i].innerText == "$ 0"){
+    	      x[i].style.display = "none";
+    	      x[i].style.visibility = "hidden";
+              console.log("eliminando precio")
+    	    }
+          x[i].style.color = "#B21F1F";
+    	}
+    },1200)
+})  
+
+btn.addEventListener("scroll", () => {
+      let x = document.getElementsByClassName("boost-sd__format-currency")
+      for(let i=0; i<x.length; i++){
+    	    if(x[i].innerText == "$ 0"){
+    	      x[i].style.display = "none";
+    	      x[i].style.visibility = "hidden";
+              console.log("eliminando precio")
+    	    }
+          x[i].style.color = "#B21F1F";
+    	}
+  })  
+
+*/
+  /*
+  document.addEventListener("DOMContentLoaded", (event) => {
+  hideZeroDollarElements();
+
+  let btn = document.getElementById("same_product_height");
+  if (btn) {
+    btn.addEventListener("click", () => {
+      setTimeout(() => {
+        hideZeroDollarElements();
+      }, 1500);
+    });
+  }
+});
+
+function hideZeroDollarElements() {
+  let x = document.getElementsByClassName("boost-sd__format-currency");
+  for (let i = 0; i < x.length; i++) {
+    if (x[i].innerText == "$ 0") {
+      x[i].style.display = "none";
+      x[i].style.visibility = "hidden";
+    }
+    x[i].style.color = "#B21F1F";
+  }
+}*/
+
+
+
+
+
+
+/* PRIMER VERSION
+$(document).ready(function() {
+  hideZeroDollarElements();
+  
+  let btn = $("#same_product_height");
+  if (btn.length) {
+    btn.click(function () {
+      setTimeout(function () {
+        hideZeroDollarElements();
+      }, 1500);
+    });
+  }
+});
+
+function hideZeroDollarElements() {
+  let x = $(".boost-sd__format-currency");
+  x.each(function() {
+    let $this = $(this);
+    if ($this.text().trim() === "$ 0") {
+      $this.hide();
+      $this.css({
+      visibility: "hidden",
+    });
+    }
+    $this.css({
+      color: "#000"
+    });
+    console.log("ocultando precio")
+  });
+}
+$('.boost-sd__filter-block').ready(function(){
+  console.log("ejecutando")
+  hideZeroDollarElements();
+  setTimeout(function () {
+        hideZeroDollarElements();
+    console.log("ejecutando en tiempo")
+  }, 2500);
+})
+*/
+
+/* SEGUNDA VERSION */
+$(document).ready(function () {
+  hideZeroDollarElements();
+
+  let btn = $("#same_product_height");
+
+  if (btn.length) {
+    btn.click(function () {
+      setTimeout(function () {
+        hideZeroDollarElements();
+      }, 1500);
+    });
+  }
+});
+
+
+function hideZeroDollarElements() {
+  let x = $(".boost-sd__format-currency");
+
+  x.each(function () {
+    let $this = $(this);
+
+    const text = $this.text().trim();
+
+    const price = parseFloat(
+      text
+        .replace(/[^0-9.,-]/g, "")
+        .replace(/,/g, "")
+    );
+
+    // Si el precio es 0, ocultamos únicamente el precio
+    if (price === 0) {
+      $this.hide();
+      return;
+    }
+
+    // Si el precio es diferente de 0, lo mostramos en rojo
+    if (!isNaN(price)) {
+      $this.show();
+
+      $this.css({
+        visibility: "visible",
+        color: "#000"
+      });
+    }
+  });
+}
+
+
+$(".boost-sd__filter-block").ready(function () {
+
+  console.log("ejecutando");
+
+  hideZeroDollarElements();
+
+  setTimeout(function () {
+    hideZeroDollarElements();
+
+    console.log("ejecutando en tiempo");
+
+  }, 2500);
+
+});
+
+
+// Detecta cuando Boost agrega o vuelve a renderizar productos
+const observer = new MutationObserver(function (mutations) {
+
+  let shouldUpdate = false;
+
+  mutations.forEach(function (mutation) {
+    if (mutation.addedNodes.length > 0) {
+      shouldUpdate = true;
+    }
+  });
+
+  if (shouldUpdate) {
+    hideZeroDollarElements();
+  }
+
+});
+
+
+// Observamos cambios dinámicos en la página
+observer.observe(document.body, {
+  childList: true,
+  subtree: true
+});
+
+</script>
+<!----script para redireccion de cotizaciones------->
+<script>
+
+</script>
+
+
+
+  
+  <style>
+    span.new-price {
+    color: #B21F1F !important;
+    font-weight: 800;
+      font-size:16px !important;
+}
+    span.boost-sd__format-currency {
+    font-size: 16px;
+    font-weight: 600;
+}
+span.boost-sd__product-price-content:nth-child(1) {
+    color: #B21F1F !important;
+}
+    .boost-sd__format-currency--price-compare {
+    color: #000 !important;
+}
+span.old-price {
+    color: #000 !important;
+}
+    .tt-product-single-info .new-price {
+    font-size: 30px !important;
+      color:#121212 !important;
+}
+    .tt-product-single-info .tt-price .sale-price {
+    color: #f8353e;
+    margin-right: 7px;
+    font-weight: 700;
+}
+.dropdown-menu .col-sm-7 {
+    width: 14%;
+    flex: 1;
+}
+.tt-product {
+    border: solid 1px #ececec;
+    padding: 20px;
+    min-height: 400px !important;
+}
+    .tt-label-discontinued {
+        display: inline-block;
+        background: #292929;
+        color: #fff;
+        border-radius: 5px;
+        padding: 5px 7px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+    .tt-product.product-parent,
+    .product-parent .tt-product-design02 {
+        position: relative;
+    }
+    .tt-product.product-parent > .tt-label-discontinued,
+    .product-parent .tt-product-design02 > .tt-label-discontinued {
+        position: absolute;
+        top: 0;
+        left: 0;
+        margin: 0;
+        border-radius: 0 0 5px 0;
+        padding: 5px;
+        line-height: 14px;
+        z-index: 5;
+        pointer-events: none;
+        white-space: nowrap;
+    }
+    .tt-product .tt-image-box .tt-label-location .tt-label-sale {
+        background: #000;
+        color: #d6aa45;
+        padding: 10px 14px !important;
+        border-radius:6px;
+    }
+    .tt-product .tt-image-box .tt-label-location .tt-label-sale::before{
+      content: "";
+      width: 14px;
+      height: 14px;
+      display: inline-block;
+      flex-shrink: 0;
+      margin-right: 8px;
+      background: linear-gradient(135deg, #e1bd68, #b37b18);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.59 13.41 11 3.83V3H4v7h.83l9.58 9.59a2 2 0 0 0 2.82 0l3.36-3.36a2 2 0 0 0 0-2.82ZM6.5 8A1.5 1.5 0 1 1 8 6.5 1.5 1.5 0 0 1 6.5 8Z'/%3E%3C/svg%3E") center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.59 13.41 11 3.83V3H4v7h.83l9.58 9.59a2 2 0 0 0 2.82 0l3.36-3.36a2 2 0 0 0 0-2.82ZM6.5 8A1.5 1.5 0 1 1 8 6.5 1.5 1.5 0 0 1 6.5 8Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+    span.tt-label-location {
+    top: -23px !important;
+    left: -23px !important;
+}
+    .tt-product.product-parent > .tt-label-discontinued {
+        top: -1px;
+        left: -1px;
+    }
+    .tt-label-discontinued + .tt-image-box .tt-label-location {
+        top: 24px !important;
+        left: 3px !important;
+    }
+    .tt-image-box{
+      overflow:visible !important;
+    }
+    iframe#quotify-frame {
+        clip-path: inset(140px 0 0 0) !important;
+    }
+  </style>
 </html>
-{% comment %}
-
-This file has been rewritten to preserve the original behavior.
-
----
-Changes:
-- from: "{%- if 'revolution.css' | asset_url -%}"
-  to: "{%- if 'revolution.css' -%}"
-  position: 20753..20780
-{% endcomment %}

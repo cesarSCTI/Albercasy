@@ -1,3 +1,5 @@
+{%- capture price_hidden -%}{%- render 'product-price-hidden', product: product -%}{%- endcapture -%}
+{%- capture discontinued_badge -%}{%- render 'product-discontinued-badge', product: product -%}{%- endcapture -%}
 {%- assign image_max_width = item.image_max_width | append: 'x' -%}
 {%- assign image_max_width_retina = item.image_max_width | times: 2 | append: 'x' -%}
 {%- assign image_max_width_m = item.image_max_width_m | append: 'x' -%}
@@ -7,6 +9,7 @@
 {%- if product_meta.icon_new != 'disable' and item.show_badge_new -%}{%- if date_difference < date_limit or product_meta.icon_new == 'always' -%}<div class="tt-label-new">{{ 'products.general.new' | t }}</div>{%- endif -%}{%- endif -%}
 {%- unless product.available -%}<div class="tt-label-out-stock">{{ 'products.general.unavailable' | t }}</div>{%- endunless -%}
 {%- if product_meta.featured != blank and item.show_badge_featured -%}<div class="tt-label tt-label-our-fatured">{{ product_meta.featured }}</div>{%- endif -%}
+{{ discontinued_badge }}
 {%- endcapture -%}
 {%- assign badge_icons = badge_icons | strip -%}
 
@@ -37,7 +40,7 @@
       {%- if item.show_sku -%}
       <li class="sku-js{% if product.selected_or_first_available_variant.sku == '' %} hide{% endif %}"><span>{{ 'products.product.sku' | t }}</span> <span>{{ product.selected_or_first_available_variant.sku }}</span></li>
       {%- endif -%}
-      {%- if item.show_qiantity -%}
+      {%- if price_hidden == blank and discontinued_badge == blank and item.show_qiantity -%}
       <li class="availability">
         <span>{{ 'products.product.availability' | t }}</span>
         {% if product.available %}
@@ -85,6 +88,7 @@
   
 {% endif %}
   
+  {%- if price_hidden == blank -%}
   <div class="tt-price">
     {% if product.selected_or_first_available_variant.price < 1 %}
       <style>
@@ -119,6 +123,8 @@
     {%- endif -%}
   </div>
   {%- endif -%}
+  {%- endif -%}
+
   {%- endif -%}
 
   {%- if item.show_review -%}
@@ -177,7 +183,7 @@
   {%- endif -%}
 
   {%- unless settings.catalogue_mode -%}
-  {%- if product.available -%}
+  {%- if product.available and price_hidden == blank and discontinued_badge == blank -%}
   {%- capture product_select_options -%}{%- if product.selected_variant == blank and product.variants.size > 1 and item.use_select_button -%}true{%- else -%}false{%- endif -%}{%- endcapture -%}
   <div class="tt-wrapper{% if product_select_options == 'true' %} select_options{% endif %}">
     {%- form 'product', product -%}
@@ -385,7 +391,7 @@
       g.slick('slickGoTo', num, true);
     }
 
-    addToCartHandler.initFormAddToCartButton(variant.id, _parent, _swatch);
+    {% if price_hidden == blank and discontinued_badge == blank %}addToCartHandler.initFormAddToCartButton(variant.id, _parent, _swatch);{% endif %}
 
     $('.four-images-js').length && setFourSlider($('.four-images-js'), product, variant);
 

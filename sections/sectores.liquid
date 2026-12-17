@@ -1,0 +1,443 @@
+{%- liquid
+  assign s = section.settings
+  assign gallery_fr = s.gallery_width | plus: 0
+  assign list_fr = 100 | minus: gallery_fr
+
+  case s.title_font
+    when 'heading'
+      assign title_font = 'var(--font-heading-family, inherit)'
+    when 'body'
+      assign title_font = 'var(--font-body-family, inherit)'
+    else
+      assign title_font = "Georgia, 'Times New Roman', serif"
+  endcase
+
+  if s.reverse_columns
+    assign first_fr = list_fr
+    assign second_fr = gallery_fr
+    if s.header_position == 'side'
+      assign areas_desktop = '"header gallery" "list gallery"'
+    else
+      assign areas_desktop = '"header header" "list gallery"'
+    endif
+  else
+    assign first_fr = gallery_fr
+    assign second_fr = list_fr
+    if s.header_position == 'side'
+      assign areas_desktop = '"gallery header" "gallery list"'
+    else
+      assign areas_desktop = '"header header" "gallery list"'
+    endif
+  endif
+-%}
+
+<style>
+  #ss-{{ section.id }} {
+    background: {{ s.bg_color }};
+    padding-top: {{ s.padding_top_mobile }}px;
+    padding-bottom: {{ s.padding_bottom_mobile }}px;
+  }
+  #ss-{{ section.id }} *, #ss-{{ section.id }} *::before, #ss-{{ section.id }} *::after { box-sizing: border-box; }
+  #ss-{{ section.id }} .ss__container {
+    max-width: {{ s.container_width }}px;
+    margin: 0 auto;
+    padding: 0 {{ s.padding_side_mobile }}px;
+  }
+  #ss-{{ section.id }} .ss__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "header" "gallery" "list";
+  }
+
+  /* ---------- Encabezado ---------- */
+  #ss-{{ section.id }} .ss__header {
+    grid-area: header;
+    text-align: {{ s.header_align_mobile }};
+    margin-bottom: {{ s.header_margin_mobile }}px;
+  }
+  #ss-{{ section.id }} .ss__title {
+    font-family: {{ title_font }};
+    font-size: {{ s.title_size_mobile }}px;
+    font-weight: {{ s.title_weight }};
+    color: {{ s.title_color }};
+    line-height: 1.12;
+    margin: 0;
+  }
+  #ss-{{ section.id }} .ss__line {
+    display: block;
+    width: {{ s.line_width }}px;
+    height: {{ s.line_height }}px;
+    background: {{ s.line_color }};
+    border-radius: 2px;
+    margin-top: {{ s.line_gap }}px;
+    {%- if s.header_align_mobile == 'center' -%} margin-left: auto; margin-right: auto; {%- endif -%}
+  }
+  #ss-{{ section.id }} .ss__subtitle {
+    font-size: {{ s.subtitle_size_mobile }}px;
+    color: {{ s.subtitle_color }};
+    line-height: 1.5;
+    margin: 14px 0 0;
+  }
+
+  /* ---------- Galería ---------- */
+  #ss-{{ section.id }} .ss__gallery {
+    grid-area: gallery;
+    display: flex;
+    gap: {{ s.gallery_gap }}px;
+    height: {{ s.gallery_height_mobile }}px;
+    border-radius: {{ s.gallery_radius }}px;
+    overflow: hidden;
+  }
+  #ss-{{ section.id }} .ss__img-wrap {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+    background: #eaeaea;
+    overflow: hidden;
+    {% if s.image_radius_each %}border-radius: {{ s.gallery_radius }}px;{% endif %}
+  }
+  #ss-{{ section.id }} .ss__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .4s ease;
+  }
+  {%- if s.image_hover_zoom -%}
+  #ss-{{ section.id }} .ss__img-wrap:hover .ss__img { transform: scale(1.05); }
+  {%- endif -%}
+
+  /* ---------- Puntos ---------- */
+  #ss-{{ section.id }} .ss__list {
+    grid-area: list;
+    list-style: none;
+    margin: {{ s.list_margin_mobile }}px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat({{ s.list_columns_mobile }}, minmax(0, 1fr));
+    row-gap: {{ s.list_row_gap_mobile }}px;
+    column-gap: {{ s.list_column_gap }}px;
+  }
+  #ss-{{ section.id }} .ss__point {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: {{ s.point_size_mobile }}px;
+    font-weight: {{ s.point_weight }};
+    color: {{ s.point_color }};
+    line-height: 1.35;
+  }
+  #ss-{{ section.id }} .ss__point a { color: inherit; text-decoration: none; }
+  #ss-{{ section.id }} .ss__point a:hover { text-decoration: underline; }
+  #ss-{{ section.id }} .ss__bullet {
+    flex: 0 0 auto;
+    display: inline-flex;
+    color: {{ s.bullet_color }};
+    {%- if s.bullet_style == 'check' -%}
+    width: 1.1em;
+    height: 1.1em;
+    margin-top: .12em;
+    {%- else -%}
+    width: {{ s.bullet_size }}px;
+    height: {{ s.bullet_size }}px;
+    margin-top: calc((1.35em - {{ s.bullet_size }}px) / 2);
+    background: {{ s.bullet_color }};
+    border-radius: {% if s.bullet_style == 'circle' %}50%{% else %}1px{% endif %};
+    {%- endif -%}
+  }
+  #ss-{{ section.id }} .ss__bullet svg { width: 100%; height: 100%; }
+
+  /* ---------- Escritorio ---------- */
+  @media screen and (min-width: 750px) {
+    #ss-{{ section.id }} {
+      padding-top: {{ s.padding_top_desktop }}px;
+      padding-bottom: {{ s.padding_bottom_desktop }}px;
+    }
+    #ss-{{ section.id }} .ss__container { padding: 0 {{ s.padding_side_desktop }}px; }
+    #ss-{{ section.id }} .ss__grid {
+      grid-template-columns: minmax(0, {{ first_fr }}fr) minmax(0, {{ second_fr }}fr);
+      grid-template-areas: {{ areas_desktop }};
+      {%- if s.header_position == 'side' -%}
+      grid-template-rows: auto 1fr;
+      {%- endif -%}
+      column-gap: {{ s.columns_gap }}px;
+    }
+    #ss-{{ section.id }} .ss__header {
+      text-align: {{ s.header_align_desktop }};
+      margin-bottom: {{ s.header_margin_desktop }}px;
+      {%- if s.header_position == 'side' -%} align-self: end; {%- endif -%}
+    }
+    #ss-{{ section.id }} .ss__title { font-size: {{ s.title_size_desktop }}px; }
+    #ss-{{ section.id }} .ss__line {
+      {%- if s.header_align_desktop == 'center' -%}
+      margin-left: auto; margin-right: auto;
+      {%- else -%}
+      margin-left: 0; margin-right: 0;
+      {%- endif -%}
+    }
+    #ss-{{ section.id }} .ss__subtitle { font-size: {{ s.subtitle_size_desktop }}px; }
+    #ss-{{ section.id }} .ss__gallery { height: {{ s.gallery_height_desktop }}px; }
+    #ss-{{ section.id }} .ss__list {
+      margin-top: 0;
+      align-self: {% if s.header_position == 'side' %}start{% else %}{{ s.list_valign }}{% endif %};
+      grid-template-columns: repeat({{ s.list_columns_desktop }}, minmax(0, 1fr));
+      row-gap: {{ s.list_row_gap_desktop }}px;
+    }
+    #ss-{{ section.id }} .ss__point { font-size: {{ s.point_size_desktop }}px; }
+  }
+</style>
+
+<section id="ss-{{ section.id }}" class="ss">
+  <div class="ss__container">
+    <div class="ss__grid">
+
+      {%- if s.title != blank or s.show_line or s.subtitle != blank -%}
+        <div class="ss__header">
+          {%- if s.title != blank -%}
+            <{{ s.heading_tag }} class="ss__title">{{ s.title | escape | newline_to_br }}</{{ s.heading_tag }}>
+          {%- endif -%}
+          {%- if s.show_line -%}<span class="ss__line" aria-hidden="true"></span>{%- endif -%}
+          {%- if s.subtitle != blank -%}
+            <p class="ss__subtitle">{{ s.subtitle | escape | newline_to_br }}</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <div class="ss__gallery">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'image' -%}
+            <div class="ss__img-wrap" {{ block.shopify_attributes }}>
+              {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}" style="display:block;height:100%;">{%- endif -%}
+                            {%- if block.settings.image != blank -%}
+                {%- assign img_style = 'object-position: ' | append: block.settings.position | append: ';' -%}
+                {{ block.settings.image | image_url: width: 1000 | image_tag:
+                  loading: 'lazy',
+                  widths: '300, 500, 700, 1000',
+                  sizes: '(min-width: 750px) 25vw, 34vw',
+                  class: 'ss__img',
+                  style: img_style,
+                  alt: block.settings.image.alt
+                }}
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'ss__img' }}
+              {%- endif -%}
+              {%- if block.settings.link != blank -%}</a>{%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <ul class="ss__list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'point' -%}
+            <li class="ss__point" {{ block.shopify_attributes }}>
+              <span class="ss__bullet" aria-hidden="true">
+                {%- if s.bullet_style == 'check' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                {%- endif -%}
+              </span>
+              <span>
+                {%- if block.settings.link != blank -%}
+                  <a href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>
+                {%- else -%}
+                  {{ block.settings.text | escape }}
+                {%- endif -%}
+              </span>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Soluciones por sector",
+  "tag": "div",
+  "class": "section-soluciones-sector",
+  "max_blocks": 16,
+  "settings": [
+    { "type": "header", "content": "Diseño general" },
+    { "type": "color", "id": "bg_color", "label": "Color de fondo", "default": "#ffffff" },
+    { "type": "range", "id": "container_width", "label": "Ancho máximo del contenido", "min": 800, "max": 1600, "step": 20, "unit": "px", "default": 1200 },
+
+    { "type": "header", "content": "Distribución en escritorio" },
+    { "type": "select", "id": "header_position", "label": "Posición del título", "default": "top",
+      "options": [
+        { "value": "top", "label": "Arriba, a todo el ancho" },
+        { "value": "side", "label": "En la columna de los puntos" }
+      ]
+    },
+    { "type": "select", "id": "gallery_width", "label": "Ancho de la columna de imágenes", "default": "55",
+      "options": [
+        { "value": "45", "label": "45%" },
+        { "value": "50", "label": "50%" },
+        { "value": "55", "label": "55%" },
+        { "value": "60", "label": "60%" },
+        { "value": "65", "label": "65%" }
+      ]
+    },
+    { "type": "range", "id": "columns_gap", "label": "Separación entre columnas", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "checkbox", "id": "reverse_columns", "label": "Imágenes a la derecha", "default": false },
+    { "type": "select", "id": "list_valign", "label": "Alineación vertical de los puntos", "info": "Aplica cuando el título está arriba.", "default": "center",
+      "options": [
+        { "value": "start", "label": "Arriba" },
+        { "value": "center", "label": "Centro" },
+        { "value": "end", "label": "Abajo" }
+      ]
+    },
+
+    { "type": "header", "content": "Espaciado de la sección" },
+    { "type": "range", "id": "padding_top_desktop", "label": "Padding superior (escritorio)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom_desktop", "label": "Padding inferior (escritorio)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_side_desktop", "label": "Padding lateral (escritorio)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Padding superior (móvil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Padding inferior (móvil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_side_mobile", "label": "Padding lateral (móvil)", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 16 },
+
+    { "type": "header", "content": "Encabezado" },
+    { "type": "textarea", "id": "title", "label": "Título", "default": "Soluciones para cada sector" },
+    { "type": "select", "id": "heading_tag", "label": "Etiqueta HTML (SEO)", "default": "h2",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ]
+    },
+    { "type": "select", "id": "title_font", "label": "Fuente del título", "default": "heading",
+      "options": [
+        { "value": "heading", "label": "Fuente de títulos del tema" },
+        { "value": "body", "label": "Fuente de texto del tema" },
+        { "value": "serif", "label": "Serif clásica" }
+      ]
+    },
+    { "type": "select", "id": "title_weight", "label": "Grosor del título", "default": "700",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medio" },
+        { "value": "600", "label": "Semi negrita" },
+        { "value": "700", "label": "Negrita" },
+        { "value": "800", "label": "Extra negrita" }
+      ]
+    },
+    { "type": "range", "id": "title_size_desktop", "label": "Tamaño del título (escritorio)", "min": 20, "max": 72, "step": 1, "unit": "px", "default": 48 },
+    { "type": "range", "id": "title_size_mobile", "label": "Tamaño del título (móvil)", "min": 16, "max": 48, "step": 1, "unit": "px", "default": 34 },
+    { "type": "color", "id": "title_color", "label": "Color del título", "default": "#1a1a1a" },
+    { "type": "select", "id": "header_align_desktop", "label": "Alineación (escritorio)", "default": "left",
+      "options": [
+        { "value": "left", "label": "Izquierda" },
+        { "value": "center", "label": "Centro" }
+      ]
+    },
+    { "type": "select", "id": "header_align_mobile", "label": "Alineación (móvil)", "default": "left",
+      "options": [
+        { "value": "left", "label": "Izquierda" },
+        { "value": "center", "label": "Centro" }
+      ]
+    },
+    { "type": "checkbox", "id": "show_line", "label": "Mostrar línea bajo el título", "default": true },
+    { "type": "color", "id": "line_color", "label": "Color de la línea", "default": "#c9a961" },
+    { "type": "range", "id": "line_width", "label": "Ancho de la línea", "min": 20, "max": 200, "step": 5, "unit": "px", "default": 70 },
+    { "type": "range", "id": "line_height", "label": "Grosor de la línea", "min": 1, "max": 8, "step": 1, "unit": "px", "default": 3 },
+    { "type": "range", "id": "line_gap", "label": "Espacio entre título y línea", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 16 },
+    { "type": "textarea", "id": "subtitle", "label": "Subtítulo (opcional)" },
+    { "type": "range", "id": "subtitle_size_desktop", "label": "Tamaño del subtítulo (escritorio)", "min": 12, "max": 28, "step": 1, "unit": "px", "default": 18 },
+    { "type": "range", "id": "subtitle_size_mobile", "label": "Tamaño del subtítulo (móvil)", "min": 12, "max": 22, "step": 1, "unit": "px", "default": 15 },
+    { "type": "color", "id": "subtitle_color", "label": "Color del subtítulo", "default": "#555555" },
+    { "type": "range", "id": "header_margin_desktop", "label": "Espacio bajo el encabezado (escritorio)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "header_margin_mobile", "label": "Espacio bajo el encabezado (móvil)", "min": 0, "max": 60, "step": 4, "unit": "px", "default": 24 },
+
+    { "type": "header", "content": "Imágenes" },
+    { "type": "range", "id": "gallery_height_desktop", "label": "Alto de las imágenes (escritorio)", "min": 200, "max": 700, "step": 10, "unit": "px", "default": 420 },
+    { "type": "range", "id": "gallery_height_mobile", "label": "Alto de las imágenes (móvil)", "min": 120, "max": 400, "step": 10, "unit": "px", "default": 200 },
+    { "type": "range", "id": "gallery_gap", "label": "Separación entre imágenes", "min": 0, "max": 16, "step": 1, "unit": "px", "default": 4 },
+    { "type": "range", "id": "gallery_radius", "label": "Redondeo de esquinas", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 16 },
+    { "type": "checkbox", "id": "image_radius_each", "label": "Redondear cada imagen por separado", "info": "Si está apagado, solo se redondean las esquinas exteriores (como en tu diseño).", "default": false },
+    { "type": "checkbox", "id": "image_hover_zoom", "label": "Zoom al pasar el mouse", "default": true },
+
+    { "type": "header", "content": "Puntos" },
+        { "type": "select", "id": "list_columns_desktop", "label": "Columnas de puntos (escritorio)", "default": "2",
+      "options": [
+        { "value": "1", "label": "1 columna" },
+        { "value": "2", "label": "2 columnas" }
+      ]
+    },
+    { "type": "select", "id": "list_columns_mobile", "label": "Columnas de puntos (móvil)", "default": "2",
+      "options": [
+        { "value": "1", "label": "1 columna" },
+        { "value": "2", "label": "2 columnas" }
+      ]
+    },
+    { "type": "range", "id": "point_size_desktop", "label": "Tamaño del texto (escritorio)", "min": 12, "max": 28, "step": 1, "unit": "px", "default": 19 },
+    { "type": "range", "id": "point_size_mobile", "label": "Tamaño del texto (móvil)", "min": 12, "max": 22, "step": 1, "unit": "px", "default": 16 },
+    { "type": "select", "id": "point_weight", "label": "Grosor del texto", "default": "500",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medio" },
+        { "value": "600", "label": "Semi negrita" },
+        { "value": "700", "label": "Negrita" }
+      ]
+    },
+    { "type": "color", "id": "point_color", "label": "Color del texto", "default": "#1a1a1a" },
+    { "type": "range", "id": "list_row_gap_desktop", "label": "Espacio entre filas (escritorio)", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 22 },
+    { "type": "range", "id": "list_row_gap_mobile", "label": "Espacio entre filas (móvil)", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "list_column_gap", "label": "Espacio entre columnas de puntos", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "list_margin_mobile", "label": "Espacio entre imágenes y puntos (móvil)", "min": 0, "max": 60, "step": 4, "unit": "px", "default": 28 },
+    { "type": "select", "id": "bullet_style", "label": "Estilo de viñeta", "default": "square",
+      "options": [
+        { "value": "square", "label": "Cuadrado" },
+        { "value": "circle", "label": "Círculo" },
+        { "value": "check", "label": "Palomita" }
+      ]
+    },
+    { "type": "range", "id": "bullet_size", "label": "Tamaño de viñeta (cuadrado o círculo)", "min": 4, "max": 16, "step": 1, "unit": "px", "default": 8 },
+    { "type": "color", "id": "bullet_color", "label": "Color de viñeta", "default": "#c9a961" }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Imagen",
+      "limit": 4,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Imagen" },
+        { "type": "select", "id": "position", "label": "Enfoque", "default": "center",
+          "options": [
+            { "value": "left", "label": "Izquierda" },
+            { "value": "center", "label": "Centro" },
+            { "value": "right", "label": "Derecha" },
+            { "value": "top", "label": "Arriba" },
+            { "value": "bottom", "label": "Abajo" }
+          ]
+        },
+        { "type": "url", "id": "link", "label": "Link (opcional)" }
+      ]
+    },
+    {
+      "type": "point",
+      "name": "Punto",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Texto", "default": "Sector" },
+        { "type": "url", "id": "link", "label": "Link (opcional)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Soluciones por sector",
+      "blocks": [
+        { "type": "image" },
+        { "type": "image" },
+        { "type": "image" },
+        { "type": "point", "settings": { "text": "Residencial" } },
+        { "type": "point", "settings": { "text": "Albercas de competencia" } },
+        { "type": "point", "settings": { "text": "Hotelería" } },
+        { "type": "point", "settings": { "text": "Clubes deportivos" } },
+        { "type": "point", "settings": { "text": "Administración pública" } },
+        { "type": "point", "settings": { "text": "Entrenamiento y rehabilitación" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

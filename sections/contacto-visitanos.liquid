@@ -1,0 +1,459 @@
+{%- liquid
+  assign s = section.settings
+
+  assign wa_digits = s.whatsapp_number | remove: ' ' | remove: '+' | remove: '-' | remove: '(' | remove: ')'
+  assign wa_url = 'https://wa.me/' | append: wa_digits
+  if s.whatsapp_message != blank
+    assign wa_msg = s.whatsapp_message | url_encode
+    assign wa_url = wa_url | append: '?text=' | append: wa_msg
+  endif
+
+  assign tel_digits = s.phone_number | remove: ' ' | remove: '-' | remove: '(' | remove: ')'
+  assign tel_url = 'tel:' | append: tel_digits
+
+  assign address_encoded = s.map_address | url_encode
+  if s.directions_link != blank
+    assign directions_url = s.directions_link
+  else
+    assign directions_url = 'https://www.google.com/maps/dir/?api=1&destination=' | append: address_encoded
+  endif
+
+  assign info_fr = s.info_width | plus: 0
+  assign map_fr = 100 | minus: info_fr
+-%}
+
+<style>
+  #cc-{{ section.id }} {
+    background: {{ s.bg_color }};
+    color: {{ s.text_color }};
+    padding-top: {{ s.padding_top_mobile }}px;
+    padding-bottom: {{ s.padding_bottom_mobile }}px;
+  }
+  #cc-{{ section.id }} *,
+  #cc-{{ section.id }} *::before,
+  #cc-{{ section.id }} *::after { box-sizing: border-box; }
+
+  #cc-{{ section.id }} .cc__container {
+    max-width: {{ s.container_width }}px;
+    margin: 0 auto;
+    padding: 0 {{ s.padding_side_mobile }}px;
+  }
+
+  /* ---------- Encabezado ---------- */
+  #cc-{{ section.id }} .cc__header { text-align: {{ s.title_align }}; }
+  #cc-{{ section.id }} .cc__title,
+  #cc-{{ section.id }} .cc__h3 {
+    font-family: var(--font-heading-family, inherit);
+    color: {{ s.text_color }};
+    margin: 0;
+    line-height: 1.15;
+    font-weight: {{ s.title_weight }};
+  }
+  #cc-{{ section.id }} .cc__title { font-size: {{ s.title_size_mobile }}px; }
+  #cc-{{ section.id }} .cc__divider {
+    display: block;
+    width: {{ s.divider_width }}px;
+    height: 3px;
+    background: {{ s.accent_color }};
+    margin: 12px 0 14px;
+    border-radius: 2px;
+  }
+  {%- if s.title_align == 'center' -%}
+  #cc-{{ section.id }} .cc__divider { margin-left: auto; margin-right: auto; }
+  {%- endif -%}
+  #cc-{{ section.id }} .cc__subtitle {
+    font-size: {{ s.subtitle_size_mobile }}px;
+    margin: 0 0 18px;
+    line-height: 1.5;
+  }
+
+  /* ---------- Imagen ---------- */
+  #cc-{{ section.id }} .cc__media {
+    width: 100%;
+    height: {{ s.image_height_mobile }}px;
+    border-radius: {{ s.image_radius }}px;
+    overflow: hidden;
+    background: #f2f2f2;
+  }
+  #cc-{{ section.id }} .cc__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: {{ s.image_position }};
+    display: block;
+  }
+
+  /* ---------- Fila inferior ---------- */
+  #cc-{{ section.id }} .cc__bottom {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 24px;
+  }
+  #cc-{{ section.id }} .cc__h3 { font-size: {{ s.visit_title_size_mobile }}px; margin-bottom: 16px; }
+  #cc-{{ section.id }} .cc__map-col .cc__h3 { font-size: {{ s.map_title_size_mobile }}px; }
+
+  /* ---------- Lista de info ---------- */
+  #cc-{{ section.id }} .cc__list { list-style: none; margin: 0 0 22px; padding: 0; }
+  #cc-{{ section.id }} .cc__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 14px;
+    font-size: {{ s.info_size_mobile }}px;
+    line-height: 1.45;
+  }
+  #cc-{{ section.id }} .cc__icon {
+    flex: 0 0 {{ s.icon_size }}px;
+    width: {{ s.icon_size }}px;
+    height: {{ s.icon_size }}px;
+    color: {{ s.icon_color }};
+    display: inline-flex;
+  }
+  #cc-{{ section.id }} .cc__icon svg { width: 100%; height: 100%; }
+  #cc-{{ section.id }} .cc__item a { color: inherit; text-decoration: none; }
+  #cc-{{ section.id }} .cc__item a:hover { text-decoration: underline; }
+
+  /* ---------- Botones ---------- */
+  #cc-{{ section.id }} .cc__buttons {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 12px;
+  }
+  #cc-{{ section.id }} .cc__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: {{ s.btn_height }}px;
+    padding: 0 16px;
+    border-radius: {{ s.btn_radius }}px;
+    font-size: {{ s.btn_font_size }}px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1.5px solid;
+    transition: transform .15s ease, opacity .15s ease;
+    cursor: pointer;
+  }
+  #cc-{{ section.id }} .cc__btn:hover { opacity: .88; transform: translateY(-1px); }
+  #cc-{{ section.id }} .cc__btn svg { width: 22px; height: 22px; flex: 0 0 22px; }
+  #cc-{{ section.id }} .cc__btn--primary {
+    background: {{ s.btn_primary_bg }};
+    color: {{ s.btn_primary_text }};
+    border-color: {{ s.btn_primary_border }};
+  }
+  #cc-{{ section.id }} .cc__btn--secondary {
+    background: {{ s.btn_secondary_bg }};
+    color: {{ s.btn_secondary_text }};
+    border-color: {{ s.btn_secondary_border }};
+  }
+  #cc-{{ section.id }} .cc__btn--secondary svg { color: {{ s.btn_secondary_icon }}; }
+
+  /* ---------- Mapa ---------- */
+  #cc-{{ section.id }} .cc__map {
+    position: relative;
+    width: 100%;
+    height: {{ s.map_height_mobile }}px;
+    border-radius: {{ s.map_radius }}px;
+    overflow: hidden;
+    background: #eeeeee;
+  }
+  #cc-{{ section.id }} .cc__map iframe {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    border: 0;
+  }
+  #cc-{{ section.id }} .cc__btn--full { width: 100%; margin-top: 14px; }
+
+  /* ---------- Escritorio ---------- */
+  @media screen and (min-width: 750px) {
+    #cc-{{ section.id }} {
+      padding-top: {{ s.padding_top_desktop }}px;
+      padding-bottom: {{ s.padding_bottom_desktop }}px;
+    }
+    #cc-{{ section.id }} .cc__container { padding: 0 {{ s.padding_side_desktop }}px; }
+    #cc-{{ section.id }} .cc__title { font-size: {{ s.title_size_desktop }}px; }
+    #cc-{{ section.id }} .cc__subtitle { font-size: {{ s.subtitle_size_desktop }}px; margin-bottom: 24px; }
+    #cc-{{ section.id }} .cc__media { height: {{ s.image_height_desktop }}px; }
+    #cc-{{ section.id }} .cc__bottom {
+      grid-template-columns: {{ info_fr }}fr {{ map_fr }}fr;
+      gap: {{ s.columns_gap }}px;
+      margin-top: 40px;
+    }
+    {%- if s.reverse_columns -%}
+    #cc-{{ section.id }} .cc__info-col { order: 2; }
+    {%- endif -%}
+    #cc-{{ section.id }} .cc__h3 { font-size: {{ s.visit_title_size_desktop }}px; }
+    #cc-{{ section.id }} .cc__map-col .cc__h3 { font-size: {{ s.map_title_size_desktop }}px; }
+    #cc-{{ section.id }} .cc__item { font-size: {{ s.info_size_desktop }}px; }
+    #cc-{{ section.id }} .cc__map { height: {{ s.map_height_desktop }}px; }
+  }
+</style>
+
+<section id="cc-{{ section.id }}" class="cc">
+  <div class="cc__container">
+
+    {%- comment -%} FILA 1: Encabezado + imagen {%- endcomment -%}
+    <div class="cc__header">
+      {%- if s.title != blank -%}
+        <h2 class="cc__title">{{ s.title | escape }}</h2>
+      {%- endif -%}
+      {%- if s.show_divider -%}<span class="cc__divider"></span>{%- endif -%}
+      {%- if s.subtitle != blank -%}
+        <p class="cc__subtitle">{{ s.subtitle | escape | newline_to_br }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if s.show_image -%}
+      <div class="cc__media">
+        {%- if s.image != blank -%}
+          {{ s.image | image_url: width: 2000 | image_tag:
+            loading: 'lazy',
+            widths: '400, 800, 1200, 1600, 2000',
+            sizes: '(min-width: 750px) 1200px, 100vw',
+            class: 'cc__img',
+            alt: s.image.alt
+          }}
+        {%- else -%}
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'cc__img' }}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} FILA 2: Info + mapa {%- endcomment -%}
+    <div class="cc__bottom">
+
+      <div class="cc__info-col">
+        {%- if s.visit_title != blank -%}
+          <h3 class="cc__h3">{{ s.visit_title | escape }}</h3>
+        {%- endif -%}
+
+        <ul class="cc__list">
+          {%- for block in section.blocks -%}
+            <li class="cc__item" {{ block.shopify_attributes }}>
+              {%- if block.settings.icon != 'none' -%}
+                <span class="cc__icon" aria-hidden="true">
+                  {%- case block.settings.icon -%}
+                    {%- when 'location' -%}
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                    {%- when 'phone' -%}
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+                    {%- when 'chat' -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3a8.5 8.5 0 1 1 15.4-4.7z"/><circle cx="8.5" cy="11.5" r=".6" fill="currentColor"/><circle cx="12" cy="11.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="11.5" r=".6" fill="currentColor"/></svg>
+                    {%- when 'email' -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                    {%- when 'clock' -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  {%- endcase -%}
+                </span>
+              {%- endif -%}
+              <span class="cc__text">
+                {%- if block.settings.link != blank -%}
+                  <a href="{{ block.settings.link }}"{% if block.settings.new_tab %} target="_blank" rel="noopener"{% endif %}>
+                    {{- block.settings.text | escape | newline_to_br -}}
+                  </a>
+                {%- else -%}
+                  {{- block.settings.text | escape | newline_to_br -}}
+                {%- endif -%}
+              </span>
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        {%- if s.show_whatsapp_button or s.show_call_button -%}
+          <div class="cc__buttons">
+            {%- if s.show_whatsapp_button -%}
+              <a class="cc__btn cc__btn--primary" href="{{ wa_url }}" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3a8.5 8.5 0 1 1 15.4-4.7z"/><circle cx="8.5" cy="11.5" r=".6" fill="currentColor"/><circle cx="12" cy="11.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="11.5" r=".6" fill="currentColor"/></svg>
+                <span>{{ s.whatsapp_label | escape }}</span>
+              </a>
+            {%- endif -%}
+            {%- if s.show_call_button -%}
+              <a class="cc__btn cc__btn--secondary" href="{{ tel_url }}">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+                <span>{{ s.call_label | escape }}</span>
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if s.show_map -%}
+        <div class="cc__map-col">
+          {%- if s.map_title != blank -%}
+            <h3 class="cc__h3">{{ s.map_title | escape }}</h3>
+          {%- endif -%}
+          <div class="cc__map">
+            {%- if s.map_embed_code != blank -%}
+              {{ s.map_embed_code }}
+            {%- elsif s.map_address != blank -%}
+              <iframe
+                src="https://maps.google.com/maps?q={{ address_encoded }}&z={{ s.map_zoom }}&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="{{ s.map_title | default: 'Mapa' | escape }}"
+                allowfullscreen></iframe>
+            {%- endif -%}
+          </div>
+          {%- if s.show_directions -%}
+            <a class="cc__btn cc__btn--secondary cc__btn--full" href="{{ directions_url }}" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 3 3 10.5l7.5 3L13.5 21z"/></svg>
+              <span>{{ s.directions_label | escape }}</span>
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contacto / Visítanos",
+  "tag": "div",
+  "class": "section-contacto-visitanos",
+  "settings": [
+    { "type": "header", "content": "Diseño general" },
+    { "type": "color", "id": "bg_color", "label": "Color de fondo", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Color de texto", "default": "#1a1a1a" },
+    { "type": "color", "id": "accent_color", "label": "Color de acento (línea bajo el título)", "default": "#c9a961" },
+    { "type": "range", "id": "container_width", "label": "Ancho máximo del contenido", "min": 800, "max": 1600, "step": 20, "unit": "px", "default": 1200 },
+    { "type": "select", "id": "info_width", "label": "Ancho de la columna de información (escritorio)", "default": "50",
+      "options": [
+        { "value": "40", "label": "40%" },
+        { "value": "50", "label": "50%" },
+        { "value": "60", "label": "60%" }
+      ]
+    },
+    { "type": "range", "id": "columns_gap", "label": "Separación entre columnas (escritorio)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 48 },
+    { "type": "checkbox", "id": "reverse_columns", "label": "Mapa a la izquierda en escritorio", "default": false },
+
+    { "type": "header", "content": "Espaciado de la sección" },
+    { "type": "range", "id": "padding_top_desktop", "label": "Padding superior (escritorio)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom_desktop", "label": "Padding inferior (escritorio)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_side_desktop", "label": "Padding lateral (escritorio)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Padding superior (móvil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Padding inferior (móvil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_side_mobile", "label": "Padding lateral (móvil)", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 16 },
+
+    { "type": "header", "content": "Encabezado" },
+    { "type": "text", "id": "title", "label": "Título", "default": "Contáctanos" },
+    { "type": "range", "id": "title_size_desktop", "label": "Tamaño del título (escritorio)", "min": 20, "max": 72, "step": 1, "unit": "px", "default": 44 },
+    { "type": "range", "id": "title_size_mobile", "label": "Tamaño del título (móvil)", "min": 16, "max": 48, "step": 1, "unit": "px", "default": 30 },
+    { "type": "select", "id": "title_weight", "label": "Grosor de los títulos", "default": "700",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medio" },
+        { "value": "600", "label": "Semi negrita" },
+        { "value": "700", "label": "Negrita" },
+        { "value": "800", "label": "Extra negrita" }
+      ]
+    },
+    { "type": "select", "id": "title_align", "label": "Alineación del encabezado", "default": "left",
+      "options": [
+        { "value": "left", "label": "Izquierda" },
+        { "value": "center", "label": "Centro" }
+      ]
+    },
+    { "type": "checkbox", "id": "show_divider", "label": "Mostrar línea bajo el título", "default": true },
+    { "type": "range", "id": "divider_width", "label": "Ancho de la línea", "min": 20, "max": 200, "step": 5, "unit": "px", "default": 60 },
+    { "type": "textarea", "id": "subtitle", "label": "Subtítulo", "default": "Te ayudamos a encontrar la mejor solución para tu proyecto." },
+    { "type": "range", "id": "subtitle_size_desktop", "label": "Tamaño del subtítulo (escritorio)", "min": 12, "max": 28, "step": 1, "unit": "px", "default": 18 },
+    { "type": "range", "id": "subtitle_size_mobile", "label": "Tamaño del subtítulo (móvil)", "min": 12, "max": 24, "step": 1, "unit": "px", "default": 15 },
+
+    { "type": "header", "content": "Imagen" },
+    { "type": "checkbox", "id": "show_image", "label": "Mostrar imagen", "default": true },
+    { "type": "image_picker", "id": "image", "label": "Imagen" },
+    { "type": "range", "id": "image_height_desktop", "label": "Alto de la imagen (escritorio)", "min": 200, "max": 700, "step": 10, "unit": "px", "default": 420 },
+    { "type": "range", "id": "image_height_mobile", "label": "Alto de la imagen (móvil)", "min": 150, "max": 500, "step": 10, "unit": "px", "default": 220 },
+    { "type": "range", "id": "image_radius", "label": "Redondeo de esquinas", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 12 },
+    { "type": "select", "id": "image_position", "label": "Enfoque de la imagen", "default": "center",
+      "options": [
+        { "value": "top", "label": "Arriba" },
+        { "value": "center", "label": "Centro" },
+        { "value": "bottom", "label": "Abajo" }
+      ]
+    },
+
+    { "type": "header", "content": "Información de contacto" },
+    { "type": "text", "id": "visit_title", "label": "Título de información", "default": "Visítanos" },
+    { "type": "range", "id": "visit_title_size_desktop", "label": "Tamaño del título (escritorio)", "min": 16, "max": 48, "step": 1, "unit": "px", "default": 28 },
+    { "type": "range", "id": "visit_title_size_mobile", "label": "Tamaño del título (móvil)", "min": 14, "max": 36, "step": 1, "unit": "px", "default": 22 },
+    { "type": "range", "id": "info_size_desktop", "label": "Tamaño del texto (escritorio)", "min": 12, "max": 24, "step": 1, "unit": "px", "default": 17 },
+    { "type": "range", "id": "info_size_mobile", "label": "Tamaño del texto (móvil)", "min": 12, "max": 20, "step": 1, "unit": "px", "default": 15 },
+    { "type": "range", "id": "icon_size", "label": "Tamaño de íconos", "min": 14, "max": 40, "step": 1, "unit": "px", "default": 24 },
+    { "type": "color", "id": "icon_color", "label": "Color de íconos", "default": "#c9a961" },
+
+    { "type": "header", "content": "Botones" },
+    { "type": "checkbox", "id": "show_whatsapp_button", "label": "Mostrar botón de WhatsApp", "default": true },
+    { "type": "text", "id": "whatsapp_label", "label": "Texto del botón WhatsApp", "default": "WhatsApp" },
+    { "type": "text", "id": "whatsapp_number", "label": "Número de WhatsApp", "info": "Con código de país, sin espacios ni signos. Ej: 523122015705", "default": "523122015705" },
+    { "type": "text", "id": "whatsapp_message", "label": "Mensaje predeterminado (opcional)", "info": "Texto que aparecerá escrito al abrir el chat." },
+    { "type": "checkbox", "id": "show_call_button", "label": "Mostrar botón de llamar", "default": true },
+    { "type": "text", "id": "call_label", "label": "Texto del botón llamar", "default": "Llamar" },
+    { "type": "text", "id": "phone_number", "label": "Teléfono para llamar", "info": "Ej: +523126890164", "default": "+523126890164" },
+    { "type": "range", "id": "btn_height", "label": "Alto de botones", "min": 36, "max": 72, "step": 2, "unit": "px", "default": 54 },
+    { "type": "range", "id": "btn_font_size", "label": "Tamaño de texto de botones", "min": 12, "max": 24, "step": 1, "unit": "px", "default": 17 },
+    { "type": "range", "id": "btn_radius", "label": "Redondeo de botones", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 10 },
+    { "type": "color", "id": "btn_primary_bg", "label": "Botón principal: fondo", "default": "#d4b46f" },
+    { "type": "color", "id": "btn_primary_text", "label": "Botón principal: texto e ícono", "default": "#1a1a1a" },
+    { "type": "color", "id": "btn_primary_border", "label": "Botón principal: borde", "default": "#c9a961" },
+    { "type": "color", "id": "btn_secondary_bg", "label": "Botón secundario: fondo", "default": "#ffffff" },
+    { "type": "color", "id": "btn_secondary_text", "label": "Botón secundario: texto", "default": "#1a1a1a" },
+    { "type": "color", "id": "btn_secondary_border", "label": "Botón secundario: borde", "default": "#c9a961" },
+    { "type": "color", "id": "btn_secondary_icon", "label": "Botón secundario: ícono", "default": "#b8954a" },
+
+    { "type": "header", "content": "Mapa" },
+    { "type": "checkbox", "id": "show_map", "label": "Mostrar mapa", "default": true },
+    { "type": "text", "id": "map_title", "label": "Título del mapa", "default": "Encuéntranos fácilmente" },
+    { "type": "range", "id": "map_title_size_desktop", "label": "Tamaño del título (escritorio)", "min": 16, "max": 40, "step": 1, "unit": "px", "default": 24 },
+    { "type": "range", "id": "map_title_size_mobile", "label": "Tamaño del título (móvil)", "min": 14, "max": 32, "step": 1, "unit": "px", "default": 20 },
+    { "type": "text", "id": "map_address", "label": "Dirección para el mapa", "default": "Av. Constitución 2080, 28017 Colima, Colima, México" },
+    { "type": "range", "id": "map_zoom", "label": "Zoom del mapa", "min": 10, "max": 20, "step": 1, "default": 16 },
+    { "type": "html", "id": "map_embed_code", "label": "Código de inserción de Google Maps (opcional)", "info": "Si lo pegas, reemplaza al mapa generado con la dirección. En Google Maps: Compartir > Insertar un mapa." },
+    { "type": "range", "id": "map_height_desktop", "label": "Alto del mapa (escritorio)", "min": 200, "max": 600, "step": 10, "unit": "px", "default": 360 },
+    { "type": "range", "id": "map_height_mobile", "label": "Alto del mapa (móvil)", "min": 150, "max": 400, "step": 10, "unit": "px", "default": 200 },
+    { "type": "range", "id": "map_radius", "label": "Redondeo del mapa", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 12 },
+    { "type": "checkbox", "id": "show_directions", "label": "Mostrar botón 'Cómo llegar'", "default": true },
+    { "type": "text", "id": "directions_label", "label": "Texto del botón", "default": "Cómo llegar" },
+    { "type": "text", "id": "directions_link", "label": "Link personalizado (opcional)", "info": "Si lo dejas vacío, se generan las indicaciones de Google Maps con la dirección." }
+  ],
+  "blocks": [
+    {
+      "type": "info_item",
+      "name": "Dato de contacto",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Ícono", "default": "location",
+          "options": [
+            { "value": "location", "label": "Ubicación" },
+            { "value": "phone", "label": "Teléfono" },
+            { "value": "chat", "label": "Chat / WhatsApp" },
+            { "value": "email", "label": "Correo" },
+            { "value": "clock", "label": "Horario" },
+            { "value": "none", "label": "Sin ícono" }
+          ]
+        },
+        { "type": "textarea", "id": "text", "label": "Texto", "default": "Escribe aquí" },
+        { "type": "text", "id": "link", "label": "Link (opcional)", "info": "Ej: tel:+523126890164, mailto:hola@albercasy.mx o https://..." },
+        { "type": "checkbox", "id": "new_tab", "label": "Abrir en otra pestaña", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contacto / Visítanos",
+      "blocks": [
+        { "type": "info_item", "settings": { "icon": "location", "text": "Av. Constitución #2080, Edificio A-07\n28017 Colima, Colima." } },
+        { "type": "info_item", "settings": { "icon": "phone", "text": "+52 312 689 0164", "link": "tel:+523126890164" } },
+        { "type": "info_item", "settings": { "icon": "chat", "text": "WhatsApp: 312 201 5705", "link": "https://wa.me/523122015705", "new_tab": true } },
+        { "type": "info_item", "settings": { "icon": "email", "text": "hola@albercasy.mx", "link": "mailto:hola@albercasy.mx" } },
+        { "type": "info_item", "settings": { "icon": "clock", "text": "Lunes a viernes\n9:00–14:00 y 15:00–18:00" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

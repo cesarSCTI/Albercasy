@@ -1,11 +1,6 @@
 {%- liquid
   assign sort_by = collection.sort_by | default: collection.default_sort_by
-  assign show_page_size = false
-  if settings.show_perpage
-    if collection.products_count > pagination_limit or collection_view != blank
-      assign show_page_size = true
-    endif
-  endif
+  assign show_page_size = settings.show_perpage
 -%}
 {% if settings.collectionshowsort or show_page_size %}
   <form class="collection-native-toolbar" action="{{ collection.url | escape }}" method="get">
@@ -28,7 +23,7 @@
         {{ 'collections.sorting.title' | t }}
         <select name="sort_by">
           {% for option in collection.sort_options %}
-            {% if option.value == 'price-ascending' or option.value == 'price-descending' %}
+            {% if option.value == 'price-ascending' or option.value == 'price-descending' or option.value == 'created-ascending' or option.value == 'created-descending' %}
               {% continue %}
             {% endif %}
             <option value="{{ option.value | escape }}"{% if sort_by == option.value %} selected{% endif %}>{{ option.name | escape }}</option>

@@ -1,4 +1,7 @@
 {%- layout none -%}
+{%- capture price_hidden -%}{%- render 'product-price-hidden', product: product -%}{%- endcapture -%}
+{%- capture discontinued_badge -%}{%- render 'product-discontinued-badge', product: product -%}{%- endcapture -%}
+
 {%- assign emptyvalue = '-' -%}
 {%- assign curvariant = product.selected_variant -%}
 {%- assign product_meta = product.metafields.description -%}
@@ -18,9 +21,9 @@
 "url": {{ curvariant.url | within: product.collections.last | json }},
 "image": {%- if curvariant.image == blank -%}{{ product.featured_image | product_img_url: '400x' | json }}{%- else -%}{{ curvariant.image | product_img_url: '400x' | json }}{%- endif -%},
 "title": {{ product.title | json }},
-"price": {{ curvariant.price | money | json }},
-"compare price": {{ curvariant.compare_at_price | money | json }},
-"available": {{ curvariant.available | json }},
+"price": {% if price_hidden != blank %}""{% else %}{{ curvariant.price | money | json }}{% endif %},
+"compare price": {% if price_hidden != blank %}""{% else %}{{ curvariant.compare_at_price | money | json }}{% endif %},
+"available": {% if price_hidden != blank or discontinued_badge != blank %}false{% else %}{{ curvariant.available | json }}{% endif %},
 "data":{
 "description": {%- if product_meta_v.compare != blank -%}{{ product_meta_v.compare | json }}{%- else -%}{%- if product_meta.small_description != blank -%}{{ product_meta.small_description | json }}{%- else -%}{{ emptyvalue | json }}{%- endif -%}{%- endif -%},
 "vendor": {{ product.vendor | json }}

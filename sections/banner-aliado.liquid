@@ -1,0 +1,427 @@
+{%- liquid
+  assign s = section.settings
+
+  assign overlay_alpha = s.overlay_opacity | divided_by: 100.0
+  assign overlay_solid = s.overlay_color | color_modify: 'alpha', overlay_alpha
+  assign overlay_clear = s.overlay_color | color_modify: 'alpha', 0
+
+  case s.overlay_type_desktop
+    when 'top'
+      assign overlay_desktop = 'linear-gradient(to bottom, ' | append: overlay_solid | append: ' 0%, ' | append: overlay_clear | append: ' 100%)'
+    when 'bottom'
+      assign overlay_desktop = 'linear-gradient(to top, ' | append: overlay_solid | append: ' 0%, ' | append: overlay_clear | append: ' 100%)'
+    when 'left'
+      assign overlay_desktop = 'linear-gradient(to right, ' | append: overlay_solid | append: ' 0%, ' | append: overlay_clear | append: ' 100%)'
+    when 'right'
+      assign overlay_desktop = 'linear-gradient(to left, ' | append: overlay_solid | append: ' 0%, ' | append: overlay_clear | append: ' 100%)'
+    else
+      assign overlay_desktop = overlay_solid
+  endcase
+
+  case s.overlay_type_mobile
+    when 'top'
+      assign overlay_mobile = 'linear-gradient(to bottom, ' | append: overlay_solid | append: ' 0%, ' | append: overlay_clear | append: ' 100%)'
+    when 'bottom'
+      assign overlay_mobile = 'linear-gradient(to top, ' | append: overlay_solid | append: ' 0%, ' | append: overlay_clear | append: ' 100%)'
+    when 'left'
+      assign overlay_mobile = 'linear-gradient(to right, ' | append: overlay_solid | append: ' 0%, ' | append: overlay_clear | append: ' 100%)'
+    when 'right'
+      assign overlay_mobile = 'linear-gradient(to left, ' | append: overlay_solid | append: ' 0%, ' | append: overlay_clear | append: ' 100%)'
+    else
+      assign overlay_mobile = overlay_solid
+  endcase
+
+  case s.text_align_mobile
+    when 'center'
+      assign items_mobile = 'center'
+    when 'right'
+      assign items_mobile = 'flex-end'
+    else
+      assign items_mobile = 'flex-start'
+  endcase
+
+  case s.text_align_desktop
+    when 'center'
+      assign items_desktop = 'center'
+    when 'right'
+      assign items_desktop = 'flex-end'
+    else
+      assign items_desktop = 'flex-start'
+  endcase
+
+  case s.title_font
+    when 'heading'
+      assign title_font = 'var(--font-heading-family, inherit)'
+    when 'body'
+      assign title_font = 'var(--font-body-family, inherit)'
+    else
+      assign title_font = "Georgia, 'Times New Roman', serif"
+  endcase
+-%}
+
+<style>
+  #bn-{{ section.id }} {
+    background: {{ s.section_bg }};
+    padding-top: {{ s.padding_top_mobile }}px;
+    padding-bottom: {{ s.padding_bottom_mobile }}px;
+  }
+  #bn-{{ section.id }} *, #bn-{{ section.id }} *::before, #bn-{{ section.id }} *::after { box-sizing: border-box; }
+  #bn-{{ section.id }} .bn__container {
+    {%- if s.full_width -%}
+    max-width: none;
+    padding: 0;
+    {%- else -%}
+    max-width: {{ s.container_width }}px;
+    margin: 0 auto;
+    padding: 0 {{ s.padding_side_mobile }}px;
+    {%- endif -%}
+  }
+
+  #bn-{{ section.id }} .bn__banner {
+    position: relative;
+    display: flex;
+    justify-content: {{ s.h_pos_mobile }};
+    align-items: {{ s.v_pos_mobile }};
+    min-height: {{ s.height_mobile }}px;
+    padding: {{ s.inner_padding_mobile }}px;
+    border-radius: {{ s.banner_radius }}px;
+    overflow: hidden;
+    background: #222;
+    isolation: isolate;
+  }
+
+  /* ---------- Imagen ---------- */
+  #bn-{{ section.id }} .bn__bg { position: absolute; inset: 0; z-index: -2; }
+  #bn-{{ section.id }} .bn__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: {{ s.image_position_mobile }};
+    display: block;
+  }
+  #bn-{{ section.id }} .bn__img--desktop { display: none; }
+  #bn-{{ section.id }} .bn__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: {{ overlay_mobile }};
+  }
+
+  /* ---------- Contenido ---------- */
+  #bn-{{ section.id }} .bn__content {
+    display: flex;
+    flex-direction: column;
+    align-items: {{ items_mobile }};
+    text-align: {{ s.text_align_mobile }};
+    width: 100%;
+    max-width: {{ s.content_width_mobile }}%;
+    {% if s.text_shadow %}text-shadow: 0 1px 12px rgba(0,0,0,.35);{% endif %}
+  }
+  #bn-{{ section.id }} .bn__eyebrow {
+    font-size: {{ s.eyebrow_size }}px;
+    letter-spacing: {{ s.eyebrow_spacing }}px;
+    text-transform: uppercase;
+    color: {{ s.eyebrow_color }};
+    margin: 0 0 10px;
+  }
+  #bn-{{ section.id }} .bn__title {
+    font-family: {{ title_font }};
+    font-size: {{ s.title_size_mobile }}px;
+    font-weight: {{ s.title_weight }};
+    color: {{ s.title_color }};
+    line-height: 1.12;
+    margin: 0 0 12px;
+  }
+  #bn-{{ section.id }} .bn__subtitle {
+    font-size: {{ s.subtitle_size_mobile }}px;
+    color: {{ s.subtitle_color }};
+    line-height: 1.45;
+    margin: 0 0 22px;
+  }
+
+  /* ---------- Botón ---------- */
+  #bn-{{ section.id }} .bn__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: {{ s.btn_height }}px;
+    padding: 0 28px;
+    border-radius: {{ s.btn_radius }}px;
+    border: 1.5px solid {{ s.btn_border }};
+    background: {{ s.btn_bg }};
+    color: {{ s.btn_text }};
+    font-size: {{ s.btn_font_size }}px;
+    font-weight: 600;
+    text-decoration: none;
+    text-shadow: none;
+    transition: transform .15s ease, opacity .15s ease;
+    {% if s.btn_full_mobile %}align-self: stretch;{% endif %}
+  }
+  #bn-{{ section.id }} .bn__btn:hover { opacity: .9; transform: translateY(-1px); }
+  #bn-{{ section.id }} .bn__btn svg { width: 20px; height: 20px; flex: 0 0 20px; transition: transform .15s ease; }
+  #bn-{{ section.id }} .bn__btn:hover svg { transform: translateX(3px); }
+
+  /* ---------- Escritorio ---------- */
+  @media screen and (min-width: 750px) {
+    #bn-{{ section.id }} {
+      padding-top: {{ s.padding_top_desktop }}px;
+      padding-bottom: {{ s.padding_bottom_desktop }}px;
+    }
+    {%- unless s.full_width -%}
+    #bn-{{ section.id }} .bn__container { padding: 0 {{ s.padding_side_desktop }}px; }
+    {%- endunless -%}
+    #bn-{{ section.id }} .bn__banner {
+      justify-content: {{ s.h_pos_desktop }};
+      align-items: {{ s.v_pos_desktop }};
+      min-height: {{ s.height_desktop }}px;
+      padding: {{ s.inner_padding_desktop }}px;
+    }
+    {%- if s.image_mobile != blank -%}
+    #bn-{{ section.id }} .bn__img--mobile { display: none; }
+    #bn-{{ section.id }} .bn__img--desktop { display: block; }
+    {%- endif -%}
+    #bn-{{ section.id }} .bn__img { object-position: {{ s.image_position_desktop }}; }
+    #bn-{{ section.id }} .bn__overlay { background: {{ overlay_desktop }}; }
+    #bn-{{ section.id }} .bn__content {
+      align-items: {{ items_desktop }};
+      text-align: {{ s.text_align_desktop }};
+      max-width: {{ s.content_width_desktop }}px;
+    }
+    #bn-{{ section.id }} .bn__title { font-size: {{ s.title_size_desktop }}px; margin-bottom: 16px; }
+    #bn-{{ section.id }} .bn__subtitle { font-size: {{ s.subtitle_size_desktop }}px; margin-bottom: 30px; }
+    #bn-{{ section.id }} .bn__btn {
+      align-self: auto;
+      min-width: {{ s.btn_min_width_desktop }}px;
+    }
+  }
+</style>
+
+<section id="bn-{{ section.id }}" class="bn">
+  <div class="bn__container">
+    <div class="bn__banner">
+
+      <div class="bn__bg">
+        {%- if s.image_mobile != blank -%}
+          {{ s.image_mobile | image_url: width: 1200 | image_tag:
+            loading: 'lazy',
+            widths: '400, 600, 800, 1200',
+            sizes: '100vw',
+            class: 'bn__img bn__img--mobile',
+            alt: s.image_mobile.alt
+          }}
+        {%- endif -%}
+        {%- if s.image != blank -%}
+          {%- if s.image_mobile != blank -%}
+            {%- assign desktop_class = 'bn__img bn__img--desktop' -%}
+          {%- else -%}
+            {%- assign desktop_class = 'bn__img' -%}
+          {%- endif -%}
+          {{ s.image | image_url: width: 2400 | image_tag:
+            loading: 'lazy',
+            widths: '600, 900, 1200, 1600, 2000, 2400',
+            sizes: '100vw',
+            class: desktop_class,
+            alt: s.image.alt
+          }}
+        {%- elsif s.image_mobile == blank -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'bn__img' }}
+        {%- endif -%}
+      </div>
+      <div class="bn__overlay" aria-hidden="true"></div>
+
+      <div class="bn__content">
+        {%- if s.eyebrow != blank -%}
+          <p class="bn__eyebrow">{{ s.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if s.title != blank -%}
+          <{{ s.heading_tag }} class="bn__title">{{ s.title | escape | newline_to_br }}</{{ s.heading_tag }}>
+        {%- endif -%}
+        {%- if s.subtitle != blank -%}
+          <p class="bn__subtitle">{{ s.subtitle | escape | newline_to_br }}</p>
+        {%- endif -%}
+        {%- if s.btn_label != blank -%}
+          <a class="bn__btn" href="{{ s.btn_link | default: '#' }}"{% if s.btn_new_tab %} target="_blank" rel="noopener"{% endif %}>
+            <span>{{ s.btn_label | escape }}</span>
+            {%- if s.btn_arrow -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            {%- endif -%}
+          </a>
+        {%- endif -%}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Banner / Aliados",
+  "tag": "div",
+  "class": "section-banner-aliados",
+  "settings": [
+    { "type": "header", "content": "Diseño general" },
+    { "type": "checkbox", "id": "full_width", "label": "Banner a todo el ancho de la pantalla", "default": false },
+    { "type": "range", "id": "container_width", "label": "Ancho máximo del banner", "min": 800, "max": 1600, "step": 20, "unit": "px", "default": 1200 },
+    { "type": "color", "id": "section_bg", "label": "Color de fondo de la sección", "default": "#ffffff" },
+    { "type": "range", "id": "banner_radius", "label": "Redondeo del banner", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 12 },
+    { "type": "range", "id": "height_desktop", "label": "Alto mínimo (escritorio)", "min": 300, "max": 800, "step": 10, "unit": "px", "default": 520 },
+    { "type": "range", "id": "height_mobile", "label": "Alto mínimo (móvil)", "min": 250, "max": 700, "step": 10, "unit": "px", "default": 420 },
+
+    { "type": "header", "content": "Espaciado" },
+    { "type": "range", "id": "padding_top_desktop", "label": "Padding superior de la sección (escritorio)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom_desktop", "label": "Padding inferior de la sección (escritorio)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_side_desktop", "label": "Padding lateral de la sección (escritorio)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Padding superior de la sección (móvil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Padding inferior de la sección (móvil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_side_mobile", "label": "Padding lateral de la sección (móvil)", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "inner_padding_desktop", "label": "Padding interno del banner (escritorio)", "min": 16, "max": 120, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "inner_padding_mobile", "label": "Padding interno del banner (móvil)", "min": 12, "max": 60, "step": 2, "unit": "px", "default": 28 },
+
+    { "type": "header", "content": "Imagen de fondo" },
+    { "type": "image_picker", "id": "image", "label": "Imagen (escritorio)", "info": "Recomendado: horizontal, 2400 × 1000 px aprox." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Imagen (móvil, opcional)", "info": "Si la dejas vacía, se usa la de escritorio." },
+    { "type": "select", "id": "image_position_desktop", "label": "Enfoque de la imagen (escritorio)", "default": "center",
+      "options": [
+        { "value": "top", "label": "Arriba" },
+        { "value": "center", "label": "Centro" },
+        { "value": "bottom", "label": "Abajo" },
+        { "value": "left", "label": "Izquierda" },
+        { "value": "right", "label": "Derecha" }
+      ]
+    },
+    { "type": "select", "id": "image_position_mobile", "label": "Enfoque de la imagen (móvil)", "default": "center",
+      "options": [
+        { "value": "top", "label": "Arriba" },
+        { "value": "center", "label": "Centro" },
+        { "value": "bottom", "label": "Abajo" },
+        { "value": "left", "label": "Izquierda" },
+        { "value": "right", "label": "Derecha" }
+      ]
+    },
+
+    { "type": "header", "content": "Oscurecido sobre la imagen" },
+    { "type": "color", "id": "overlay_color", "label": "Color", "default": "#000000" },
+    { "type": "range", "id": "overlay_opacity", "label": "Opacidad", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 55 },
+    { "type": "select", "id": "overlay_type_desktop", "label": "Tipo (escritorio)", "default": "solid",
+      "options": [
+        { "value": "solid", "label": "Uniforme" },
+        { "value": "top", "label": "Degradado desde arriba" },
+        { "value": "bottom", "label": "Degradado desde abajo" },
+        { "value": "left", "label": "Degradado desde la izquierda" },
+        { "value": "right", "label": "Degradado desde la derecha" }
+      ]
+    },
+    { "type": "select", "id": "overlay_type_mobile", "label": "Tipo (móvil)", "default": "top",
+      "options": [
+        { "value": "solid", "label": "Uniforme" },
+        { "value": "top", "label": "Degradado desde arriba" },
+        { "value": "bottom", "label": "Degradado desde abajo" },
+        { "value": "left", "label": "Degradado desde la izquierda" },
+        { "value": "right", "label": "Degradado desde la derecha" }
+      ]
+    },
+
+    { "type": "header", "content": "Posición del contenido" },
+    { "type": "select", "id": "h_pos_desktop", "label": "Horizontal (escritorio)", "default": "center",
+      "options": [
+        { "value": "flex-start", "label": "Izquierda" },
+        { "value": "center", "label": "Centro" },
+        { "value": "flex-end", "label": "Derecha" }
+      ]
+    },
+    { "type": "select", "id": "v_pos_desktop", "label": "Vertical (escritorio)", "default": "center",
+      "options": [
+        { "value": "flex-start", "label": "Arriba" },
+        { "value": "center", "label": "Centro" },
+        { "value": "flex-end", "label": "Abajo" }
+      ]
+    },
+    { "type": "select", "id": "text_align_desktop", "label": "Alineación del texto (escritorio)", "default": "center",
+      "options": [
+        { "value": "left", "label": "Izquierda" },
+        { "value": "center", "label": "Centro" },
+        { "value": "right", "label": "Derecha" }
+      ]
+    },
+    { "type": "range", "id": "content_width_desktop", "label": "Ancho máximo del contenido (escritorio)", "min": 300, "max": 1000, "step": 20, "unit": "px", "default": 680 },
+    { "type": "select", "id": "h_pos_mobile", "label": "Horizontal (móvil)", "default": "flex-start",
+      "options": [
+        { "value": "flex-start", "label": "Izquierda" },
+        { "value": "center", "label": "Centro" },
+        { "value": "flex-end", "label": "Derecha" }
+      ]
+    },
+    { "type": "select", "id": "v_pos_mobile", "label": "Vertical (móvil)", "default": "flex-start",
+      "options": [
+        { "value": "flex-start", "label": "Arriba" },
+        { "value": "center", "label": "Centro" },
+        { "value": "flex-end", "label": "Abajo" }
+      ]
+    },
+    { "type": "select", "id": "text_align_mobile", "label": "Alineación del texto (móvil)", "default": "left",
+      "options": [
+        { "value": "left", "label": "Izquierda" },
+        { "value": "center", "label": "Centro" },
+        { "value": "right", "label": "Derecha" }
+      ]
+    },
+    { "type": "range", "id": "content_width_mobile", "label": "Ancho del contenido (móvil)", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "checkbox", "id": "text_shadow", "label": "Sombra suave en textos", "default": false },
+
+    { "type": "header", "content": "Textos" },
+    { "type": "text", "id": "eyebrow", "label": "Texto superior", "default": "Aliados comerciales" },
+    { "type": "range", "id": "eyebrow_size", "label": "Tamaño del texto superior", "min": 10, "max": 20, "step": 1, "unit": "px", "default": 13 },
+    { "type": "range", "id": "eyebrow_spacing", "label": "Espaciado entre letras", "min": 0, "max": 10, "step": 1, "unit": "px", "default": 4 },
+    { "type": "color", "id": "eyebrow_color", "label": "Color del texto superior", "default": "#d4b46f" },
+    { "type": "textarea", "id": "title", "label": "Título", "default": "Construyamos grandes proyectos juntos" },
+    { "type": "select", "id": "heading_tag", "label": "Etiqueta HTML (SEO)", "default": "h2",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ]
+    },
+    { "type": "select", "id": "title_font", "label": "Fuente del título", "default": "heading",
+      "options": [
+        { "value": "heading", "label": "Fuente de títulos del tema" },
+        { "value": "body", "label": "Fuente de texto del tema" },
+        { "value": "serif", "label": "Serif clásica" }
+      ]
+    },
+    { "type": "select", "id": "title_weight", "label": "Grosor del título", "default": "700",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medio" },
+        { "value": "600", "label": "Semi negrita" },
+        { "value": "700", "label": "Negrita" },
+        { "value": "800", "label": "Extra negrita" }
+      ]
+    },
+    { "type": "range", "id": "title_size_desktop", "label": "Tamaño del título (escritorio)", "min": 20, "max": 72, "step": 1, "unit": "px", "default": 48 },
+    { "type": "range", "id": "title_size_mobile", "label": "Tamaño del título (móvil)", "min": 16, "max": 48, "step": 1, "unit": "px", "default": 30 },
+    { "type": "color", "id": "title_color", "label": "Color del título", "default": "#ffffff" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtítulo", "default": "Sé parte de nuestra red de aliados comerciales." },
+    { "type": "range", "id": "subtitle_size_desktop", "label": "Tamaño del subtítulo (escritorio)", "min": 12, "max": 28, "step": 1, "unit": "px", "default": 19 },
+    { "type": "range", "id": "subtitle_size_mobile", "label": "Tamaño del subtítulo (móvil)", "min": 12, "max": 22, "step": 1, "unit": "px", "default": 16 },
+    { "type": "color", "id": "subtitle_color", "label": "Color del subtítulo", "default": "#e6e6e6" },
+
+    { "type": "header", "content": "Botón" },
+    { "type": "text", "id": "btn_label", "label": "Texto del botón", "default": "Quiero ser aliado" },
+    { "type": "text", "id": "btn_link", "label": "Link del botón", "default": "https://wa.link/hv63i6" },
+    { "type": "checkbox", "id": "btn_new_tab", "label": "Abrir en otra pestaña", "default": true },
+    { "type": "checkbox", "id": "btn_arrow", "label": "Mostrar flecha", "default": true },
+    { "type": "checkbox", "id": "btn_full_mobile", "label": "Botón a todo el ancho en móvil", "default": true },
+    { "type": "range", "id": "btn_min_width_desktop", "label": "Ancho mínimo del botón (escritorio)", "min": 120, "max": 500, "step": 10, "unit": "px", "default": 280 },
+    { "type": "range", "id": "btn_height", "label": "Alto del botón", "min": 36, "max": 72, "step": 2, "unit": "px", "default": 56 },
+    { "type": "range", "id": "btn_font_size", "label": "Tamaño del texto del botón", "min": 12, "max": 24, "step": 1, "unit": "px", "default": 17 },
+    { "type": "range", "id": "btn_radius", "label": "Redondeo del botón", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 10 },
+    { "type": "color", "id": "btn_bg", "label": "Fondo del botón", "default": "#d4b46f" },
+    { "type": "color", "id": "btn_text", "label": "Texto y flecha del botón", "default": "#1a1a1a" },
+    { "type": "color", "id": "btn_border", "label": "Borde del botón", "default": "#d4b46f" }
+  ],
+  "presets": [
+    { "name": "Banner / Aliados" }
+  ]
+}
+{% endschema %}

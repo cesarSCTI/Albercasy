@@ -14,12 +14,20 @@
     <h2 class="tt-title">
       <a href="{{ product.url }}">{{ product.title }}</a>
     </h2>
+    {%- capture price_hidden -%}{%- render 'product-price-hidden', product: product -%}{%- endcapture -%}
+    {%- if price_hidden == blank -%}
     {%- if sale_on and product.variants.size == 1 -%}
     <div class="tt-price"><span class="new-price">{{ product.selected_or_first_available_variant.price | money }}</span><span class="old-price">{{ product.selected_or_first_available_variant.compare_at_price | money }}</span></div>
     {%- else -%}
     <div class="tt-price"><span>{% if product.price_min != product.price_max %}{{ product.price_min | money_without_trailing_zeros }} - {{ product.price_max | money_without_trailing_zeros }}{% else %}{{ product.selected_or_first_available_variant.price | money }}{% endif %}</span><span class="old-price hide"></span></div>
     {%- endif -%}
-    {%- if product.available -%}
+    {%- endif -%}
+{%- capture discontinued_badge -%}{%- render 'product-discontinued-badge', product: product -%}{%- endcapture -%}
+    {%- if discontinued_badge != blank -%}
+      {{ discontinued_badge }}
+    {%- elsif price_hidden != blank -%}
+    <a href="{{ product.url }}" class="btn ttbtnmainstyle">Ver producto</a>
+    {%- elsif product.available -%}
     {%- if product.variants.size == 1 and settings.product_item_show_cart -%}
     <form action="/cart/add" method="post" enctype="multipart/form-data">
       <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">

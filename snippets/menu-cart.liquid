@@ -1,3 +1,4 @@
+{%- capture cart_warning -%}{%- render 'cart-discontinued', cart: cart -%}{%- endcapture -%}
 {%- unless settings.catalogue_mode -%}
 {%- if template != "cart" -%}
 
@@ -78,7 +79,11 @@
               {% endif %}
               <div class="tt-cart-btn">
                 <div class="tt-item">
-                  <a href="/checkout" class="btn{% if settings.terms_cond_checkbox_show %} disabled{% endif %}">{{ 'cart.header.checkout' | t }}</a>
+                  {% if cart_warning != blank %}
+                    <a href="{{ routes.cart_url }}">{{ cart_warning }}</a>
+                  {% else %}
+                    <a href="/checkout" class="btn{% if settings.terms_cond_checkbox_show %} disabled{% endif %}">{{ 'cart.header.checkout' | t }}</a>
+                  {% endif %}
                 </div>
                 <div class="tt-item">
                   <a href="/cart" class="btn-link-02">{{ 'cart.header.view_cart' | t }}</a>

@@ -1,6 +1,7 @@
 {%- assign item = section.settings -%}
 
 {% assign _pr = all_products[item.product] %}
+{%- capture price_hidden -%}{%- render 'product-price-hidden', product: _pr -%}{%- endcapture -%}
 {% assign sel_or_first_av_var = _pr.selected_or_first_available_variant %}
 
 {%- assign product_meta = _pr.metafields.description -%}
@@ -55,7 +56,7 @@
 
     <h2 class="tt-title"><a href="{{ _pr.url }}">{{ _pr.title }}</a></h2>
     
-    {%- if item.product_item_show_price -%}
+    {%- if price_hidden == blank and item.product_item_show_price -%}
     {%- if sale_on -%}
     <div class="tt-price"><span class="new-price">{{ sel_or_first_av_var.price | money }}</span><span class="old-price">{{ sel_or_first_av_var.compare_at_price | money }}</span></div>
     {%- else -%}
@@ -69,7 +70,7 @@
     </div>
     {%- endif -%}
 
-    {% if _pr.variants.size >= 1 and _pr.variants[0].title != "Default Title" %}
+    {% if price_hidden == blank and _pr.variants.size >= 1 and _pr.variants[0].title != "Default Title" %}
     <div class="col-select">
       <form class="form-default">
         {% if item.show_variants_field_name %}<label>{{ item.variants_field_name }}</label>{% endif %}
@@ -86,8 +87,12 @@
       </form>
     </div>{% endif %}
     
-    {%- if item.product_item_show_button -%}
+    {%- if price_hidden == blank and item.product_item_show_button -%}
     <div class="tt-button-box">
+      {%- capture discontinued_badge -%}{%- render 'product-discontinued-badge', product: _pr -%}{%- endcapture -%}
+      {%- if discontinued_badge != blank -%}
+        {{ discontinued_badge }}
+      {%- else -%}
       {%- form 'product', _pr -%}
         <input type="hidden" class="input_variant" name="id" value="{{ sel_or_first_av_var.id }}">
         
@@ -118,6 +123,7 @@
           </div>
         </div>
       {% endform %}
+      {%- endif -%}
     </div>
     {%- endif -%}
     
