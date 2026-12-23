@@ -719,35 +719,37 @@ body.no-scroll:has([data-native-collection] .aside.column-open) > .modal-filter 
   .collection-native-search-field input { font-size: 1rem; }
 }
 
-[data-native-collection] .tt-row-btn .collection-product-link {
-  text-align: center;
-  display: block;
-  width: 100%;
-  container-type: inline-size;
-}
+@media (min-width: 1025px) {
+  [data-native-collection] .tt-row-btn .collection-product-link {
+    text-align: center;
+    display: block;
+    width: 100%;
+    container-type: inline-size;
+  }
 
-[data-native-collection] .tt-description .collection-product-link .tt-btn-addtocart.thumbprod-button-bg {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  box-sizing: border-box;
-  max-width: 100%;
-  width: fit-content;
-  min-height: 32px;
-  padding: 5px clamp(3px, 4cqi, 8px);
-  white-space: nowrap;
-  line-height: 1.2;
-  font-size: clamp(9px, 7.5cqi, 12px);
-}
+  [data-native-collection] .tt-description .collection-product-link .tt-btn-addtocart.thumbprod-button-bg {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    box-sizing: border-box;
+    max-width: 100%;
+    width: fit-content;
+    min-height: 32px;
+    padding: 5px clamp(3px, 4cqi, 8px);
+    white-space: nowrap;
+    line-height: 1.2;
+    font-size: clamp(9px, 7.5cqi, 12px);
+  }
 
-[data-native-collection] .tt-description .collection-product-link .tt-btn-addtocart span.icon,
-[data-native-collection] .tt-description .collection-product-link .tt-btn-addtocart span.icon::before {
-  display: inline-flex;
-  font-size: clamp(13px, 10cqi, 16px);
-  top: 0;
-  margin: 0;
-  line-height: 1;
+  [data-native-collection] .tt-description .collection-product-link .tt-btn-addtocart span.icon,
+  [data-native-collection] .tt-description .collection-product-link .tt-btn-addtocart span.icon::before {
+    display: inline-flex;
+    font-size: clamp(13px, 10cqi, 16px);
+    top: 0;
+    margin: 0;
+    line-height: 1;
+  }
 }
 
 /* Override the theme's 400px minimum only for collection cards. */
@@ -859,11 +861,13 @@ body.no-scroll:has([data-native-collection] .aside.column-open) > .modal-filter 
   font-size: 11px;
 }
 
-[data-native-collection] .tt-col-six .tt-description .collection-product-link .tt-btn-addtocart.thumbprod-button-bg {
-  font-size: clamp(9px, 8cqi, 11px);
-  min-height: 28px;
-  padding: 4px 2px;
-  gap: 2px;
+@media (min-width: 1025px) {
+  [data-native-collection] .tt-col-six .tt-description .collection-product-link .tt-btn-addtocart.thumbprod-button-bg {
+    font-size: clamp(9px, 8cqi, 11px);
+    min-height: 28px;
+    padding: 4px 2px;
+    gap: 2px;
+  }
 }
 
 [data-native-collection] .tt-col-six .tt-product .tt-image-box .tt-label-location {

@@ -159,11 +159,11 @@
       {%- if settings.product_item_show_cart -%}
       <div class="tt-row-btn">
         <a class="collection-product-link" href="{{ product.url | within: collection }}">
-          <button class="tt-btn-addtocart thumbprod-button-bg">
-            <span class="icon icon-shopping_basket"></span>
+          <span class="tt-btn-addtocart thumbprod-button-bg">
+            <span class="icon icon-shopping_basket" aria-hidden="true"></span>
             VER PRODUCTO
-          </button>
-          </a>
+          </span>
+        </a>
         {%- comment -%} 
         {% if pr_variant.price < 1 %}
           <a href="{{ product.url | within: collection }}">

@@ -1028,7 +1028,11 @@ function ttToggleCol() {
   $('.tt-btn-toggle').on('click', function (e) {
     e.preventDefault();
     var ttScrollValue = $body.scrollTop() || $html.scrollTop();
-    $ttLeftColumnAside.toggleClass('column-open').perfectScrollbar();
+    $ttLeftColumnAside.toggleClass('column-open');
+    // Mobile collection filters scroll inside the drawer, between its header and footer.
+    if (!$ttLeftColumnAside.is('[data-collection-drawer]') || !window.matchMedia('(max-width: 1024px)').matches) {
+      $ttLeftColumnAside.perfectScrollbar();
+    }
     $body.css("top", - ttScrollValue).addClass("no-scroll").append('<div class="modal-filter"></div>');
     var modalFilter = $('.modal-filter').fadeTo('fast',1);
     if (modalFilter.length) {
@@ -1040,7 +1044,7 @@ function ttToggleCol() {
   });
   blocks.ttBtnColumnClose.on('click', function(e) {
     e.preventDefault();
-    $ttLeftColumnAside.removeClass('column-open').perfectScrollbar('destroy');
+    $ttLeftColumnAside.removeClass('column-open').filter('.ps-container').perfectScrollbar('destroy');
     var top = parseInt($body.css("top").replace("px", ""), 10) * -1;
     $body.removeAttr("style").removeClass("no-scroll").scrollTop(top);
     $html.removeAttr("style").scrollTop(top);
