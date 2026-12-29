@@ -1,0 +1,731 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "page",
+      "disabled": true,
+      "settings": {}
+    },
+    "index_section_revolution_VCTBDW": {
+      "type": "index-section-revolution",
+      "blocks": {
+        "slider_list_zdREhG": {
+          "type": "slider_list",
+          "settings": {
+            "image": "shopify://shop_images/Politicas_de_Privacidad_junto_a_la_Piscina.png",
+            "image_mobile": "shopify://shop_images/Privacidad_junto_a_la_piscina.png",
+            "banner_link": "",
+            "position": "left",
+            "imgpositionvertical": "center",
+            "show_video": "no",
+            "video_url": "",
+            "loopvideo": false,
+            "muted_video": true,
+            "show_infoblock": "yes",
+            "show_item_button": "no",
+            "infoposition": "value",
+            "infoposition_v": "bottom",
+            "textaligment": "value",
+            "info_point": "100",
+            "info_point_v": "-20",
+            "info_point_mobile": "130",
+            "info_point_v_mobile": "-500",
+            "textbackground_s": false,
+            "textbackground_r": 6,
+            "textbackground_c": "#000000",
+            "textbackground_a": "0",
+            "text1": "Última actualización: 29 de Diciembre 2026",
+            "text2": "",
+            "text3": "",
+            "button_title": "Ver catálogo",
+            "button_link_size": "10",
+            "button_link_top": "5",
+            "button2": false,
+            "banner_link2": "",
+            "button_title2": "SHOP NOW!",
+            "color_text1": "#ffffff",
+            "color_text2": "#191919",
+            "color_text3": "#191919",
+            "color_textbase": "#000000",
+            "color_bgbase": "#d7ac5b",
+            "color_textactive": "#000000",
+            "color_bgactive": "#d7bd60",
+            "color_textbase2": "#ffffff",
+            "color_bgbase2": "#2879fe",
+            "color_textactive2": "#ffffff",
+            "color_bgactive2": "#2267d8",
+            "btn_custom_styles": "",
+            "btn_custom_styles_hover": "",
+            "btn1_icon_width": 20,
+            "btn1_icon_side": "left",
+            "btn1_font_size": 16,
+            "btn1_font_weight": "500",
+            "btn1_padding_x": 24,
+            "btn1_padding_y": 12,
+            "btn1_radius": 6,
+            "btn1_border_width": 0,
+            "btn1_border_color": "#2879fe",
+            "btn1_border_hover": "#2267d8",
+            "btn1_hover_lift": 0,
+            "btn1_shadow_x": 0,
+            "btn1_shadow_y": 0,
+            "btn1_shadow_blur": 0,
+            "btn1_shadow_color": "#000000",
+            "btn2_icon_width": 20,
+            "btn2_icon_side": "left",
+            "btn2_font_size": 16,
+            "btn2_font_weight": "500",
+            "btn2_padding_x": 24,
+            "btn2_padding_y": 12,
+            "btn2_radius": 6,
+            "btn2_border_width": 0,
+            "btn2_border_color": "#2879fe",
+            "btn2_border_hover": "#2267d8",
+            "btn2_hover_lift": 0,
+            "btn2_shadow_x": 0,
+            "btn2_shadow_y": 0,
+            "btn2_shadow_blur": 0,
+            "btn2_shadow_color": "#000000",
+            "show_customhtml": "no",
+            "code": "<img src=\"//cdn.shopify.com/s/files/1/0130/5041/3114/files/home1_01.png?v=1530224249\" alt=\"slide1\" data-bgposition=\"center center\" data-bgfit=\"cover\" data-bgrepeat=\"no-repeat\"><div class=\"tp-caption tp-caption1 lfb stb text-center\" data-x=\"center\" data-y=\"center\" data-hoffset=\"0\" data-voffset=\"-20\" data-speed=\"600\" data-start=\"900\" data-easing=\"Power4.easeOut\" data-endeasing=\"Power4.easeIn\">\n<div class=\"tp-caption1-wd-1\">Multipurpose</div>\n<div class=\"tp-caption1-wd-2\">Premium<br>Shopify Theme</div>\n<div class=\"tp-caption1-wd-3\">30 skins, powerful features, great support, exclusive offer</div>\n<div class=\"tp-caption1-wd-4\"><a href=\"#\" class=\"btn btn-xl\" data-text=\"SHOP NOW!\">SHOP NOW!</a></div>\n</div>",
+            "show_mask": false,
+            "show_mask_color": "#f7f8fa",
+            "show_mask_alpha": 30
+          }
+        }
+      },
+      "block_order": [
+        "slider_list_zdREhG"
+      ],
+      "custom_css": [
+        ".slider-revolution .tp-caption1-wd-1 {font-size: 16px !important; line-height: 1.2em !important;}",
+        "@media screen and (max-width: 769px) {.slider-revolution .tp-caption1-wd-1 {font-size: 12px !important; line-height: 1.2em !important; }}"
+      ],
+      "settings": {
+        "top_offset": "none",
+        "usebanner": "none",
+        "fullwidth": true,
+        "bg_round_r": 6,
+        "img_fullscreen": false,
+        "customwidthvalue": "1920",
+        "customheightvalue": "700",
+        "customwidthvalue_mobile": "750",
+        "customheightvalue_mobile": "900",
+        "delay_time": "3000",
+        "use_same_desc_width": false,
+        "same_width": "330",
+        "show_border": false,
+        "border_color": "#e9e7e7",
+        "bg_round": 6
+      }
+    },
+    "politicas_ayp_gMhjK4": {
+      "type": "politicas-ayp",
+      "blocks": {
+        "encabezado_wMFezY": {
+          "type": "encabezado",
+          "settings": {
+            "numero": "01",
+            "titulo": "Responsable de tus datos",
+            "ancla": "",
+            "mayusculas": true,
+            "con_serif": false,
+            "fw_titulo": "500",
+            "ls_titulo": 20,
+            "mostrar_linea": true,
+            "largo_linea": 50,
+            "fs_numero": 40,
+            "fs_titulo": 18,
+            "espacio_arriba": 0,
+            "espacio_abajo": 15,
+            "m_fs_numero": 30,
+            "m_fs_titulo": 13,
+            "m_espacio_arriba": 0,
+            "m_espacio_abajo": 14
+          }
+        },
+        "texto_yXnqcM": {
+          "type": "texto",
+          "settings": {
+            "contenido": "<p>PROVEEDORA DE EQUIPOS PARA EL AGUA Y PUNTO, S.A. de C.V. («Albercas y Punto»), con domicilio en Edificio A, Av. Constitución 2080-Local 07, Residencial Hacienda el Volantin, 28017 Colima, Col., es responsable del tratamiento y la protección de tus datos personales.</p>",
+            "gris": false,
+            "lh": 165,
+            "fs": 15,
+            "espacio_parrafos": 12,
+            "espacio_abajo": 10,
+            "espacio_lista": 4,
+            "m_fs": 13,
+            "m_espacio_parrafos": 10,
+            "m_espacio_abajo": 9,
+            "m_espacio_lista": 4
+          }
+        },
+        "divisor_if3QNR": {
+          "type": "divisor",
+          "settings": {
+            "alineacion": "completo",
+            "ancho": 100,
+            "grosor": 1,
+            "color": "#e7e1d4",
+            "espacio_arriba": 40,
+            "espacio_abajo": 40,
+            "m_espacio_arriba": 30,
+            "m_espacio_abajo": 30
+          }
+        },
+        "encabezado_qNG6rr": {
+          "type": "encabezado",
+          "settings": {
+            "numero": "02",
+            "titulo": "Datos que recabamos",
+            "ancla": "",
+            "mayusculas": true,
+            "con_serif": false,
+            "fw_titulo": "500",
+            "ls_titulo": 20,
+            "mostrar_linea": true,
+            "largo_linea": 50,
+            "fs_numero": 40,
+            "fs_titulo": 18,
+            "espacio_arriba": 0,
+            "espacio_abajo": 15,
+            "m_fs_numero": 30,
+            "m_fs_titulo": 13,
+            "m_espacio_arriba": 0,
+            "m_espacio_abajo": 14
+          }
+        },
+        "texto_9bxMha": {
+          "type": "texto",
+          "settings": {
+            "contenido": "<p>En Albercas y Punto recabamos tus datos a través de formularios de contacto, cotizaciones o procesos de compra en cualquiera de nuestros medios oficiales. Los datos son:</p><ul><li><strong>Identificación y contacto:</strong> nombre completo, correo electrónico y teléfono.</li><li><strong>Envío:</strong> dirección de entrega.</li><li><strong>Facturación:</strong> nombre o razón social, domicilio fiscal, uso del CFDI y constancia de situación fiscal.</li><li><strong>Pago:</strong> datos de pago (tarjetas o cuentas bancarias).</li><li><strong>Navegación:</strong> dirección IP, tipo de dispositivo y páginas visitadas, mediante cookies y herramientas de analítica.</li></ul>",
+            "gris": false,
+            "lh": 165,
+            "fs": 15,
+            "espacio_parrafos": 12,
+            "espacio_abajo": 10,
+            "espacio_lista": 4,
+            "m_fs": 13,
+            "m_espacio_parrafos": 10,
+            "m_espacio_abajo": 9,
+            "m_espacio_lista": 4
+          }
+        },
+        "divisor_tieLRV": {
+          "type": "divisor",
+          "settings": {
+            "alineacion": "completo",
+            "ancho": 100,
+            "grosor": 1,
+            "color": "#e7e1d4",
+            "espacio_arriba": 40,
+            "espacio_abajo": 40,
+            "m_espacio_arriba": 30,
+            "m_espacio_abajo": 30
+          }
+        },
+        "encabezado_kCL6UB": {
+          "type": "encabezado",
+          "settings": {
+            "numero": "03",
+            "titulo": "Para qué los usamos",
+            "ancla": "",
+            "mayusculas": true,
+            "con_serif": false,
+            "fw_titulo": "500",
+            "ls_titulo": 20,
+            "mostrar_linea": true,
+            "largo_linea": 50,
+            "fs_numero": 40,
+            "fs_titulo": 18,
+            "espacio_arriba": 0,
+            "espacio_abajo": 15,
+            "m_fs_numero": 30,
+            "m_fs_titulo": 13,
+            "m_espacio_arriba": 0,
+            "m_espacio_abajo": 14
+          }
+        },
+        "subtitulo_KbVFdD": {
+          "type": "subtitulo",
+          "settings": {
+            "texto": "Finalidades necesarias para atenderte",
+            "fw": "700",
+            "fs": 15,
+            "espacio_arriba": 5,
+            "espacio_abajo": 11,
+            "m_fs": 13,
+            "m_espacio_arriba": 5,
+            "m_espacio_abajo": 10
+          }
+        },
+        "texto_edyAhi": {
+          "type": "texto",
+          "settings": {
+            "contenido": "<ul><li>Procesar cotizaciones, pedidos y pagos.</li><li>Gestionar envíos, entregas y recolecciones en bodega.</li><li>Emitir tus facturas.</li><li>Atender dudas, cambios, devoluciones y garantías.</li><li>Cumplir con nuestras obligaciones legales.</li></ul>",
+            "gris": false,
+            "lh": 165,
+            "fs": 15,
+            "espacio_parrafos": 12,
+            "espacio_abajo": 10,
+            "espacio_lista": 4,
+            "m_fs": 13,
+            "m_espacio_parrafos": 10,
+            "m_espacio_abajo": 9,
+            "m_espacio_lista": 4
+          }
+        },
+        "subtitulo_jnJad3": {
+          "type": "subtitulo",
+          "settings": {
+            "texto": "Finalidades secundarias",
+            "fw": "700",
+            "fs": 15,
+            "espacio_arriba": 5,
+            "espacio_abajo": 11,
+            "m_fs": 13,
+            "m_espacio_arriba": 5,
+            "m_espacio_abajo": 10
+          }
+        },
+        "texto_33jEjR": {
+          "type": "texto",
+          "settings": {
+            "contenido": "<ul><li>Envío de promociones y boletines, con tu consentimiento.</li><li>Encuestas de satisfacción.</li><li>Análisis estadístico y de mercado.</li><li>Personalización del sitio web.</li></ul><p>Si no deseas que tus datos se usen para fines secundarios, puedes indicarlo enviando un correo a <a href=\"mailto:hola@albercasy.mx\">hola@albercasy.mx</a>.</p>",
+            "gris": false,
+            "lh": 165,
+            "fs": 15,
+            "espacio_parrafos": 12,
+            "espacio_abajo": 10,
+            "espacio_lista": 4,
+            "m_fs": 13,
+            "m_espacio_parrafos": 10,
+            "m_espacio_abajo": 9,
+            "m_espacio_lista": 4
+          }
+        },
+        "divisor_QC3xQD": {
+          "type": "divisor",
+          "settings": {
+            "alineacion": "completo",
+            "ancho": 100,
+            "grosor": 1,
+            "color": "#e7e1d4",
+            "espacio_arriba": 40,
+            "espacio_abajo": 40,
+            "m_espacio_arriba": 30,
+            "m_espacio_abajo": 30
+          }
+        },
+        "encabezado_ARGE4A": {
+          "type": "encabezado",
+          "settings": {
+            "numero": "04",
+            "titulo": "Con quién los compartimos",
+            "ancla": "",
+            "mayusculas": true,
+            "con_serif": false,
+            "fw_titulo": "500",
+            "ls_titulo": 20,
+            "mostrar_linea": true,
+            "largo_linea": 50,
+            "fs_numero": 40,
+            "fs_titulo": 18,
+            "espacio_arriba": 0,
+            "espacio_abajo": 15,
+            "m_fs_numero": 30,
+            "m_fs_titulo": 13,
+            "m_espacio_arriba": 0,
+            "m_espacio_abajo": 14
+          }
+        },
+        "texto_3pPBP7": {
+          "type": "texto",
+          "settings": {
+            "contenido": "<p>Solo compartimos lo necesario para cumplir las finalidades anteriores:</p><ul><li>Empresas de paquetería, para entregar tu pedido.</li><li>Nuestra plataforma de tienda en línea y los procesadores de pago.</li><li>Fabricantes, cuando tramitamos una garantía.</li><li>Proveedores de analítica y publicidad (Google, Microsoft y Meta).</li><li>Autoridades, cuando la ley lo requiera.</li></ul>",
+            "gris": false,
+            "lh": 165,
+            "fs": 15,
+            "espacio_parrafos": 12,
+            "espacio_abajo": 10,
+            "espacio_lista": 4,
+            "m_fs": 13,
+            "m_espacio_parrafos": 10,
+            "m_espacio_abajo": 9,
+            "m_espacio_lista": 4
+          }
+        },
+        "divisor_hdGrn4": {
+          "type": "divisor",
+          "settings": {
+            "alineacion": "completo",
+            "ancho": 100,
+            "grosor": 1,
+            "color": "#e7e1d4",
+            "espacio_arriba": 40,
+            "espacio_abajo": 40,
+            "m_espacio_arriba": 30,
+            "m_espacio_abajo": 30
+          }
+        },
+        "encabezado_whjGD9": {
+          "type": "encabezado",
+          "settings": {
+            "numero": "05",
+            "titulo": "Nuestro compromiso con tu privacidad",
+            "ancla": "",
+            "mayusculas": true,
+            "con_serif": false,
+            "fw_titulo": "500",
+            "ls_titulo": 20,
+            "mostrar_linea": true,
+            "largo_linea": 50,
+            "fs_numero": 40,
+            "fs_titulo": 18,
+            "espacio_arriba": 0,
+            "espacio_abajo": 15,
+            "m_fs_numero": 30,
+            "m_fs_titulo": 13,
+            "m_espacio_arriba": 0,
+            "m_espacio_abajo": 14
+          }
+        },
+        "texto_zhtttC": {
+          "type": "texto",
+          "settings": {
+            "contenido": "<p>La seguridad y confidencialidad de tu información personal son una prioridad para nosotros. Por esta razón, adoptamos medidas de protección administrativas, técnicas y físicas destinadas a prevenir cualquier acceso, uso, modificación, pérdida, destrucción o tratamiento no autorizado de tus datos personales..</p>",
+            "gris": false,
+            "lh": 165,
+            "fs": 15,
+            "espacio_parrafos": 12,
+            "espacio_abajo": 10,
+            "espacio_lista": 4,
+            "m_fs": 13,
+            "m_espacio_parrafos": 10,
+            "m_espacio_abajo": 9,
+            "m_espacio_lista": 4
+          }
+        },
+        "divisor_agF6mK": {
+          "type": "divisor",
+          "settings": {
+            "alineacion": "completo",
+            "ancho": 100,
+            "grosor": 1,
+            "color": "#e7e1d4",
+            "espacio_arriba": 40,
+            "espacio_abajo": 40,
+            "m_espacio_arriba": 30,
+            "m_espacio_abajo": 30
+          }
+        },
+        "encabezado_emxRUa": {
+          "type": "encabezado",
+          "settings": {
+            "numero": "06",
+            "titulo": "Tus derechos (ARCO)",
+            "ancla": "",
+            "mayusculas": true,
+            "con_serif": false,
+            "fw_titulo": "500",
+            "ls_titulo": 20,
+            "mostrar_linea": true,
+            "largo_linea": 50,
+            "fs_numero": 40,
+            "fs_titulo": 18,
+            "espacio_arriba": 0,
+            "espacio_abajo": 15,
+            "m_fs_numero": 30,
+            "m_fs_titulo": 13,
+            "m_espacio_arriba": 0,
+            "m_espacio_abajo": 14
+          }
+        },
+        "texto_8DrTVh": {
+          "type": "texto",
+          "settings": {
+            "contenido": "<p>Puedes solicitar <strong>acceso</strong> a tus datos, su <strong>rectificación</strong> o <strong>cancelación</strong>, u <strong>oponerte</strong> a su uso.</p>",
+            "gris": false,
+            "lh": 165,
+            "fs": 15,
+            "espacio_parrafos": 12,
+            "espacio_abajo": 10,
+            "espacio_lista": 4,
+            "m_fs": 13,
+            "m_espacio_parrafos": 10,
+            "m_espacio_abajo": 9,
+            "m_espacio_lista": 4
+          }
+        },
+        "pasos_9CtWfF": {
+          "type": "pasos",
+          "settings": {
+            "contenido": "<ol><li>Envía tu solicitud a <a href=\"mailto:hola@albercasy.mx\">hola@albercasy.mx</a>.</li><li>Incluye tu nombre completo, una copia de tu identificación oficial, una descripción clara de tu solicitud y un medio para responderte.</li><li>Puedes solicitar el formato ARCO por el mismo medio.</li></ol>",
+            "lh": 160,
+            "separacion_circulo": 12,
+            "fs": 15,
+            "circulo": 30,
+            "espacio_pasos": 10,
+            "espacio_abajo": 12,
+            "m_fs": 13,
+            "m_circulo": 25,
+            "m_espacio_pasos": 10,
+            "m_espacio_abajo": 10
+          }
+        },
+        "divisor_wMCCjJ": {
+          "type": "divisor",
+          "settings": {
+            "alineacion": "completo",
+            "ancho": 100,
+            "grosor": 1,
+            "color": "#e7e1d4",
+            "espacio_arriba": 40,
+            "espacio_abajo": 40,
+            "m_espacio_arriba": 30,
+            "m_espacio_abajo": 30
+          }
+        },
+        "encabezado_KyhCJr": {
+          "type": "encabezado",
+          "settings": {
+            "numero": "07",
+            "titulo": "Cambios a este aviso",
+            "ancla": "",
+            "mayusculas": true,
+            "con_serif": false,
+            "fw_titulo": "500",
+            "ls_titulo": 20,
+            "mostrar_linea": true,
+            "largo_linea": 50,
+            "fs_numero": 40,
+            "fs_titulo": 18,
+            "espacio_arriba": 0,
+            "espacio_abajo": 15,
+            "m_fs_numero": 30,
+            "m_fs_titulo": 13,
+            "m_espacio_arriba": 0,
+            "m_espacio_abajo": 14
+          }
+        },
+        "texto_iGrtNx": {
+          "type": "texto",
+          "settings": {
+            "contenido": "<p>Si actualizamos este aviso, publicaremos la nueva versión en esta página con su fecha de actualización&nbsp;</p>",
+            "gris": false,
+            "lh": 165,
+            "fs": 15,
+            "espacio_parrafos": 12,
+            "espacio_abajo": 10,
+            "espacio_lista": 4,
+            "m_fs": 13,
+            "m_espacio_parrafos": 10,
+            "m_espacio_abajo": 9,
+            "m_espacio_lista": 4
+          }
+        },
+        "divisor_EkU9VE": {
+          "type": "divisor",
+          "settings": {
+            "alineacion": "completo",
+            "ancho": 100,
+            "grosor": 1,
+            "color": "#e7e1d4",
+            "espacio_arriba": 40,
+            "espacio_abajo": 40,
+            "m_espacio_arriba": 30,
+            "m_espacio_abajo": 30
+          }
+        },
+        "encabezado_cDUmqW": {
+          "type": "encabezado",
+          "settings": {
+            "numero": "08",
+            "titulo": "Contacto",
+            "ancla": "",
+            "mayusculas": true,
+            "con_serif": false,
+            "fw_titulo": "500",
+            "ls_titulo": 20,
+            "mostrar_linea": true,
+            "largo_linea": 50,
+            "fs_numero": 40,
+            "fs_titulo": 18,
+            "espacio_arriba": 0,
+            "espacio_abajo": 15,
+            "m_fs_numero": 30,
+            "m_fs_titulo": 13,
+            "m_espacio_arriba": 0,
+            "m_espacio_abajo": 14
+          }
+        },
+        "texto_GVWJTK": {
+          "type": "texto",
+          "settings": {
+            "contenido": "<p>Si tienes dudas sobre este aviso o sobre el uso de tus datos:</p>",
+            "gris": false,
+            "lh": 165,
+            "fs": 15,
+            "espacio_parrafos": 12,
+            "espacio_abajo": 10,
+            "espacio_lista": 4,
+            "m_fs": 13,
+            "m_espacio_parrafos": 10,
+            "m_espacio_abajo": 9,
+            "m_espacio_lista": 4
+          }
+        },
+        "contacto_94NJkw": {
+          "type": "contacto",
+          "settings": {
+            "etiqueta_1": "Correo",
+            "valor_1": "<p><a href=\"mailto:hola@albercasy.mx\">hola@albercasy.mx</a></p>",
+            "etiqueta_2": "Teléfono y WhatsApp",
+            "valor_2": "<p><a href=\"tel:+523126890164\">+52 312 689 0164</a></p><p><a href=\"https://wa.me/523122015705\">WhatsApp +52 312 201 5705</a></p>",
+            "etiqueta_3": "Domicilio",
+            "valor_3": "<p>Edificio A, Av. Constitución 2080-Local 07, Residencial Hacienda el Volantin, 28017 Colima, Col.</p>",
+            "horario": "",
+            "radio": 15,
+            "fs_etiqueta": 14,
+            "fs_horario": 15,
+            "lh": 160,
+            "fs": 15,
+            "espacio_etiqueta": 6,
+            "espacio_abajo": 14,
+            "espacio_tarjetas": 10,
+            "espacio_horario": 0,
+            "relleno_v": 20,
+            "relleno_h": 20,
+            "m_fs": 13,
+            "m_espacio_etiqueta": 6,
+            "m_espacio_abajo": 10,
+            "m_espacio_tarjetas": 10,
+            "m_espacio_horario": 0,
+            "m_relleno_v": 15,
+            "m_relleno_h": 15
+          }
+        },
+        "texto_rKPXUp": {
+          "type": "texto",
+          "settings": {
+            "contenido": "<p>Horario: lunes a viernes de 9:00 a 14:00 y de 15:00 a 18:00 h.</p>",
+            "gris": false,
+            "lh": 165,
+            "fs": 15,
+            "espacio_parrafos": 12,
+            "espacio_abajo": 10,
+            "espacio_lista": 4,
+            "m_fs": 12,
+            "m_espacio_parrafos": 10,
+            "m_espacio_abajo": 9,
+            "m_espacio_lista": 4
+          }
+        },
+        "cierre_GKHaUk": {
+          "type": "cierre",
+          "settings": {
+            "titulo": "En Albercas y Punto cuidamos tu privacidad",
+            "texto": "<p>El uso de nuestro sitio implica su conocimiento del contenido de este Aviso de Privacidad. Nos reservamos el derecho de modificar este aviso. Los cambios se notificarán en nuestra página web o vía correo electrónico, si así lo requiere la ley.</p>",
+            "boton_texto": "",
+            "boton_enlace": "",
+            "radio": 20,
+            "lh": 150,
+            "boton_alto": 32,
+            "boton_relleno": 30,
+            "boton_fs": 15,
+            "boton_radio": 8,
+            "fs_titulo": 20,
+            "fs": 15,
+            "espacio_arriba": 50,
+            "espacio_abajo": 10,
+            "espacio_titulo": 8,
+            "espacio_parrafos": 0,
+            "espacio_boton": 16,
+            "relleno_v": 24,
+            "relleno_h": 24,
+            "m_fs_titulo": 18,
+            "m_fs": 13,
+            "m_espacio_arriba": 40,
+            "m_espacio_abajo": 10,
+            "m_espacio_titulo": 8,
+            "m_espacio_parrafos": 0,
+            "m_espacio_boton": 14,
+            "m_relleno_v": 20,
+            "m_relleno_h": 20
+          }
+        }
+      },
+      "block_order": [
+        "encabezado_wMFezY",
+        "texto_yXnqcM",
+        "divisor_if3QNR",
+        "encabezado_qNG6rr",
+        "texto_9bxMha",
+        "divisor_tieLRV",
+        "encabezado_kCL6UB",
+        "subtitulo_KbVFdD",
+        "texto_edyAhi",
+        "subtitulo_jnJad3",
+        "texto_33jEjR",
+        "divisor_QC3xQD",
+        "encabezado_ARGE4A",
+        "texto_3pPBP7",
+        "divisor_hdGrn4",
+        "encabezado_whjGD9",
+        "texto_zhtttC",
+        "divisor_agF6mK",
+        "encabezado_emxRUa",
+        "texto_8DrTVh",
+        "pasos_9CtWfF",
+        "divisor_wMCCjJ",
+        "encabezado_KyhCJr",
+        "texto_iGrtNx",
+        "divisor_EkU9VE",
+        "encabezado_cDUmqW",
+        "texto_GVWJTK",
+        "contacto_94NJkw",
+        "texto_rKPXUp",
+        "cierre_GKHaUk"
+      ],
+      "name": "Políticas AyP",
+      "settings": {
+        "ancho_maximo": 1280,
+        "padding_lateral": 120,
+        "padding_superior": 60,
+        "padding_inferior": 60,
+        "ancho_columna_numero": 68,
+        "separacion_columnas": 20,
+        "m_padding_lateral": 20,
+        "m_padding_superior": 40,
+        "m_padding_inferior": 40,
+        "cargar_fuentes": true,
+        "fuente_texto_personalizada": "",
+        "fuente_titulos_personalizada": "",
+        "color_fondo": "#ffffff",
+        "color_texto": "#2b2b2b",
+        "color_titulos": "#161616",
+        "color_numero": "#a8853f",
+        "color_gris": "#161616",
+        "color_dorado": "#c9a55c",
+        "color_dorado_texto": "#8c6d2f",
+        "color_oscuro": "#141414",
+        "color_beige": "#f3f1ec",
+        "color_caja": "#faf8f3",
+        "color_linea": "#d6d6d6"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "index_section_revolution_VCTBDW",
+    "politicas_ayp_gMhjK4"
+  ]
+}
