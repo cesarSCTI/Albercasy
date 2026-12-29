@@ -36,13 +36,13 @@
             "textaligment": "value",
             "info_point": "100",
             "info_point_v": "-20",
-            "info_point_mobile": "200",
-            "info_point_v_mobile": "200",
+            "info_point_mobile": "130",
+            "info_point_v_mobile": "-500",
             "textbackground_s": false,
             "textbackground_r": 6,
             "textbackground_c": "#000000",
             "textbackground_a": "0",
-            "text1": "Última actualización:",
+            "text1": "Última actualización: 29 de Diciembre 2026",
             "text2": "",
             "text3": "",
             "button_title": "Ver catálogo",
@@ -106,7 +106,8 @@
         "slider_list_zdREhG"
       ],
       "custom_css": [
-        ".slider-revolution .tp-caption1-wd-1 {font-size: 16px !important; line-height: 1.2em !important;}"
+        ".slider-revolution .tp-caption1-wd-1 {font-size: 16px !important; line-height: 1.2em !important;}",
+        "@media screen and (max-width: 769px) {.slider-revolution .tp-caption1-wd-1 {font-size: 12px !important; line-height: 1.2em !important; }}"
       ],
       "settings": {
         "top_offset": "none",
