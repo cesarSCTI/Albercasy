@@ -276,6 +276,20 @@
             "m_espacio_parrafos": 10,
             "m_espacio_abajo": 9
           }
+        },
+        "texto_33jEjR": {
+          "type": "texto",
+          "settings": {
+            "contenido": "<ul><li>Envío de promociones y boletines, con tu consentimiento.</li><li>Encuestas de satisfacción.</li><li>Análisis estadístico y de mercado.</li><li>Personalización del sitio web.</li></ul><p>Si no deseas que tus datos se usen para fines secundarios, puedes indicarlo enviando un correo a <a href=\"mailto:hola@albercasy.mx\">hola@albercasy.mx</a>.</p>",
+            "gris": false,
+            "lh": 165,
+            "fs": 15,
+            "espacio_parrafos": 12,
+            "espacio_abajo": 10,
+            "m_fs": 13,
+            "m_espacio_parrafos": 10,
+            "m_espacio_abajo": 9
+          }
         }
       },
       "block_order": [
@@ -287,7 +301,8 @@
         "divisor_tieLRV",
         "encabezado_kCL6UB",
         "subtitulo_KbVFdD",
-        "texto_edyAhi"
+        "texto_edyAhi",
+        "texto_33jEjR"
       ],
       "name": "Políticas AyP",
       "settings": {
