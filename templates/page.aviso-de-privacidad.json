@@ -166,17 +166,41 @@
             "m_espacio_parrafos": 10,
             "m_espacio_abajo": 10
           }
+        },
+        "encabezado_GBCFEm": {
+          "type": "encabezado",
+          "settings": {
+            "numero": "01",
+            "titulo": "Responsable de tus datos",
+            "ancla": "",
+            "mayusculas": true,
+            "con_serif": false,
+            "fw_titulo": "500",
+            "ls_titulo": 20,
+            "mostrar_linea": true,
+            "largo_linea": 50,
+            "mostrar_divisor": true,
+            "fs_numero": 40,
+            "fs_titulo": 18,
+            "espacio_arriba": 40,
+            "espacio_abajo": 10,
+            "m_fs_numero": 30,
+            "m_fs_titulo": 13,
+            "m_espacio_arriba": 32,
+            "m_espacio_abajo": 14
+          }
         }
       },
       "block_order": [
         "encabezado_wMFezY",
-        "texto_yXnqcM"
+        "texto_yXnqcM",
+        "encabezado_GBCFEm"
       ],
       "name": "Políticas AyP",
       "settings": {
         "ancho_maximo": 1280,
         "padding_lateral": 120,
-        "padding_superior": 48,
+        "padding_superior": 60,
         "padding_inferior": 64,
         "ancho_columna_numero": 72,
         "separacion_columnas": 24,
