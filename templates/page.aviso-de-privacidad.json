@@ -126,10 +126,47 @@
         "border_color": "#e9e7e7",
         "bg_round": 6
       }
+    },
+    "politicas_ayp_gMhjK4": {
+      "type": "politicas-ayp",
+      "blocks": {
+        "encabezado_wMFezY": {
+          "type": "encabezado",
+          "settings": {
+            "numero": "01",
+            "titulo": "Responsable de tus datos",
+            "ancla": ""
+          }
+        },
+        "texto_yXnqcM": {
+          "type": "texto",
+          "settings": {
+            "contenido": "<p>PROVEEDORA DE EQUIPOS PARA EL AGUA Y PUNTO, S.A. de C.V. («Albercas y Punto»), con domicilio en Edificio A, Av. Constitución 2080-Local 07, Residencial Hacienda el Volantin, 28017 Colima, Col., es responsable del tratamiento y la protección de tus datos personales.</p>",
+            "pequeno": false
+          }
+        }
+      },
+      "block_order": [
+        "encabezado_wMFezY",
+        "texto_yXnqcM"
+      ],
+      "name": "Políticas AyP",
+      "settings": {
+        "ancho_maximo": 1280,
+        "padding_lateral": 120,
+        "padding_superior": 40,
+        "padding_inferior": 64,
+        "cargar_fuentes": true,
+        "color_dorado": "#C9A55C",
+        "color_dorado_texto": "#8C6D2F",
+        "color_oscuro": "#141414",
+        "color_beige": "#F3F1EC"
+      }
     }
   },
   "order": [
     "main",
-    "index_section_revolution_VCTBDW"
+    "index_section_revolution_VCTBDW",
+    "politicas_ayp_gMhjK4"
   ]
 }
