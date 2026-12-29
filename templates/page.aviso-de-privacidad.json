@@ -161,9 +161,11 @@
             "fs": 15,
             "espacio_parrafos": 12,
             "espacio_abajo": 10,
+            "espacio_lista": 4,
             "m_fs": 13,
             "m_espacio_parrafos": 10,
-            "m_espacio_abajo": 9
+            "m_espacio_abajo": 9,
+            "m_espacio_lista": 4
           }
         },
         "divisor_if3QNR": {
@@ -210,9 +212,11 @@
             "fs": 15,
             "espacio_parrafos": 12,
             "espacio_abajo": 10,
+            "espacio_lista": 4,
             "m_fs": 13,
             "m_espacio_parrafos": 10,
-            "m_espacio_abajo": 9
+            "m_espacio_abajo": 9,
+            "m_espacio_lista": 4
           }
         },
         "divisor_tieLRV": {
@@ -272,9 +276,11 @@
             "fs": 15,
             "espacio_parrafos": 12,
             "espacio_abajo": 10,
+            "espacio_lista": 4,
             "m_fs": 13,
             "m_espacio_parrafos": 10,
-            "m_espacio_abajo": 9
+            "m_espacio_abajo": 9,
+            "m_espacio_lista": 4
           }
         },
         "subtitulo_jnJad3": {
@@ -299,9 +305,11 @@
             "fs": 15,
             "espacio_parrafos": 12,
             "espacio_abajo": 10,
+            "espacio_lista": 4,
             "m_fs": 13,
             "m_espacio_parrafos": 10,
-            "m_espacio_abajo": 9
+            "m_espacio_abajo": 9,
+            "m_espacio_lista": 4
           }
         },
         "divisor_QC3xQD": {
@@ -348,9 +356,11 @@
             "fs": 15,
             "espacio_parrafos": 12,
             "espacio_abajo": 10,
+            "espacio_lista": 4,
             "m_fs": 13,
             "m_espacio_parrafos": 10,
-            "m_espacio_abajo": 9
+            "m_espacio_abajo": 9,
+            "m_espacio_lista": 4
           }
         },
         "divisor_hdGrn4": {
@@ -397,9 +407,11 @@
             "fs": 15,
             "espacio_parrafos": 12,
             "espacio_abajo": 10,
+            "espacio_lista": 4,
             "m_fs": 13,
             "m_espacio_parrafos": 10,
-            "m_espacio_abajo": 9
+            "m_espacio_abajo": 9,
+            "m_espacio_lista": 4
           }
         },
         "divisor_agF6mK": {
@@ -446,9 +458,11 @@
             "fs": 15,
             "espacio_parrafos": 12,
             "espacio_abajo": 10,
+            "espacio_lista": 4,
             "m_fs": 13,
             "m_espacio_parrafos": 10,
-            "m_espacio_abajo": 9
+            "m_espacio_abajo": 9,
+            "m_espacio_lista": 4
           }
         },
         "pasos_9CtWfF": {
@@ -456,6 +470,7 @@
           "settings": {
             "contenido": "<ol><li>Envía tu solicitud a <a href=\"mailto:hola@albercasy.mx\">hola@albercasy.mx</a>.</li><li>Incluye tu nombre completo, una copia de tu identificación oficial, una descripción clara de tu solicitud y un medio para responderte.</li><li>Puedes solicitar el formato ARCO por el mismo medio.</li></ol>",
             "lh": 160,
+            "separacion_circulo": 12,
             "fs": 15,
             "circulo": 30,
             "espacio_pasos": 10,
@@ -510,9 +525,11 @@
             "fs": 15,
             "espacio_parrafos": 12,
             "espacio_abajo": 10,
+            "espacio_lista": 4,
             "m_fs": 13,
             "m_espacio_parrafos": 10,
-            "m_espacio_abajo": 9
+            "m_espacio_abajo": 9,
+            "m_espacio_lista": 4
           }
         },
         "divisor_EkU9VE": {
@@ -559,9 +576,11 @@
             "fs": 15,
             "espacio_parrafos": 12,
             "espacio_abajo": 10,
+            "espacio_lista": 4,
             "m_fs": 13,
             "m_espacio_parrafos": 10,
-            "m_espacio_abajo": 9
+            "m_espacio_abajo": 9,
+            "m_espacio_lista": 4
           }
         },
         "contacto_94NJkw": {
@@ -573,14 +592,41 @@
             "valor_2": "<p><a href=\"tel:+523126890164\">+52 312 689 0164</a></p><p><a href=\"https://wa.me/523122015705\">WhatsApp +52 312 201 5705</a></p>",
             "etiqueta_3": "Domicilio",
             "valor_3": "<p>Edificio A, Av. Constitución 2080-Local 07, Residencial Hacienda el Volantin, 28017 Colima, Col.</p>",
-            "horario": "Horario: lunes a viernes de 9:00 a 14:00 y de 15:00 a 18:00 h.",
+            "horario": "",
             "radio": 15,
-            "fs_etiqueta": 13,
+            "fs_etiqueta": 14,
             "fs_horario": 15,
+            "lh": 160,
             "fs": 15,
-            "espacio_abajo": 0,
+            "espacio_etiqueta": 6,
+            "espacio_abajo": 14,
+            "espacio_tarjetas": 10,
+            "espacio_horario": 0,
+            "relleno_v": 20,
+            "relleno_h": 20,
             "m_fs": 13,
-            "m_espacio_abajo": 10
+            "m_espacio_etiqueta": 6,
+            "m_espacio_abajo": 10,
+            "m_espacio_tarjetas": 10,
+            "m_espacio_horario": 0,
+            "m_relleno_v": 15,
+            "m_relleno_h": 15
+          }
+        },
+        "texto_rKPXUp": {
+          "type": "texto",
+          "settings": {
+            "contenido": "<p>Horario: lunes a viernes de 9:00 a 14:00 y de 15:00 a 18:00 h.</p>",
+            "gris": false,
+            "lh": 165,
+            "fs": 15,
+            "espacio_parrafos": 12,
+            "espacio_abajo": 10,
+            "espacio_lista": 4,
+            "m_fs": 12,
+            "m_espacio_parrafos": 10,
+            "m_espacio_abajo": 9,
+            "m_espacio_lista": 4
           }
         },
         "cierre_GKHaUk": {
@@ -590,15 +636,30 @@
             "texto": "<p>El uso de nuestro sitio implica su conocimiento del contenido de este Aviso de Privacidad. Nos reservamos el derecho de modificar este aviso. Los cambios se notificarán en nuestra página web o vía correo electrónico, si así lo requiere la ley.</p>",
             "boton_texto": "",
             "boton_enlace": "",
-            "radio": 16,
+            "radio": 20,
+            "lh": 150,
+            "boton_alto": 32,
+            "boton_relleno": 30,
+            "boton_fs": 15,
+            "boton_radio": 8,
             "fs_titulo": 20,
             "fs": 15,
             "espacio_arriba": 50,
             "espacio_abajo": 10,
-            "m_fs_titulo": 20,
+            "espacio_titulo": 8,
+            "espacio_parrafos": 0,
+            "espacio_boton": 16,
+            "relleno_v": 24,
+            "relleno_h": 24,
+            "m_fs_titulo": 18,
             "m_fs": 13,
             "m_espacio_arriba": 40,
-            "m_espacio_abajo": 10
+            "m_espacio_abajo": 10,
+            "m_espacio_titulo": 8,
+            "m_espacio_parrafos": 0,
+            "m_espacio_boton": 14,
+            "m_relleno_v": 20,
+            "m_relleno_h": 20
           }
         }
       },
@@ -631,6 +692,7 @@
         "encabezado_cDUmqW",
         "texto_GVWJTK",
         "contacto_94NJkw",
+        "texto_rKPXUp",
         "cierre_GKHaUk"
       ],
       "name": "Políticas AyP",
