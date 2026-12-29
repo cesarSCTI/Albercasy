@@ -593,12 +593,12 @@
             "radio": 16,
             "fs_titulo": 20,
             "fs": 15,
-            "espacio_arriba": 30,
-            "espacio_abajo": 30,
+            "espacio_arriba": 50,
+            "espacio_abajo": 10,
             "m_fs_titulo": 20,
             "m_fs": 13,
-            "m_espacio_arriba": 20,
-            "m_espacio_abajo": 20
+            "m_espacio_arriba": 40,
+            "m_espacio_abajo": 10
           }
         }
       },
