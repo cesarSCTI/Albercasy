@@ -11,105 +11,168 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
 {%- endif -%}
 
+{%- liquid
+  assign s = section.settings
+  if s.cargar_fuentes
+    assign fuente_texto = "Manrope, system-ui, sans-serif"
+    assign fuente_titulos = "'Playfair Display', Georgia, serif"
+  else
+    assign fuente_texto = "inherit"
+    assign fuente_titulos = "inherit"
+  endif
+  if s.fuente_texto_personalizada != blank
+    assign fuente_texto = s.fuente_texto_personalizada
+  endif
+  if s.fuente_titulos_personalizada != blank
+    assign fuente_titulos = s.fuente_titulos_personalizada
+  endif
+-%}
+
 <style>
   #ayp-{{ section.id }} {
-    --ayp-dorado: {{ section.settings.color_dorado }};
-    --ayp-dorado-texto: {{ section.settings.color_dorado_texto }};
-    --ayp-oscuro: {{ section.settings.color_oscuro }};
-    --ayp-beige: {{ section.settings.color_beige }};
-    --ayp-linea: #E7E1D4;
-    --ayp-texto: #2B2B2B;
-    --ayp-gris: #5F5F5F;
-    background: #fff;
+    --ayp-dorado: {{ s.color_dorado }};
+    --ayp-dorado-texto: {{ s.color_dorado_texto }};
+    --ayp-oscuro: {{ s.color_oscuro }};
+    --ayp-beige: {{ s.color_beige }};
+    --ayp-linea: {{ s.color_linea }};
+    --ayp-texto: {{ s.color_texto }};
+    --ayp-titulos: {{ s.color_titulos }};
+    --ayp-numero: {{ s.color_numero }};
+    --ayp-gris: {{ s.color_gris }};
+    --ayp-fuente-texto: {{ fuente_texto }};
+    --ayp-fuente-titulos: {{ fuente_titulos }};
+
+    /* Escritorio */
+    --ayp-pad-x: {{ s.padding_lateral }}px;
+    --ayp-pad-top: {{ s.padding_superior }}px;
+    --ayp-pad-bottom: {{ s.padding_inferior }}px;
+    --ayp-col-num: {{ s.ancho_columna_numero }}px;
+    --ayp-col-gap: {{ s.separacion_columnas }}px;
+    --ayp-sec-gap: {{ s.espacio_entre_secciones }}px;
+    --ayp-h2-gap: {{ s.espacio_bajo_titulo }}px;
+    --ayp-p-gap: {{ s.espacio_entre_parrafos }}px;
+    --ayp-paso-gap: {{ s.espacio_entre_pasos }}px;
+    --ayp-bloque-gap: {{ s.espacio_bloques_anchos }}px;
+    --ayp-num-fs: {{ s.fs_numero }}px;
+    --ayp-h2-fs: {{ s.fs_titulo }}px;
+    --ayp-h2-ls: {{ s.ls_titulo | divided_by: 100.0 }}em;
+    --ayp-h2-fw: {{ s.fw_titulo }};
+    --ayp-h3-fs: {{ s.fs_subtitulo }}px;
+    --ayp-p-fs: {{ s.fs_texto }}px;
+    --ayp-p-lh: {{ s.lh_texto | divided_by: 100.0 }};
+    --ayp-small-fs: {{ s.fs_pequeno }}px;
+    --ayp-label-fs: {{ s.fs_etiqueta }}px;
+    --ayp-card-fs: {{ s.fs_tarjeta }}px;
+    --ayp-dest-fs: {{ s.fs_destacado }}px;
+    --ayp-cierre-fs: {{ s.fs_cierre }}px;
+    --ayp-paso-size: {{ s.tamano_circulo }}px;
+    --ayp-barra: {{ s.ancho_linea_dorada }}px;
+    --ayp-r-tarjeta: {{ s.radio_tarjetas }}px;
+    --ayp-r-caja: {{ s.radio_cajas }}px;
+
+    background: {{ s.color_fondo }};
     color: var(--ayp-texto);
-    {%- if section.settings.cargar_fuentes %}
-    font-family: Manrope, system-ui, sans-serif;
-    {%- endif %}
+    font-family: var(--ayp-fuente-texto);
   }
-  #ayp-{{ section.id }} .ayp-wrap {
-    max-width: {{ section.settings.ancho_maximo }}px;
-    margin: 0 auto;
-    padding: {{ section.settings.padding_superior }}px {{ section.settings.padding_lateral }}px {{ section.settings.padding_inferior }}px;
-    box-sizing: border-box;
+  @media (max-width: 749px) {
+    #ayp-{{ section.id }} {
+      --ayp-pad-x: {{ s.m_padding_lateral }}px;
+      --ayp-pad-top: {{ s.m_padding_superior }}px;
+      --ayp-pad-bottom: {{ s.m_padding_inferior }}px;
+      --ayp-sec-gap: {{ s.m_espacio_entre_secciones }}px;
+      --ayp-h2-gap: {{ s.m_espacio_bajo_titulo }}px;
+      --ayp-p-gap: {{ s.m_espacio_entre_parrafos }}px;
+      --ayp-paso-gap: {{ s.m_espacio_entre_pasos }}px;
+      --ayp-bloque-gap: {{ s.m_espacio_bloques_anchos }}px;
+      --ayp-num-fs: {{ s.m_fs_numero }}px;
+      --ayp-h2-fs: {{ s.m_fs_titulo }}px;
+      --ayp-h3-fs: {{ s.m_fs_subtitulo }}px;
+      --ayp-p-fs: {{ s.m_fs_texto }}px;
+      --ayp-small-fs: {{ s.m_fs_pequeno }}px;
+      --ayp-card-fs: {{ s.m_fs_tarjeta }}px;
+      --ayp-dest-fs: {{ s.m_fs_destacado }}px;
+      --ayp-cierre-fs: {{ s.m_fs_cierre }}px;
+    }
   }
+
+  #ayp-{{ section.id }} .ayp-wrap { max-width: {{ s.ancho_maximo }}px; margin: 0 auto; padding: var(--ayp-pad-top) var(--ayp-pad-x) var(--ayp-pad-bottom); box-sizing: border-box; }
   #ayp-{{ section.id }} a { color: var(--ayp-dorado-texto); }
-  #ayp-{{ section.id }} .ayp-serif {
-    {%- if section.settings.cargar_fuentes %}font-family: 'Playfair Display', Georgia, serif;{% endif %}
-    font-weight: 600;
-  }
+  #ayp-{{ section.id }} .ayp-serif { font-family: var(--ayp-fuente-titulos); font-weight: 600; }
 
   /* Filas alineadas: columna del número + columna del contenido */
-  #ayp-{{ section.id }} .ayp-row { display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: 24px; }
-  #ayp-{{ section.id }} .ayp-sec { border-top: 1px solid var(--ayp-linea); padding-top: 40px; margin-top: 28px; scroll-margin-top: 24px; }
+  #ayp-{{ section.id }} .ayp-row { display: grid; grid-template-columns: var(--ayp-col-num) minmax(0, 1fr); column-gap: var(--ayp-col-gap); }
+  #ayp-{{ section.id }} .ayp-sec { padding-top: var(--ayp-sec-gap); margin-top: calc(var(--ayp-sec-gap) * .7); scroll-margin-top: 24px;{% if s.mostrar_divisores %} border-top: 1px solid var(--ayp-linea);{% endif %} }
   #ayp-{{ section.id }} .ayp-sec.ayp-primero { border-top: 0; margin-top: 0; padding-top: 8px; }
-  #ayp-{{ section.id }} .ayp-num { font-size: 32px; line-height: 1; color: #A8853F; }
-  #ayp-{{ section.id }} .ayp-h2 { margin: 0 0 18px; font-size: 17px; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; color: #161616; }
-  #ayp-{{ section.id }} .ayp-h2::after { content: ""; display: block; width: 44px; height: 2px; margin-top: 14px; background: var(--ayp-dorado); }
-  #ayp-{{ section.id }} .ayp-h3 { margin: 18px 0 8px; font-size: 14px; font-weight: 700; color: #161616; }
+  #ayp-{{ section.id }} .ayp-num { font-size: var(--ayp-num-fs); line-height: 1; color: var(--ayp-numero); }
+  #ayp-{{ section.id }} .ayp-h2 { margin: 0 0 var(--ayp-h2-gap); font-family: {% if s.titulo_con_serif %}var(--ayp-fuente-titulos){% else %}var(--ayp-fuente-texto){% endif %}; font-size: var(--ayp-h2-fs); letter-spacing: var(--ayp-h2-ls); text-transform: {% if s.titulo_mayusculas %}uppercase{% else %}none{% endif %}; font-weight: var(--ayp-h2-fw); line-height: 1.3; color: var(--ayp-titulos); }
+  #ayp-{{ section.id }} .ayp-h2::after { content: ""; display: {% if s.mostrar_linea_dorada %}block{% else %}none{% endif %}; width: var(--ayp-barra); height: 2px; margin-top: calc(var(--ayp-h2-gap) * .8); background: var(--ayp-dorado); }
+  #ayp-{{ section.id }} .ayp-h3 { margin: calc(var(--ayp-p-gap) * 1.5) 0 8px; font-size: var(--ayp-h3-fs); font-weight: 700; color: var(--ayp-titulos); }
 
-  #ayp-{{ section.id }} .ayp-body { font-size: 16px; line-height: 1.65; }
-  #ayp-{{ section.id }} .ayp-body p, #ayp-{{ section.id }} .ayp-body ul, #ayp-{{ section.id }} .ayp-body ol { margin: 0 0 12px; }
+  #ayp-{{ section.id }} .ayp-body { font-size: var(--ayp-p-fs); line-height: var(--ayp-p-lh); }
+  #ayp-{{ section.id }} .ayp-body p, #ayp-{{ section.id }} .ayp-body ul, #ayp-{{ section.id }} .ayp-body ol { margin: 0 0 var(--ayp-p-gap); }
   #ayp-{{ section.id }} .ayp-body ul, #ayp-{{ section.id }} .ayp-body ol { padding-left: 20px; }
   #ayp-{{ section.id }} .ayp-body li { margin-bottom: 4px; }
   #ayp-{{ section.id }} .ayp-body > :last-child { margin-bottom: 0; }
-  #ayp-{{ section.id }} .ayp-mb { margin-bottom: 12px; }
-  #ayp-{{ section.id }} .ayp-pequeno { font-size: 14px; color: var(--ayp-gris); }
+  #ayp-{{ section.id }} .ayp-mb { margin-bottom: var(--ayp-p-gap); }
+  #ayp-{{ section.id }} .ayp-pequeno { font-size: var(--ayp-small-fs); color: var(--ayp-gris); }
 
-  /* Pasos numerados (lista de la caja de texto) */
-  #ayp-{{ section.id }} .ayp-pasos ol, #ayp-{{ section.id }} .ayp-pasos ul { list-style: none; padding: 0; margin: 8px 0 12px; counter-reset: ayp-paso; }
-  #ayp-{{ section.id }} .ayp-pasos li { position: relative; counter-increment: ayp-paso; padding-left: 44px; min-height: 32px; margin-bottom: 12px; }
-  #ayp-{{ section.id }} .ayp-pasos li::before { content: counter(ayp-paso); position: absolute; left: 0; top: -2px; width: 32px; height: 32px; border-radius: 50%; background: var(--ayp-oscuro); color: #E2C27F; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  /* Pasos numerados */
+  #ayp-{{ section.id }} .ayp-pasos ol, #ayp-{{ section.id }} .ayp-pasos ul { list-style: none; padding: 0; margin: 8px 0 var(--ayp-p-gap); counter-reset: ayp-paso; }
+  #ayp-{{ section.id }} .ayp-pasos li { position: relative; counter-increment: ayp-paso; padding-left: calc(var(--ayp-paso-size) + 12px); min-height: var(--ayp-paso-size); margin-bottom: var(--ayp-paso-gap); }
+  #ayp-{{ section.id }} .ayp-pasos li::before { content: counter(ayp-paso); position: absolute; left: 0; top: -2px; width: var(--ayp-paso-size); height: var(--ayp-paso-size); border-radius: 50%; background: var(--ayp-oscuro); color: #E2C27F; font-weight: 700; font-size: calc(var(--ayp-paso-size) * .44); display: flex; align-items: center; justify-content: center; }
 
   /* Cajas */
-  #ayp-{{ section.id }} .ayp-alerta { border: 1px solid #E2C27F; background: #FFFBF0; border-radius: 12px; padding: 16px 20px; }
-  #ayp-{{ section.id }} .ayp-caja { background: #FAF8F3; border-radius: 12px; padding: 20px 24px; }
-  #ayp-{{ section.id }} .ayp-etiqueta { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ayp-gris); }
+  #ayp-{{ section.id }} .ayp-alerta { border: 1px solid #E2C27F; background: #FFFBF0; border-radius: var(--ayp-r-caja); padding: 16px 20px; }
+  #ayp-{{ section.id }} .ayp-caja { background: #FAF8F3; border-radius: var(--ayp-r-caja); padding: 20px 24px; }
+  #ayp-{{ section.id }} .ayp-etiqueta { margin: 0 0 6px; font-size: var(--ayp-label-fs); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ayp-gris); }
 
   /* Tarjetas de acceso rápido */
   #ayp-{{ section.id }} .ayp-tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
-  #ayp-{{ section.id }} .ayp-tarjeta { display: flex; flex-direction: column; gap: 8px; padding: 24px 22px; border-radius: 20px; text-decoration: none; background: var(--ayp-beige); color: var(--ayp-texto); }
+  #ayp-{{ section.id }} .ayp-tarjeta { display: flex; flex-direction: column; gap: 8px; padding: 24px 22px; border-radius: var(--ayp-r-tarjeta); text-decoration: none; background: var(--ayp-beige); color: var(--ayp-texto); }
   #ayp-{{ section.id }} .ayp-tarjeta::after { content: ""; order: 1; width: 32px; height: 2px; background: var(--ayp-dorado); }
-  #ayp-{{ section.id }} .ayp-tarjeta-titulo { font-size: 20px; color: #161616; }
-  #ayp-{{ section.id }} .ayp-tarjeta-texto { order: 2; font-size: 14px; color: var(--ayp-gris); }
+  #ayp-{{ section.id }} .ayp-tarjeta-titulo { font-size: var(--ayp-card-fs); color: var(--ayp-titulos); }
+  #ayp-{{ section.id }} .ayp-tarjeta-texto { order: 2; font-size: var(--ayp-small-fs); color: var(--ayp-gris); }
   #ayp-{{ section.id }} .ayp-tarjeta:nth-child(even) { background: var(--ayp-oscuro); }
   #ayp-{{ section.id }} .ayp-tarjeta:nth-child(even) .ayp-tarjeta-titulo { color: #fff; }
   #ayp-{{ section.id }} .ayp-tarjeta:nth-child(even) .ayp-tarjeta-texto { color: #D9D4CA; }
 
   /* Tarjeta destacada */
-  #ayp-{{ section.id }} .ayp-destacada { max-width: 560px; padding: 24px; border-radius: 20px; }
+  #ayp-{{ section.id }} .ayp-destacada { max-width: 560px; padding: 24px; border-radius: var(--ayp-r-tarjeta); }
   #ayp-{{ section.id }} .ayp-destacada-oscuro { background: var(--ayp-oscuro); color: #fff; }
   #ayp-{{ section.id }} .ayp-destacada-beige { background: var(--ayp-beige); color: var(--ayp-texto); }
   #ayp-{{ section.id }} .ayp-destacada-oscuro .ayp-etiqueta { color: #E2C27F; }
-  #ayp-{{ section.id }} .ayp-destacada-valor { margin: 0 0 8px; font-size: 30px; line-height: 1.2; }
-  #ayp-{{ section.id }} .ayp-destacada-texto { margin: 0; font-size: 15px; line-height: 1.55; }
+  #ayp-{{ section.id }} .ayp-destacada-valor { margin: 0 0 8px; font-size: var(--ayp-dest-fs); line-height: 1.2; }
+  #ayp-{{ section.id }} .ayp-destacada-texto { margin: 0; font-size: calc(var(--ayp-p-fs) - 1px); line-height: 1.55; }
   #ayp-{{ section.id }} .ayp-destacada-oscuro .ayp-destacada-texto { color: #D9D4CA; }
 
   /* Línea de pasos horizontal */
   #ayp-{{ section.id }} .ayp-linea { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
   #ayp-{{ section.id }} .ayp-linea li { display: flex; flex-direction: column; gap: 6px; }
-  #ayp-{{ section.id }} .ayp-dot { width: 32px; height: 32px; border-radius: 50%; background: var(--ayp-oscuro); color: #E2C27F; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  #ayp-{{ section.id }} .ayp-linea-titulo { font-size: calc(var(--ayp-p-fs) - 1px); }
+  #ayp-{{ section.id }} .ayp-linea-texto { font-size: var(--ayp-small-fs); color: #4A4A4A; }
+  #ayp-{{ section.id }} .ayp-dot { width: var(--ayp-paso-size); height: var(--ayp-paso-size); border-radius: 50%; background: var(--ayp-oscuro); color: #E2C27F; font-weight: 700; font-size: calc(var(--ayp-paso-size) * .44); display: flex; align-items: center; justify-content: center; }
 
   /* Contacto y datos bancarios */
   #ayp-{{ section.id }} .ayp-grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-  #ayp-{{ section.id }} .ayp-grid3 .ayp-caja { padding: 18px 20px; font-size: 15px; line-height: 1.6; }
+  #ayp-{{ section.id }} .ayp-grid3 .ayp-caja { padding: 18px 20px; font-size: calc(var(--ayp-p-fs) - 1px); line-height: 1.6; }
   #ayp-{{ section.id }} .ayp-grid3 .ayp-caja p { margin: 0; }
-  #ayp-{{ section.id }} .ayp-banco { font-size: 15px; line-height: 1.6; }
+  #ayp-{{ section.id }} .ayp-banco { font-size: calc(var(--ayp-p-fs) - 1px); line-height: 1.6; }
   #ayp-{{ section.id }} .ayp-banco p { margin: 0 0 6px; }
+  #ayp-{{ section.id }} .ayp-nota { font-size: calc(var(--ayp-p-fs) - 1px); line-height: 1.6; }
 
   /* Banner de cierre */
-  #ayp-{{ section.id }} .ayp-cierre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 32px; border-radius: 16px; background: var(--ayp-oscuro); color: #fff; }
-  #ayp-{{ section.id }} .ayp-cierre-titulo { margin: 0 0 6px; font-size: 24px; }
-  #ayp-{{ section.id }} .ayp-cierre-texto { font-size: 15px; color: #D9D4CA; }
+  #ayp-{{ section.id }} .ayp-cierre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 32px; border-radius: var(--ayp-r-tarjeta); background: var(--ayp-oscuro); color: #fff; }
+  #ayp-{{ section.id }} .ayp-cierre-titulo { margin: 0 0 6px; font-size: var(--ayp-cierre-fs); }
+  #ayp-{{ section.id }} .ayp-cierre-texto { font-size: calc(var(--ayp-p-fs) - 1px); color: #D9D4CA; }
   #ayp-{{ section.id }} .ayp-cierre-texto p { margin: 0; }
-  #ayp-{{ section.id }} .ayp-boton { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 8px; background: #C9A55C; color: #141414; font-weight: 700; font-size: 15px; text-decoration: none; }
+  #ayp-{{ section.id }} .ayp-boton { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 8px; background: var(--ayp-dorado); color: var(--ayp-oscuro); font-weight: 700; font-size: 15px; text-decoration: none; }
 
-  #ayp-{{ section.id }} .ayp-bloque-ancho { margin-top: 24px; margin-bottom: 24px; }
+  #ayp-{{ section.id }} .ayp-bloque-ancho { margin-top: var(--ayp-bloque-gap); margin-bottom: var(--ayp-bloque-gap); }
 
   @media (max-width: 749px) {
-    #ayp-{{ section.id }} .ayp-wrap { padding-left: 24px; padding-right: 24px; }
     #ayp-{{ section.id }} .ayp-row { grid-template-columns: minmax(0, 1fr); }
     #ayp-{{ section.id }} .ayp-row > .ayp-vacio { display: none; }
-    #ayp-{{ section.id }} .ayp-num { font-size: 26px; margin-bottom: 8px; }
+    #ayp-{{ section.id }} .ayp-num { margin-bottom: 8px; }
   }
 </style>
 
@@ -153,7 +216,7 @@
         {%- when 'nota' -%}
           <div class="ayp-row ayp-mb" {{ block.shopify_attributes }}>
             <div class="ayp-vacio"></div>
-            <div class="ayp-body ayp-caja" style="font-size:15px;line-height:1.6">{{ block.settings.contenido }}</div>
+            <div class="ayp-body ayp-caja ayp-nota">{{ block.settings.contenido }}</div>
           </div>
 
         {%- when 'tarjetas' -%}
@@ -204,9 +267,9 @@
                   {%- assign n = n | plus: 1 -%}
                   <li>
                     <span class="ayp-dot">{{ n }}</span>
-                    <strong style="font-size:15px">{{ block.settings[l_titulo] }}</strong>
+                    <strong class="ayp-linea-titulo">{{ block.settings[l_titulo] }}</strong>
                     {%- if block.settings[l_texto] != blank -%}
-                      <span style="font-size:14px;color:#4A4A4A">{{ block.settings[l_texto] }}</span>
+                      <span class="ayp-linea-texto">{{ block.settings[l_texto] }}</span>
                     {%- endif -%}
                   </li>
                 {%- endif -%}
@@ -256,6 +319,13 @@
             {%- endif -%}
           </div>
 
+        {%- when 'espaciador' -%}
+          <div class="ayp-esp-{{ block.id }}" {{ block.shopify_attributes }}></div>
+          <style>
+            #ayp-{{ section.id }} .ayp-esp-{{ block.id }} { height: {{ block.settings.alto }}px; }
+            @media (max-width: 749px) { #ayp-{{ section.id }} .ayp-esp-{{ block.id }} { height: {{ block.settings.alto_movil }}px; } }
+          </style>
+
       {%- endcase -%}
     {%- endfor -%}
   </div>
@@ -267,62 +337,679 @@
   "tag": "section",
   "class": "section-politicas-ayp",
   "settings": [
-    { "type": "header", "content": "Diseño" },
-    { "type": "range", "id": "ancho_maximo", "label": "Ancho máximo", "min": 800, "max": 1600, "step": 20, "unit": "px", "default": 1280 },
-    { "type": "range", "id": "padding_lateral", "label": "Margen lateral (escritorio)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 120 },
-    { "type": "range", "id": "padding_superior", "label": "Espacio superior", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
-    { "type": "range", "id": "padding_inferior", "label": "Espacio inferior", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
-    { "type": "checkbox", "id": "cargar_fuentes", "label": "Usar tipografías del diseño (Manrope y Playfair Display)", "default": true, "info": "Desactívalo para usar las tipografías del tema." },
-    { "type": "header", "content": "Colores" },
-    { "type": "color", "id": "color_dorado", "label": "Dorado (líneas y acentos)", "default": "#C9A55C" },
-    { "type": "color", "id": "color_dorado_texto", "label": "Dorado para enlaces", "default": "#8C6D2F" },
-    { "type": "color", "id": "color_oscuro", "label": "Oscuro", "default": "#141414" },
-    { "type": "color", "id": "color_beige", "label": "Beige", "default": "#F3F1EC" }
+    {
+      "type": "header",
+      "content": "Ancho y márgenes · escritorio"
+    },
+    {
+      "type": "range",
+      "id": "ancho_maximo",
+      "label": "Ancho máximo",
+      "min": 800,
+      "max": 1600,
+      "step": 20,
+      "default": 1280,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_lateral",
+      "label": "Margen lateral",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 120,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_superior",
+      "label": "Espacio superior",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_inferior",
+      "label": "Espacio inferior",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "ancho_columna_numero",
+      "label": "Ancho de la columna del número",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 72,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "separacion_columnas",
+      "label": "Separación número – texto",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Ancho y márgenes · celular"
+    },
+    {
+      "type": "range",
+      "id": "m_padding_lateral",
+      "label": "Margen lateral",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "m_padding_superior",
+      "label": "Espacio superior",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "m_padding_inferior",
+      "label": "Espacio inferior",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Espaciado · escritorio"
+    },
+    {
+      "type": "range",
+      "id": "espacio_entre_secciones",
+      "label": "Espacio entre secciones numeradas",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "espacio_bajo_titulo",
+      "label": "Espacio debajo de cada título",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "espacio_entre_parrafos",
+      "label": "Espacio entre párrafos y bloques",
+      "min": 0,
+      "max": 48,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "espacio_entre_pasos",
+      "label": "Espacio entre pasos",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "espacio_bloques_anchos",
+      "label": "Espacio arriba/abajo de tarjetas y banners",
+      "min": 0,
+      "max": 96,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Espaciado · celular"
+    },
+    {
+      "type": "range",
+      "id": "m_espacio_entre_secciones",
+      "label": "Espacio entre secciones numeradas",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "m_espacio_bajo_titulo",
+      "label": "Espacio debajo de cada título",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "m_espacio_entre_parrafos",
+      "label": "Espacio entre párrafos y bloques",
+      "min": 0,
+      "max": 48,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "m_espacio_entre_pasos",
+      "label": "Espacio entre pasos",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "m_espacio_bloques_anchos",
+      "label": "Espacio arriba/abajo de tarjetas y banners",
+      "min": 0,
+      "max": 96,
+      "step": 2,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Tipografía"
+    },
+    {
+      "type": "checkbox",
+      "id": "cargar_fuentes",
+      "label": "Usar tipografías del diseño (Manrope y Playfair Display)",
+      "default": true,
+      "info": "Desactívalo para usar las tipografías del tema."
+    },
+    {
+      "type": "text",
+      "id": "fuente_texto_personalizada",
+      "label": "Tipografía del texto (opcional)",
+      "info": "Nombre CSS, ej.: Arial, sans-serif. Tiene prioridad sobre la opción anterior."
+    },
+    {
+      "type": "text",
+      "id": "fuente_titulos_personalizada",
+      "label": "Tipografía de números y títulos destacados (opcional)",
+      "info": "Ej.: Georgia, serif"
+    },
+    {
+      "type": "checkbox",
+      "id": "titulo_con_serif",
+      "label": "Títulos de sección con la tipografía de títulos",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "titulo_mayusculas",
+      "label": "Títulos de sección en mayúsculas",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "fw_titulo",
+      "label": "Grosor de los títulos de sección",
+      "default": "500",
+      "options": [
+        {
+          "value": "400",
+          "label": "Normal"
+        },
+        {
+          "value": "500",
+          "label": "Medio"
+        },
+        {
+          "value": "600",
+          "label": "Seminegrita"
+        },
+        {
+          "value": "700",
+          "label": "Negrita"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "ls_titulo",
+      "label": "Espaciado entre letras de los títulos (en centésimas de em)",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "lh_texto",
+      "label": "Interlineado del texto (%)",
+      "min": 120,
+      "max": 220,
+      "step": 5,
+      "default": 165,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Tamaños de letra · escritorio"
+    },
+    {
+      "type": "range",
+      "id": "fs_numero",
+      "label": "Números de sección",
+      "min": 14,
+      "max": 72,
+      "step": 1,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "fs_titulo",
+      "label": "Títulos de sección",
+      "min": 12,
+      "max": 48,
+      "step": 1,
+      "default": 17,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "fs_subtitulo",
+      "label": "Subtítulos",
+      "min": 11,
+      "max": 32,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "fs_texto",
+      "label": "Texto",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "fs_pequeno",
+      "label": "Texto pequeño",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "fs_etiqueta",
+      "label": "Etiquetas en mayúsculas",
+      "min": 9,
+      "max": 18,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "fs_tarjeta",
+      "label": "Títulos de tarjetas",
+      "min": 14,
+      "max": 36,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "fs_destacado",
+      "label": "Dato de la tarjeta destacada",
+      "min": 16,
+      "max": 60,
+      "step": 1,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "fs_cierre",
+      "label": "Título del banner de cierre",
+      "min": 14,
+      "max": 48,
+      "step": 1,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Tamaños de letra · celular"
+    },
+    {
+      "type": "range",
+      "id": "m_fs_numero",
+      "label": "Números de sección",
+      "min": 14,
+      "max": 72,
+      "step": 1,
+      "default": 26,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "m_fs_titulo",
+      "label": "Títulos de sección",
+      "min": 12,
+      "max": 48,
+      "step": 1,
+      "default": 15,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "m_fs_subtitulo",
+      "label": "Subtítulos",
+      "min": 11,
+      "max": 32,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "m_fs_texto",
+      "label": "Texto",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 15,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "m_fs_pequeno",
+      "label": "Texto pequeño",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 13,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "m_fs_tarjeta",
+      "label": "Títulos de tarjetas",
+      "min": 14,
+      "max": 36,
+      "step": 1,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "m_fs_destacado",
+      "label": "Dato de la tarjeta destacada",
+      "min": 16,
+      "max": 60,
+      "step": 1,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "m_fs_cierre",
+      "label": "Título del banner de cierre",
+      "min": 14,
+      "max": 48,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Detalles"
+    },
+    {
+      "type": "checkbox",
+      "id": "mostrar_linea_dorada",
+      "label": "Mostrar línea dorada bajo los títulos",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "ancho_linea_dorada",
+      "label": "Largo de la línea dorada",
+      "min": 12,
+      "max": 120,
+      "step": 2,
+      "default": 44,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "mostrar_divisores",
+      "label": "Mostrar línea divisoria entre secciones",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "tamano_circulo",
+      "label": "Tamaño de los círculos de pasos",
+      "min": 20,
+      "max": 48,
+      "step": 1,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "radio_tarjetas",
+      "label": "Redondeo de tarjetas y banners",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "radio_cajas",
+      "label": "Redondeo de avisos y recuadros",
+      "min": 0,
+      "max": 32,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Colores"
+    },
+    {
+      "type": "color",
+      "id": "color_fondo",
+      "label": "Fondo",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "color_texto",
+      "label": "Texto",
+      "default": "#2B2B2B"
+    },
+    {
+      "type": "color",
+      "id": "color_titulos",
+      "label": "Títulos",
+      "default": "#161616"
+    },
+    {
+      "type": "color",
+      "id": "color_numero",
+      "label": "Números de sección",
+      "default": "#A8853F"
+    },
+    {
+      "type": "color",
+      "id": "color_gris",
+      "label": "Texto secundario",
+      "default": "#5F5F5F"
+    },
+    {
+      "type": "color",
+      "id": "color_dorado",
+      "label": "Dorado (líneas y acentos)",
+      "default": "#C9A55C"
+    },
+    {
+      "type": "color",
+      "id": "color_dorado_texto",
+      "label": "Enlaces",
+      "default": "#8C6D2F"
+    },
+    {
+      "type": "color",
+      "id": "color_oscuro",
+      "label": "Oscuro (tarjetas, círculos, banner)",
+      "default": "#141414"
+    },
+    {
+      "type": "color",
+      "id": "color_beige",
+      "label": "Beige",
+      "default": "#F3F1EC"
+    },
+    {
+      "type": "color",
+      "id": "color_linea",
+      "label": "Líneas divisorias",
+      "default": "#E7E1D4"
+    }
   ],
   "blocks": [
     {
       "type": "encabezado",
       "name": "Título numerado",
       "settings": [
-        { "type": "text", "id": "numero", "label": "Número", "default": "01" },
-        { "type": "text", "id": "titulo", "label": "Título", "default": "Título de la sección" },
-        { "type": "text", "id": "ancla", "label": "ID para enlazar (opcional)", "info": "Ej.: garantia. Así una tarjeta puede enlazar a #garantia." }
+        {
+          "type": "text",
+          "id": "numero",
+          "label": "Número",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "titulo",
+          "label": "Título",
+          "default": "Título de la sección"
+        },
+        {
+          "type": "text",
+          "id": "ancla",
+          "label": "ID para enlazar (opcional)",
+          "info": "Ej.: garantia. Así una tarjeta puede enlazar a #garantia."
+        }
       ]
     },
     {
       "type": "subtitulo",
       "name": "Subtítulo",
       "settings": [
-        { "type": "text", "id": "texto", "label": "Texto", "default": "Subtítulo" }
+        {
+          "type": "text",
+          "id": "texto",
+          "label": "Texto",
+          "default": "Subtítulo"
+        }
       ]
     },
     {
       "type": "texto",
       "name": "Texto",
       "settings": [
-        { "type": "richtext", "id": "contenido", "label": "Contenido", "default": "<p>Escribe aquí el texto. Puedes usar negritas, enlaces y listas con viñetas.</p>" },
-        { "type": "checkbox", "id": "pequeno", "label": "Texto pequeño y gris", "default": false }
+        {
+          "type": "richtext",
+          "id": "contenido",
+          "label": "Contenido",
+          "default": "<p>Escribe aquí el texto. Puedes usar negritas, enlaces y listas con viñetas.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "pequeno",
+          "label": "Texto pequeño y gris",
+          "default": false
+        }
       ]
     },
     {
       "type": "pasos",
       "name": "Pasos numerados",
       "settings": [
-        { "type": "richtext", "id": "contenido", "label": "Pasos", "info": "Escribe una lista: cada elemento se muestra como un paso con número.", "default": "<ol><li>Primer paso.</li><li>Segundo paso.</li><li>Tercer paso.</li></ol>" }
+        {
+          "type": "richtext",
+          "id": "contenido",
+          "label": "Pasos",
+          "info": "Escribe una lista: cada elemento se muestra como un paso con número.",
+          "default": "<ol><li>Primer paso.</li><li>Segundo paso.</li><li>Tercer paso.</li></ol>"
+        }
       ]
     },
     {
       "type": "alerta",
       "name": "Aviso destacado",
       "settings": [
-        { "type": "richtext", "id": "contenido", "label": "Contenido", "default": "<p><strong>Importante:</strong> texto del aviso.</p>" }
+        {
+          "type": "richtext",
+          "id": "contenido",
+          "label": "Contenido",
+          "default": "<p><strong>Importante:</strong> texto del aviso.</p>"
+        }
       ]
     },
     {
       "type": "nota",
       "name": "Nota en recuadro",
       "settings": [
-        { "type": "richtext", "id": "contenido", "label": "Contenido", "default": "<p><strong>Nota:</strong> texto de la nota.</p>" }
+        {
+          "type": "richtext",
+          "id": "contenido",
+          "label": "Contenido",
+          "default": "<p><strong>Nota:</strong> texto de la nota.</p>"
+        }
       ]
     },
     {
@@ -330,91 +1017,350 @@
       "name": "Tarjetas de acceso rápido",
       "limit": 1,
       "settings": [
-        { "type": "text", "id": "etiqueta", "label": "Etiqueta superior", "default": "¿Qué necesitas?" },
-        { "type": "header", "content": "Tarjeta 1" },
-        { "type": "text", "id": "titulo_1", "label": "Título" },
-        { "type": "text", "id": "texto_1", "label": "Descripción" },
-        { "type": "text", "id": "enlace_1", "label": "Enlace", "info": "Ej.: #cambios" },
-        { "type": "header", "content": "Tarjeta 2" },
-        { "type": "text", "id": "titulo_2", "label": "Título" },
-        { "type": "text", "id": "texto_2", "label": "Descripción" },
-        { "type": "text", "id": "enlace_2", "label": "Enlace" },
-        { "type": "header", "content": "Tarjeta 3" },
-        { "type": "text", "id": "titulo_3", "label": "Título" },
-        { "type": "text", "id": "texto_3", "label": "Descripción" },
-        { "type": "text", "id": "enlace_3", "label": "Enlace" },
-        { "type": "header", "content": "Tarjeta 4" },
-        { "type": "text", "id": "titulo_4", "label": "Título" },
-        { "type": "text", "id": "texto_4", "label": "Descripción" },
-        { "type": "text", "id": "enlace_4", "label": "Enlace" }
+        {
+          "type": "text",
+          "id": "etiqueta",
+          "label": "Etiqueta superior",
+          "default": "¿Qué necesitas?"
+        },
+        {
+          "type": "header",
+          "content": "Tarjeta 1"
+        },
+        {
+          "type": "text",
+          "id": "titulo_1",
+          "label": "Título"
+        },
+        {
+          "type": "text",
+          "id": "texto_1",
+          "label": "Descripción"
+        },
+        {
+          "type": "text",
+          "id": "enlace_1",
+          "label": "Enlace",
+          "info": "Ej.: #cambios"
+        },
+        {
+          "type": "header",
+          "content": "Tarjeta 2"
+        },
+        {
+          "type": "text",
+          "id": "titulo_2",
+          "label": "Título"
+        },
+        {
+          "type": "text",
+          "id": "texto_2",
+          "label": "Descripción"
+        },
+        {
+          "type": "text",
+          "id": "enlace_2",
+          "label": "Enlace"
+        },
+        {
+          "type": "header",
+          "content": "Tarjeta 3"
+        },
+        {
+          "type": "text",
+          "id": "titulo_3",
+          "label": "Título"
+        },
+        {
+          "type": "text",
+          "id": "texto_3",
+          "label": "Descripción"
+        },
+        {
+          "type": "text",
+          "id": "enlace_3",
+          "label": "Enlace"
+        },
+        {
+          "type": "header",
+          "content": "Tarjeta 4"
+        },
+        {
+          "type": "text",
+          "id": "titulo_4",
+          "label": "Título"
+        },
+        {
+          "type": "text",
+          "id": "texto_4",
+          "label": "Descripción"
+        },
+        {
+          "type": "text",
+          "id": "enlace_4",
+          "label": "Enlace"
+        }
       ]
     },
     {
       "type": "destacada",
       "name": "Tarjeta destacada",
       "settings": [
-        { "type": "select", "id": "estilo", "label": "Estilo", "options": [ { "value": "oscuro", "label": "Oscuro" }, { "value": "beige", "label": "Beige" } ], "default": "oscuro" },
-        { "type": "text", "id": "etiqueta", "label": "Etiqueta", "default": "Tiempo de preparación" },
-        { "type": "text", "id": "valor", "label": "Dato principal", "default": "1 a 3 días hábiles" },
-        { "type": "textarea", "id": "texto", "label": "Descripción" },
-        { "type": "text", "id": "nota", "label": "Nota debajo (opcional)" }
+        {
+          "type": "select",
+          "id": "estilo",
+          "label": "Estilo",
+          "options": [
+            {
+              "value": "oscuro",
+              "label": "Oscuro"
+            },
+            {
+              "value": "beige",
+              "label": "Beige"
+            }
+          ],
+          "default": "oscuro"
+        },
+        {
+          "type": "text",
+          "id": "etiqueta",
+          "label": "Etiqueta",
+          "default": "Tiempo de preparación"
+        },
+        {
+          "type": "text",
+          "id": "valor",
+          "label": "Dato principal",
+          "default": "1 a 3 días hábiles"
+        },
+        {
+          "type": "textarea",
+          "id": "texto",
+          "label": "Descripción"
+        },
+        {
+          "type": "text",
+          "id": "nota",
+          "label": "Nota debajo (opcional)"
+        }
       ]
     },
     {
       "type": "linea",
       "name": "Línea de pasos",
       "settings": [
-        { "type": "text", "id": "etiqueta", "label": "Etiqueta", "default": "Así llega tu pedido" },
-        { "type": "header", "content": "Paso 1" },
-        { "type": "text", "id": "paso_titulo_1", "label": "Título" },
-        { "type": "text", "id": "paso_texto_1", "label": "Texto" },
-        { "type": "header", "content": "Paso 2" },
-        { "type": "text", "id": "paso_titulo_2", "label": "Título" },
-        { "type": "text", "id": "paso_texto_2", "label": "Texto" },
-        { "type": "header", "content": "Paso 3" },
-        { "type": "text", "id": "paso_titulo_3", "label": "Título" },
-        { "type": "text", "id": "paso_texto_3", "label": "Texto" },
-        { "type": "header", "content": "Paso 4" },
-        { "type": "text", "id": "paso_titulo_4", "label": "Título" },
-        { "type": "text", "id": "paso_texto_4", "label": "Texto" },
-        { "type": "header", "content": "Paso 5" },
-        { "type": "text", "id": "paso_titulo_5", "label": "Título" },
-        { "type": "text", "id": "paso_texto_5", "label": "Texto" }
+        {
+          "type": "text",
+          "id": "etiqueta",
+          "label": "Etiqueta",
+          "default": "Así llega tu pedido"
+        },
+        {
+          "type": "header",
+          "content": "Paso 1"
+        },
+        {
+          "type": "text",
+          "id": "paso_titulo_1",
+          "label": "Título"
+        },
+        {
+          "type": "text",
+          "id": "paso_texto_1",
+          "label": "Texto"
+        },
+        {
+          "type": "header",
+          "content": "Paso 2"
+        },
+        {
+          "type": "text",
+          "id": "paso_titulo_2",
+          "label": "Título"
+        },
+        {
+          "type": "text",
+          "id": "paso_texto_2",
+          "label": "Texto"
+        },
+        {
+          "type": "header",
+          "content": "Paso 3"
+        },
+        {
+          "type": "text",
+          "id": "paso_titulo_3",
+          "label": "Título"
+        },
+        {
+          "type": "text",
+          "id": "paso_texto_3",
+          "label": "Texto"
+        },
+        {
+          "type": "header",
+          "content": "Paso 4"
+        },
+        {
+          "type": "text",
+          "id": "paso_titulo_4",
+          "label": "Título"
+        },
+        {
+          "type": "text",
+          "id": "paso_texto_4",
+          "label": "Texto"
+        },
+        {
+          "type": "header",
+          "content": "Paso 5"
+        },
+        {
+          "type": "text",
+          "id": "paso_titulo_5",
+          "label": "Título"
+        },
+        {
+          "type": "text",
+          "id": "paso_texto_5",
+          "label": "Texto"
+        }
       ]
     },
     {
       "type": "contacto",
       "name": "Tarjetas de contacto",
       "settings": [
-        { "type": "header", "content": "Tarjeta 1" },
-        { "type": "text", "id": "etiqueta_1", "label": "Etiqueta", "default": "Correo" },
-        { "type": "richtext", "id": "valor_1", "label": "Dato", "default": "<p><a href=\"mailto:hola@albercasy.mx\">hola@albercasy.mx</a></p>" },
-        { "type": "header", "content": "Tarjeta 2" },
-        { "type": "text", "id": "etiqueta_2", "label": "Etiqueta", "default": "Teléfono y WhatsApp" },
-        { "type": "richtext", "id": "valor_2", "label": "Dato", "default": "<p><a href=\"tel:+523126890164\">+52 312 689 0164</a></p><p><a href=\"https://wa.me/523122015705\">WhatsApp +52 312 201 5705</a></p>" },
-        { "type": "header", "content": "Tarjeta 3" },
-        { "type": "text", "id": "etiqueta_3", "label": "Etiqueta", "default": "Domicilio" },
-        { "type": "richtext", "id": "valor_3", "label": "Dato", "default": "<p>Edificio A, Av. Constitución 2080-Local 07, Residencial Hacienda el Volantin, 28017 Colima, Col.</p>" },
-        { "type": "header", "content": "Horario" },
-        { "type": "text", "id": "horario", "label": "Texto del horario", "default": "Horario: lunes a viernes de 9:00 a 14:00 y de 15:00 a 18:00 h." }
+        {
+          "type": "header",
+          "content": "Tarjeta 1"
+        },
+        {
+          "type": "text",
+          "id": "etiqueta_1",
+          "label": "Etiqueta",
+          "default": "Correo"
+        },
+        {
+          "type": "richtext",
+          "id": "valor_1",
+          "label": "Dato",
+          "default": "<p><a href=\"mailto:hola@albercasy.mx\">hola@albercasy.mx</a></p>"
+        },
+        {
+          "type": "header",
+          "content": "Tarjeta 2"
+        },
+        {
+          "type": "text",
+          "id": "etiqueta_2",
+          "label": "Etiqueta",
+          "default": "Teléfono y WhatsApp"
+        },
+        {
+          "type": "richtext",
+          "id": "valor_2",
+          "label": "Dato",
+          "default": "<p><a href=\"tel:+523126890164\">+52 312 689 0164</a></p><p><a href=\"https://wa.me/523122015705\">WhatsApp +52 312 201 5705</a></p>"
+        },
+        {
+          "type": "header",
+          "content": "Tarjeta 3"
+        },
+        {
+          "type": "text",
+          "id": "etiqueta_3",
+          "label": "Etiqueta",
+          "default": "Domicilio"
+        },
+        {
+          "type": "richtext",
+          "id": "valor_3",
+          "label": "Dato",
+          "default": "<p>Edificio A, Av. Constitución 2080-Local 07, Residencial Hacienda el Volantin, 28017 Colima, Col.</p>"
+        },
+        {
+          "type": "header",
+          "content": "Horario"
+        },
+        {
+          "type": "text",
+          "id": "horario",
+          "label": "Texto del horario",
+          "default": "Horario: lunes a viernes de 9:00 a 14:00 y de 15:00 a 18:00 h."
+        }
       ]
     },
     {
       "type": "banco",
       "name": "Datos bancarios",
       "settings": [
-        { "type": "text", "id": "etiqueta", "label": "Etiqueta", "default": "Datos bancarios · Santander" },
-        { "type": "richtext", "id": "datos", "label": "Datos", "default": "<p><strong>Titular:</strong> PROVEEDORA DE EQUIPOS PARA EL AGUA Y PUNTO SA DE CV</p><p><strong>RFC:</strong> PEA230227FL6</p><p><strong>Sucursal:</strong> 0274 Madero</p><p><strong>Cuenta:</strong> 65 50980478-7</p><p><strong>CLABE:</strong> 01 40 90 65 50 98 04 78 79</p>" }
+        {
+          "type": "text",
+          "id": "etiqueta",
+          "label": "Etiqueta",
+          "default": "Datos bancarios · Santander"
+        },
+        {
+          "type": "richtext",
+          "id": "datos",
+          "label": "Datos",
+          "default": "<p><strong>Titular:</strong> PROVEEDORA DE EQUIPOS PARA EL AGUA Y PUNTO SA DE CV</p><p><strong>RFC:</strong> PEA230227FL6</p><p><strong>Sucursal:</strong> 0274 Madero</p><p><strong>Cuenta:</strong> 65 50980478-7</p><p><strong>CLABE:</strong> 01 40 90 65 50 98 04 78 79</p>"
+        }
       ]
     },
     {
       "type": "cierre",
       "name": "Banner de cierre",
       "settings": [
-        { "type": "text", "id": "titulo", "label": "Título" },
-        { "type": "richtext", "id": "texto", "label": "Texto" },
-        { "type": "text", "id": "boton_texto", "label": "Texto del botón (opcional)" },
-        { "type": "text", "id": "boton_enlace", "label": "Enlace del botón", "info": "Ej.: #contacto o /pages/contacto" }
+        {
+          "type": "text",
+          "id": "titulo",
+          "label": "Título"
+        },
+        {
+          "type": "richtext",
+          "id": "texto",
+          "label": "Texto"
+        },
+        {
+          "type": "text",
+          "id": "boton_texto",
+          "label": "Texto del botón (opcional)"
+        },
+        {
+          "type": "text",
+          "id": "boton_enlace",
+          "label": "Enlace del botón",
+          "info": "Ej.: #contacto o /pages/contacto"
+        }
+      ]
+    },
+    {
+      "type": "espaciador",
+      "name": "Espacio",
+      "settings": [
+        {
+          "type": "range",
+          "id": "alto",
+          "label": "Alto en escritorio",
+          "min": 0,
+          "max": 200,
+          "step": 4,
+          "default": 32,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "alto_movil",
+          "label": "Alto en celular",
+          "min": 0,
+          "max": 200,
+          "step": 4,
+          "default": 24,
+          "unit": "px"
+        }
       ]
     }
   ],
@@ -422,8 +1368,16 @@
     {
       "name": "Políticas AyP",
       "blocks": [
-        { "type": "encabezado", "settings": { "numero": "01", "titulo": "Título de la sección" } },
-        { "type": "texto" }
+        {
+          "type": "encabezado",
+          "settings": {
+            "numero": "01",
+            "titulo": "Título de la sección"
+          }
+        },
+        {
+          "type": "texto"
+        }
       ]
     }
   ]
