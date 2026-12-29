@@ -56,18 +56,27 @@
   {{ sid }} a { color: var(--ayp-dorado-texto); }
   {{ sid }} .ayp-serif { font-family: var(--ayp-f-titulos); font-weight: 600; }
 
+  /* Cada bloque guarda sus valores de escritorio (-d) y celular (-m) en su propio elemento */
+  {{ sid }} .ayp-blk { --fs: var(--fs-d); --t-fs: var(--t-fs-d); --num-fs: var(--num-fs-d); --h2-fs: var(--h2-fs-d); --mt: var(--mt-d); --mb: var(--mb-d); --sec-gap: var(--sec-gap-d); --h2-gap: var(--h2-gap-d); --p-gap: var(--p-gap-d); --paso-gap: var(--paso-gap-d); --dot: var(--dot-d); --h: var(--h-d); }
+  @media (max-width: 749px) {
+    {{ sid }} .ayp-blk { --fs: var(--fs-m); --t-fs: var(--t-fs-m); --num-fs: var(--num-fs-m); --h2-fs: var(--h2-fs-m); --mt: var(--mt-m); --mb: var(--mb-m); --sec-gap: var(--sec-gap-m); --h2-gap: var(--h2-gap-m); --p-gap: var(--p-gap-m); --paso-gap: var(--paso-gap-m); --dot: var(--dot-m); --h: var(--h-m); }
+  }
+  {{ sid }} .ayp-esp { height: var(--h, 32px); }
+
   /* Filas alineadas: columna del número + columna del contenido */
-  {{ sid }} .ayp-row { display: grid; grid-template-columns: var(--ayp-col-num) minmax(0, 1fr); column-gap: var(--ayp-col-gap); margin-bottom: var(--mb, 12px); }
-  {{ sid }} .ayp-ancho { margin-top: var(--mt, 24px); margin-bottom: var(--mb, 24px); }
+  {{ sid }} .ayp-row { display: grid; grid-template-columns: var(--ayp-col-num) minmax(0, 1fr); column-gap: var(--ayp-col-gap); align-items: start; margin: 0 0 var(--mb, 12px); padding: 0; }
+  {{ sid }} .ayp-row > .ayp-vacio { display: block; min-height: 0; height: 0; }
+  {{ sid }} .ayp-ancho { margin: var(--mt, 24px) 0 var(--mb, 24px); }
 
   /* Título numerado */
-  {{ sid }} .ayp-sec { margin-bottom: 0; padding-top: var(--sec-gap, 40px); scroll-margin-top: 24px; }
-    {{ sid }} .ayp-num { font-size: var(--num-fs, 32px); line-height: 1; color: var(--ayp-numero); }
-  {{ sid }} .ayp-h2 { margin: 0 0 var(--h2-gap, 18px); font-family: var(--h2-ff, var(--ayp-f-texto)); font-size: var(--h2-fs, 17px); letter-spacing: var(--h2-ls, .2em); text-transform: var(--h2-tt, uppercase); font-weight: var(--h2-fw, 500); line-height: 1.3; color: var(--ayp-titulos); }
+  {{ sid }} .ayp-row.ayp-sec { margin: 0; padding: var(--sec-gap, 40px) 0 0; scroll-margin-top: 24px; }
+    {{ sid }} .ayp-num { margin: 0; font-size: var(--num-fs, 32px); line-height: 1; color: var(--ayp-numero); }
+  {{ sid }} .ayp-h2 { margin: 0 0 var(--h2-gap, 18px) !important; padding: 0 !important; font-family: var(--h2-ff, var(--ayp-f-texto)); font-size: var(--h2-fs, 17px); letter-spacing: var(--h2-ls, .2em); text-transform: var(--h2-tt, uppercase); font-weight: var(--h2-fw, 500); line-height: 1.3; color: var(--ayp-titulos); }
   {{ sid }} .ayp-h2::after { content: ""; display: var(--barra-display, block); width: var(--barra, 44px); height: 2px; margin-top: calc(var(--h2-gap, 18px) * .8); background: var(--ayp-dorado); }
 
   /* Subtítulo */
-  {{ sid }} .ayp-h3 { margin: 0; padding-top: var(--mt, 6px); font-size: var(--fs, 14px); font-weight: var(--fw, 700); color: var(--ayp-titulos); }
+  {{ sid }} .ayp-h3 { margin: 0 !important; padding: var(--mt, 6px) 0 0 !important; font-size: var(--fs, 14px); font-weight: var(--fw, 700); line-height: 1.4; letter-spacing: normal; text-transform: none; color: var(--ayp-titulos); }
+  {{ sid }} .ayp-h3::before, {{ sid }} .ayp-h3::after { content: none !important; }
 
   /* Texto y cajas */
   {{ sid }} .ayp-body { font-size: var(--fs, 16px); line-height: var(--lh, 1.65); }
@@ -129,9 +138,8 @@
   {{ sid }} .ayp-boton { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 8px; background: var(--ayp-dorado); color: var(--ayp-oscuro); font-weight: 700; font-size: 15px; text-decoration: none; }
 
   /* Línea divisoria */
-  {{ sid }} .ayp-divisor { margin: var(--mt, 28px) 0 var(--mb, 0px); }
+  {{ sid }} .ayp-divisor { margin: var(--mt, 28px) 0 var(--mb, 0px) !important; padding: 0; }
   {{ sid }} .ayp-divisor hr { margin: 0; border: 0; border-top: var(--grosor, 1px) solid var(--color, var(--ayp-linea)); width: var(--ancho, 100%); }
-  {{ sid }} .ayp-divisor.ayp-row { margin-bottom: var(--mb, 0px); }
 
   @media (max-width: 749px) {
     {{ sid }} .ayp-row { grid-template-columns: minmax(0, 1fr); }
@@ -146,76 +154,47 @@
     {%- for block in section.blocks -%}
       {%- assign b = block.settings -%}
       {%- assign bc = 'ayp-b-' | append: block.id -%}
-      {%- capture bsel -%}{{ sid }} .{{ bc }}{%- endcapture -%}
       {%- case block.type -%}
 
         {%- when 'encabezado' -%}
-          <style>
-            {{ bsel }} { --num-fs: {{ b.fs_numero }}px; --h2-fs: {{ b.fs_titulo }}px; --h2-ls: {{ b.ls_titulo | divided_by: 100.0 }}em; --h2-fw: {{ b.fw_titulo }}; --h2-tt: {% if b.mayusculas %}uppercase{% else %}none{% endif %}; --h2-ff: {% if b.con_serif %}var(--ayp-f-titulos){% else %}var(--ayp-f-texto){% endif %}; --sec-gap: {{ b.espacio_arriba }}px; --h2-gap: {{ b.espacio_abajo }}px; --barra: {{ b.largo_linea }}px; --barra-display: {% if b.mostrar_linea %}block{% else %}none{% endif %}; }
-            @media (max-width: 749px) { {{ bsel }} { --num-fs: {{ b.m_fs_numero }}px; --h2-fs: {{ b.m_fs_titulo }}px; --sec-gap: {{ b.m_espacio_arriba }}px; --h2-gap: {{ b.m_espacio_abajo }}px; } }
-          </style>
-          <div class="ayp-row ayp-sec {{ bc }}{% if primer_encabezado %} ayp-primero{% endif %}"{% if b.ancla != blank %} id="{{ b.ancla | handleize }}"{% endif %} {{ block.shopify_attributes }}>
+          <div class="ayp-row ayp-sec ayp-blk {{ bc }}{% if primer_encabezado %} ayp-primero{% endif %}"{% if b.ancla != blank %} id="{{ b.ancla | handleize }}"{% endif %} style="--num-fs-d: {{ b.fs_numero }}px; --num-fs-m: {{ b.m_fs_numero }}px; --h2-fs-d: {{ b.fs_titulo }}px; --h2-fs-m: {{ b.m_fs_titulo }}px; --sec-gap-d: {{ b.espacio_arriba }}px; --sec-gap-m: {{ b.m_espacio_arriba }}px; --h2-gap-d: {{ b.espacio_abajo }}px; --h2-gap-m: {{ b.m_espacio_abajo }}px; --h2-ls: {{ b.ls_titulo | divided_by: 100.0 }}em; --h2-fw: {{ b.fw_titulo }}; --h2-tt: {% if b.mayusculas %}uppercase{% else %}none{% endif %}; --h2-ff: {% if b.con_serif %}var(--ayp-f-titulos){% else %}var(--ayp-f-texto){% endif %}; --barra: {{ b.largo_linea }}px; --barra-display: {% if b.mostrar_linea %}block{% else %}none{% endif %};" {{ block.shopify_attributes }}>
             <div class="ayp-num ayp-serif">{{ b.numero }}</div>
             <div><h2 class="ayp-h2">{{ b.titulo }}</h2></div>
           </div>
           {%- assign primer_encabezado = false -%}
 
         {%- when 'subtitulo' -%}
-          <style>
-            {{ bsel }} { --fs: {{ b.fs }}px; --fw: {{ b.fw }}; --mt: {{ b.espacio_arriba }}px; --mb: {{ b.espacio_abajo }}px; }
-            @media (max-width: 749px) { {{ bsel }} { --fs: {{ b.m_fs }}px; --mt: {{ b.m_espacio_arriba }}px; --mb: {{ b.m_espacio_abajo }}px; } }
-          </style>
-          <div class="ayp-row {{ bc }}" {{ block.shopify_attributes }}>
+          <div class="ayp-row ayp-blk {{ bc }}" style="--fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --mt-d: {{ b.espacio_arriba }}px; --mt-m: {{ b.m_espacio_arriba }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --fw: {{ b.fw }};" {{ block.shopify_attributes }}>
             <div class="ayp-vacio"></div>
             <h3 class="ayp-h3">{{ b.texto }}</h3>
           </div>
 
         {%- when 'texto' -%}
-          <style>
-            {{ bsel }} { --fs: {{ b.fs }}px; --lh: {{ b.lh | divided_by: 100.0 }}; --p-gap: {{ b.espacio_parrafos }}px; --mb: {{ b.espacio_abajo }}px; }
-            @media (max-width: 749px) { {{ bsel }} { --fs: {{ b.m_fs }}px; --p-gap: {{ b.m_espacio_parrafos }}px; --mb: {{ b.m_espacio_abajo }}px; } }
-          </style>
-          <div class="ayp-row {{ bc }}" {{ block.shopify_attributes }}>
+          <div class="ayp-row ayp-blk {{ bc }}" style="--fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --p-gap-d: {{ b.espacio_parrafos }}px; --p-gap-m: {{ b.m_espacio_parrafos }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --lh: {{ b.lh | divided_by: 100.0 }};" {{ block.shopify_attributes }}>
             <div class="ayp-vacio"></div>
             <div class="ayp-body{% if b.gris %} ayp-gris{% endif %}">{{ b.contenido }}</div>
           </div>
 
         {%- when 'pasos' -%}
-          <style>
-            {{ bsel }} { --fs: {{ b.fs }}px; --lh: {{ b.lh | divided_by: 100.0 }}; --dot: {{ b.circulo }}px; --paso-gap: {{ b.espacio_pasos }}px; --mb: {{ b.espacio_abajo }}px; }
-            @media (max-width: 749px) { {{ bsel }} { --fs: {{ b.m_fs }}px; --dot: {{ b.m_circulo }}px; --paso-gap: {{ b.m_espacio_pasos }}px; --mb: {{ b.m_espacio_abajo }}px; } }
-          </style>
-          <div class="ayp-row {{ bc }}" {{ block.shopify_attributes }}>
+          <div class="ayp-row ayp-blk {{ bc }}" style="--fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --dot-d: {{ b.circulo }}px; --dot-m: {{ b.m_circulo }}px; --paso-gap-d: {{ b.espacio_pasos }}px; --paso-gap-m: {{ b.m_espacio_pasos }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --lh: {{ b.lh | divided_by: 100.0 }};" {{ block.shopify_attributes }}>
             <div class="ayp-vacio"></div>
             <div class="ayp-body ayp-pasos">{{ b.contenido }}</div>
           </div>
 
         {%- when 'alerta' -%}
-          <style>
-            {{ bsel }} { --fs: {{ b.fs }}px; --lh: {{ b.lh | divided_by: 100.0 }}; --r: {{ b.radio }}px; --mb: {{ b.espacio_abajo }}px; }
-            @media (max-width: 749px) { {{ bsel }} { --fs: {{ b.m_fs }}px; --mb: {{ b.m_espacio_abajo }}px; } }
-          </style>
-          <div class="ayp-row {{ bc }}" {{ block.shopify_attributes }}>
+          <div class="ayp-row ayp-blk {{ bc }}" style="--fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --lh: {{ b.lh | divided_by: 100.0 }}; --r: {{ b.radio }}px;" {{ block.shopify_attributes }}>
             <div class="ayp-vacio"></div>
             <div class="ayp-body ayp-alerta">{{ b.contenido }}</div>
           </div>
 
         {%- when 'nota' -%}
-          <style>
-            {{ bsel }} { --fs: {{ b.fs }}px; --lh: {{ b.lh | divided_by: 100.0 }}; --r: {{ b.radio }}px; --mb: {{ b.espacio_abajo }}px; }
-            @media (max-width: 749px) { {{ bsel }} { --fs: {{ b.m_fs }}px; --mb: {{ b.m_espacio_abajo }}px; } }
-          </style>
-          <div class="ayp-row {{ bc }}" {{ block.shopify_attributes }}>
+          <div class="ayp-row ayp-blk {{ bc }}" style="--fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --lh: {{ b.lh | divided_by: 100.0 }}; --r: {{ b.radio }}px;" {{ block.shopify_attributes }}>
             <div class="ayp-vacio"></div>
             <div class="ayp-body ayp-caja">{{ b.contenido }}</div>
           </div>
 
         {%- when 'tarjetas' -%}
-          <style>
-            {{ bsel }} { --t-fs: {{ b.fs_titulo }}px; --fs: {{ b.fs }}px; --lbl-fs: {{ b.fs_etiqueta }}px; --r: {{ b.radio }}px; --mt: {{ b.espacio_arriba }}px; --mb: {{ b.espacio_abajo }}px; }
-            @media (max-width: 749px) { {{ bsel }} { --t-fs: {{ b.m_fs_titulo }}px; --fs: {{ b.m_fs }}px; --mt: {{ b.m_espacio_arriba }}px; --mb: {{ b.m_espacio_abajo }}px; } }
-          </style>
-          <div class="ayp-ancho {{ bc }}" {{ block.shopify_attributes }}>
+          <div class="ayp-ancho ayp-blk {{ bc }}" style="--t-fs-d: {{ b.fs_titulo }}px; --t-fs-m: {{ b.m_fs_titulo }}px; --fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --mt-d: {{ b.espacio_arriba }}px; --mt-m: {{ b.m_espacio_arriba }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --lbl-fs: {{ b.fs_etiqueta }}px; --r: {{ b.radio }}px;" {{ block.shopify_attributes }}>
             {%- if b.etiqueta != blank -%}
               <p class="ayp-etiqueta" style="margin-bottom:14px">{{ b.etiqueta }}</p>
             {%- endif -%}
@@ -237,11 +216,7 @@
           </div>
 
         {%- when 'destacada' -%}
-          <style>
-            {{ bsel }} { --t-fs: {{ b.fs_valor }}px; --fs: {{ b.fs }}px; --lbl-fs: {{ b.fs_etiqueta }}px; --nota-fs: {{ b.fs_nota }}px; --maxw: {{ b.ancho }}px; --r: {{ b.radio }}px; --mt: {{ b.espacio_arriba }}px; --mb: {{ b.espacio_abajo }}px; }
-            @media (max-width: 749px) { {{ bsel }} { --t-fs: {{ b.m_fs_valor }}px; --fs: {{ b.m_fs }}px; --mt: {{ b.m_espacio_arriba }}px; --mb: {{ b.m_espacio_abajo }}px; } }
-          </style>
-          <div class="ayp-ancho {{ bc }}" {{ block.shopify_attributes }}>
+          <div class="ayp-ancho ayp-blk {{ bc }}" style="--t-fs-d: {{ b.fs_valor }}px; --t-fs-m: {{ b.m_fs_valor }}px; --fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --mt-d: {{ b.espacio_arriba }}px; --mt-m: {{ b.m_espacio_arriba }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --lbl-fs: {{ b.fs_etiqueta }}px; --nota-fs: {{ b.fs_nota }}px; --maxw: {{ b.ancho }}px; --r: {{ b.radio }}px;" {{ block.shopify_attributes }}>
             <div class="ayp-destacada ayp-destacada-{{ b.estilo }}">
               {%- if b.etiqueta != blank -%}<p class="ayp-etiqueta" style="margin-bottom:8px">{{ b.etiqueta }}</p>{%- endif -%}
               {%- if b.valor != blank -%}<p class="ayp-destacada-valor ayp-serif">{{ b.valor }}</p>{%- endif -%}
@@ -253,11 +228,7 @@
           </div>
 
         {%- when 'linea' -%}
-          <style>
-            {{ bsel }} { --t-fs: {{ b.fs_titulo }}px; --fs: {{ b.fs }}px; --lbl-fs: {{ b.fs_etiqueta }}px; --dot: {{ b.circulo }}px; --r: {{ b.radio }}px; --mt: {{ b.espacio_arriba }}px; --mb: {{ b.espacio_abajo }}px; }
-            @media (max-width: 749px) { {{ bsel }} { --t-fs: {{ b.m_fs_titulo }}px; --fs: {{ b.m_fs }}px; --mt: {{ b.m_espacio_arriba }}px; --mb: {{ b.m_espacio_abajo }}px; } }
-          </style>
-          <div class="ayp-ancho ayp-caja {{ bc }}" {{ block.shopify_attributes }}>
+          <div class="ayp-ancho ayp-caja ayp-blk {{ bc }}" style="--t-fs-d: {{ b.fs_titulo }}px; --t-fs-m: {{ b.m_fs_titulo }}px; --fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --mt-d: {{ b.espacio_arriba }}px; --mt-m: {{ b.m_espacio_arriba }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --dot-d: {{ b.circulo }}px; --dot-m: {{ b.circulo }}px; --lbl-fs: {{ b.fs_etiqueta }}px; --r: {{ b.radio }}px;" {{ block.shopify_attributes }}>
             {%- if b.etiqueta != blank -%}
               <p class="ayp-etiqueta" style="margin-bottom:16px">{{ b.etiqueta }}</p>
             {%- endif -%}
@@ -281,11 +252,7 @@
           </div>
 
         {%- when 'contacto' -%}
-          <style>
-            {{ bsel }} { --fs: {{ b.fs }}px; --lbl-fs: {{ b.fs_etiqueta }}px; --nota-fs: {{ b.fs_horario }}px; --r: {{ b.radio }}px; --mb: {{ b.espacio_abajo }}px; }
-            @media (max-width: 749px) { {{ bsel }} { --fs: {{ b.m_fs }}px; --mb: {{ b.m_espacio_abajo }}px; } }
-          </style>
-          <div class="ayp-row {{ bc }}" {{ block.shopify_attributes }}>
+          <div class="ayp-row ayp-blk {{ bc }}" style="--fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --lbl-fs: {{ b.fs_etiqueta }}px; --nota-fs: {{ b.fs_horario }}px; --r: {{ b.radio }}px;" {{ block.shopify_attributes }}>
             <div class="ayp-vacio"></div>
             <div>
               <div class="ayp-grid3">
@@ -307,11 +274,7 @@
           </div>
 
         {%- when 'banco' -%}
-          <style>
-            {{ bsel }} { --fs: {{ b.fs }}px; --lbl-fs: {{ b.fs_etiqueta }}px; --r: {{ b.radio }}px; --mb: {{ b.espacio_abajo }}px; }
-            @media (max-width: 749px) { {{ bsel }} { --fs: {{ b.m_fs }}px; --mb: {{ b.m_espacio_abajo }}px; } }
-          </style>
-          <div class="ayp-row {{ bc }}" {{ block.shopify_attributes }}>
+          <div class="ayp-row ayp-blk {{ bc }}" style="--fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --lbl-fs: {{ b.fs_etiqueta }}px; --r: {{ b.radio }}px;" {{ block.shopify_attributes }}>
             <div class="ayp-vacio"></div>
             <div class="ayp-caja">
               {%- if b.etiqueta != blank -%}<p class="ayp-etiqueta" style="margin-bottom:10px">{{ b.etiqueta }}</p>{%- endif -%}
@@ -320,11 +283,7 @@
           </div>
 
         {%- when 'cierre' -%}
-          <style>
-            {{ bsel }} { --t-fs: {{ b.fs_titulo }}px; --fs: {{ b.fs }}px; --r: {{ b.radio }}px; --mt: {{ b.espacio_arriba }}px; --mb: {{ b.espacio_abajo }}px; }
-            @media (max-width: 749px) { {{ bsel }} { --t-fs: {{ b.m_fs_titulo }}px; --fs: {{ b.m_fs }}px; --mt: {{ b.m_espacio_arriba }}px; --mb: {{ b.m_espacio_abajo }}px; } }
-          </style>
-          <div class="ayp-ancho ayp-cierre {{ bc }}" {{ block.shopify_attributes }}>
+          <div class="ayp-ancho ayp-cierre ayp-blk {{ bc }}" style="--t-fs-d: {{ b.fs_titulo }}px; --t-fs-m: {{ b.m_fs_titulo }}px; --fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --mt-d: {{ b.espacio_arriba }}px; --mt-m: {{ b.m_espacio_arriba }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --r: {{ b.radio }}px;" {{ block.shopify_attributes }}>
             <div style="flex:1 1 360px">
               {%- if b.titulo != blank -%}<p class="ayp-cierre-titulo ayp-serif">{{ b.titulo }}</p>{%- endif -%}
               {%- if b.texto != blank -%}<div class="ayp-cierre-texto">{{ b.texto }}</div>{%- endif -%}
@@ -335,22 +294,14 @@
           </div>
 
         {%- when 'divisor' -%}
-          <style>
-            {{ bsel }} { --grosor: {{ b.grosor }}px; --ancho: {{ b.ancho }}%; --mt: {{ b.espacio_arriba }}px; --mb: {{ b.espacio_abajo }}px;{% if b.color != blank and b.color != 'rgba(0,0,0,0)' %} --color: {{ b.color }};{% endif %} }
-            @media (max-width: 749px) { {{ bsel }} { --mt: {{ b.m_espacio_arriba }}px; --mb: {{ b.m_espacio_abajo }}px; } }
-          </style>
           {%- if b.alineacion == 'texto' -%}
-            <div class="ayp-row ayp-divisor {{ bc }}" {{ block.shopify_attributes }}><div class="ayp-vacio"></div><hr></div>
+            <div class="ayp-row ayp-divisor ayp-blk {{ bc }}" style="--mt-d: {{ b.espacio_arriba }}px; --mt-m: {{ b.m_espacio_arriba }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --grosor: {{ b.grosor }}px; --ancho: {{ b.ancho }}%;{% if b.color != blank and b.color != 'rgba(0,0,0,0)' %} --color: {{ b.color }};{% endif %}" {{ block.shopify_attributes }}><div class="ayp-vacio"></div><hr></div>
           {%- else -%}
-            <div class="ayp-divisor {{ bc }}" {{ block.shopify_attributes }}><hr></div>
+            <div class="ayp-divisor ayp-blk {{ bc }}" style="--mt-d: {{ b.espacio_arriba }}px; --mt-m: {{ b.m_espacio_arriba }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --grosor: {{ b.grosor }}px; --ancho: {{ b.ancho }}%;{% if b.color != blank and b.color != 'rgba(0,0,0,0)' %} --color: {{ b.color }};{% endif %}" {{ block.shopify_attributes }}><hr></div>
           {%- endif -%}
 
         {%- when 'espaciador' -%}
-          <style>
-            {{ bsel }} { height: {{ b.alto }}px; }
-            @media (max-width: 749px) { {{ bsel }} { height: {{ b.alto_movil }}px; } }
-          </style>
-          <div class="{{ bc }}" {{ block.shopify_attributes }}></div>
+          <div class="ayp-esp ayp-blk {{ bc }}" style="--h-d: {{ b.alto }}px; --h-m: {{ b.alto_movil }}px;" {{ block.shopify_attributes }}></div>
 
       {%- endcase -%}
     {%- endfor -%}
