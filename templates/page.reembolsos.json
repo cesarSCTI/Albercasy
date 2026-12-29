@@ -20,8 +20,8 @@
         "slider_list_zdREhG": {
           "type": "slider_list",
           "settings": {
-            "image": "shopify://shop_images/Politicas_de_Privacidad_junto_a_la_Piscina.png",
-            "image_mobile": "shopify://shop_images/Privacidad_junto_a_la_piscina.png",
+            "image": "shopify://shop_images/Reembolsos_y_garantias_junto_a_la_piscina.png",
+            "image_mobile": "shopify://shop_images/Reembolsos_y_garantias_junto_a_la_piscina_1.png",
             "banner_link": "",
             "position": "left",
             "imgpositionvertical": "center",
@@ -37,7 +37,7 @@
             "info_point": "100",
             "info_point_v": "-20",
             "info_point_mobile": "130",
-            "info_point_v_mobile": "-500",
+            "info_point_v_mobile": "-525",
             "textbackground_s": false,
             "textbackground_r": 6,
             "textbackground_c": "#000000",
@@ -130,11 +130,63 @@
     "politicas_ayp_gMhjK4": {
       "type": "politicas-ayp",
       "blocks": {
+        "tarjetas_weRTy9": {
+          "type": "tarjetas",
+          "settings": {
+            "etiqueta": "¿Qué necesitas?",
+            "titulo_1": "Cambio o devolución",
+            "texto_1": "Producto dañado en el envío o pedido incompleto",
+            "enlace_1": "",
+            "titulo_2": "Garantía por falla",
+            "texto_2": "Tu equipo presenta un defecto",
+            "enlace_2": "",
+            "titulo_3": "Cancelar un pedido",
+            "texto_3": "Cuándo sí y cuándo no es posible",
+            "enlace_3": "",
+            "titulo_4": "Contacto",
+            "texto_4": "Teléfono, WhatsApp y correo",
+            "enlace_4": "",
+            "radio": 20,
+            "fs_etiqueta": 13,
+            "largo_linea": 30,
+            "fs_titulo": 18,
+            "fs": 14,
+            "espacio_arriba": 0,
+            "espacio_abajo": 40,
+            "espacio_etiqueta": 15,
+            "espacio_tarjetas": 10,
+            "espacio_interno": 8,
+            "relleno_v": 24,
+            "relleno_h": 24,
+            "m_fs_titulo": 16,
+            "m_fs": 12,
+            "m_espacio_arriba": 0,
+            "m_espacio_abajo": 40,
+            "m_espacio_etiqueta": 12,
+            "m_espacio_tarjetas": 10,
+            "m_espacio_interno": 8,
+            "m_relleno_v": 20,
+            "m_relleno_h": 20
+          }
+        },
+        "divisor_if3QNR": {
+          "type": "divisor",
+          "settings": {
+            "alineacion": "completo",
+            "ancho": 100,
+            "grosor": 1,
+            "color": "#e7e1d4",
+            "espacio_arriba": 40,
+            "espacio_abajo": 40,
+            "m_espacio_arriba": 30,
+            "m_espacio_abajo": 30
+          }
+        },
         "encabezado_wMFezY": {
           "type": "encabezado",
           "settings": {
             "numero": "01",
-            "titulo": "Responsable de tus datos",
+            "titulo": "Cambios y devoluciones",
             "ancla": "",
             "mayusculas": true,
             "con_serif": false,
@@ -152,10 +204,41 @@
             "m_espacio_abajo": 14
           }
         },
+        "alerta_UPpXYV": {
+          "type": "alerta",
+          "settings": {
+            "contenido": "<p><strong>Importante:</strong> no hay cambios ni devoluciones por compra de producto incorrecto.</p>",
+            "lh": 160,
+            "radio": 12,
+            "fs": 15,
+            "espacio_abajo": 15,
+            "relleno_v": 15,
+            "relleno_h": 20,
+            "espacio_parrafos": 10,
+            "m_fs": 13,
+            "m_espacio_abajo": 12,
+            "m_relleno_v": 12,
+            "m_relleno_h": 15,
+            "m_espacio_parrafos": 10
+          }
+        },
+        "subtitulo_KbVFdD": {
+          "type": "subtitulo",
+          "settings": {
+            "texto": "¿Cuándo aplica?",
+            "fw": "700",
+            "fs": 15,
+            "espacio_arriba": 5,
+            "espacio_abajo": 11,
+            "m_fs": 13,
+            "m_espacio_arriba": 5,
+            "m_espacio_abajo": 10
+          }
+        },
         "texto_yXnqcM": {
           "type": "texto",
           "settings": {
-            "contenido": "<p>PROVEEDORA DE EQUIPOS PARA EL AGUA Y PUNTO, S.A. de C.V. («Albercas y Punto»), con domicilio en Edificio A, Av. Constitución 2080-Local 07, Residencial Hacienda el Volantin, 28017 Colima, Col., es responsable del tratamiento y la protección de tus datos personales.</p>",
+            "contenido": "<ul><li>Cuando el paquete llega con daño físico causado por la paquetería.</li><li>Cuando falta algún producto en tu pedido.</li><li>Cuando hubo un error en tu pedido y se entregó un producto equivocado.</li></ul>",
             "gris": false,
             "lh": 165,
             "fs": 15,
@@ -168,7 +251,65 @@
             "m_espacio_lista": 4
           }
         },
-        "divisor_if3QNR": {
+        "subtitulo_jnJad3": {
+          "type": "subtitulo",
+          "settings": {
+            "texto": "Plazo y condiciones",
+            "fw": "700",
+            "fs": 15,
+            "espacio_arriba": 5,
+            "espacio_abajo": 11,
+            "m_fs": 13,
+            "m_espacio_arriba": 5,
+            "m_espacio_abajo": 10
+          }
+        },
+        "texto_zhtttC": {
+          "type": "texto",
+          "settings": {
+            "contenido": "<ul><li><strong>Entrega por paquetería:</strong> tienes 24 horas a partir de que recibes el paquete para reportarlo. Después de ese plazo no procede ningún cambio ni reclamación.</li><li><strong>Recolección en bodega:</strong> revisa tu pedido al recogerlo; una vez recibido, no proceden reclamaciones.</li><li>El equipo debe estar sin usar, sin instalar ni manipular, completo y en su empaque original.</li></ul>",
+            "gris": false,
+            "lh": 165,
+            "fs": 15,
+            "espacio_parrafos": 12,
+            "espacio_abajo": 10,
+            "espacio_lista": 4,
+            "m_fs": 13,
+            "m_espacio_parrafos": 10,
+            "m_espacio_abajo": 9,
+            "m_espacio_lista": 4
+          }
+        },
+        "subtitulo_eiT7aa": {
+          "type": "subtitulo",
+          "settings": {
+            "texto": "Procedimiento de solicitud",
+            "fw": "700",
+            "fs": 15,
+            "espacio_arriba": 5,
+            "espacio_abajo": 11,
+            "m_fs": 13,
+            "m_espacio_arriba": 5,
+            "m_espacio_abajo": 10
+          }
+        },
+        "texto_iGrtNx": {
+          "type": "texto",
+          "settings": {
+            "contenido": "<p>Para iniciar una solicitud de devolución, comunícate con tu asesora de ventas dentro de las primeras 24 horas posteriores a la recepción de tu pedido. A través de ella recibirás la información y el acompañamiento necesarios para la revisión y gestión de tu solicitud.</p><p>En algunos casos puede generarse un cargo por manejo de materiales y gastos administrativos, que te informaremos al momento de revisar tu solicitud.</p>",
+            "gris": false,
+            "lh": 165,
+            "fs": 15,
+            "espacio_parrafos": 12,
+            "espacio_abajo": 10,
+            "espacio_lista": 4,
+            "m_fs": 13,
+            "m_espacio_parrafos": 10,
+            "m_espacio_abajo": 9,
+            "m_espacio_lista": 4
+          }
+        },
+        "divisor_XiFgxM": {
           "type": "divisor",
           "settings": {
             "alineacion": "completo",
@@ -185,7 +326,7 @@
           "type": "encabezado",
           "settings": {
             "numero": "02",
-            "titulo": "Datos que recabamos",
+            "titulo": "Cancelaciones",
             "ancla": "",
             "mayusculas": true,
             "con_serif": false,
@@ -206,7 +347,7 @@
         "texto_9bxMha": {
           "type": "texto",
           "settings": {
-            "contenido": "<p>En Albercas y Punto recabamos tus datos a través de formularios de contacto, cotizaciones o procesos de compra en cualquiera de nuestros medios oficiales. Los datos son:</p><ul><li><strong>Identificación y contacto:</strong> nombre completo, correo electrónico y teléfono.</li><li><strong>Envío:</strong> dirección de entrega.</li><li><strong>Facturación:</strong> nombre o razón social, domicilio fiscal, uso del CFDI y constancia de situación fiscal.</li><li><strong>Pago:</strong> datos de pago (tarjetas o cuentas bancarias).</li><li><strong>Navegación:</strong> dirección IP, tipo de dispositivo y páginas visitadas, mediante cookies y herramientas de analítica.</li></ul>",
+            "contenido": "<ul><li><strong>Accesorios a medida:</strong> no se pueden cancelar una vez que aceptaste el tiempo de fabricación que te informó tu asesor.</li><li><strong>Pedidos ya enviados:</strong> no se pueden cancelar; aplica el proceso de cambios y devoluciones.</li></ul>",
             "gris": false,
             "lh": 165,
             "fs": 15,
@@ -236,7 +377,7 @@
           "type": "encabezado",
           "settings": {
             "numero": "03",
-            "titulo": "Para qué los usamos",
+            "titulo": "Garantías",
             "ancla": "",
             "mayusculas": true,
             "con_serif": false,
@@ -254,23 +395,10 @@
             "m_espacio_abajo": 14
           }
         },
-        "subtitulo_KbVFdD": {
-          "type": "subtitulo",
-          "settings": {
-            "texto": "Finalidades necesarias para atenderte",
-            "fw": "700",
-            "fs": 15,
-            "espacio_arriba": 5,
-            "espacio_abajo": 11,
-            "m_fs": 13,
-            "m_espacio_arriba": 5,
-            "m_espacio_abajo": 10
-          }
-        },
         "texto_edyAhi": {
           "type": "texto",
           "settings": {
-            "contenido": "<ul><li>Procesar cotizaciones, pedidos y pagos.</li><li>Gestionar envíos, entregas y recolecciones en bodega.</li><li>Emitir tus facturas.</li><li>Atender dudas, cambios, devoluciones y garantías.</li><li>Cumplir con nuestras obligaciones legales.</li></ul>",
+            "contenido": "<p>Las garantías de los productos comercializados están respaldadas por sus respectivos fabricantes, quienes son responsables de evaluar las solicitudes y emitir el dictamen correspondiente. El plazo estimado para recibir una respuesta inicial o la solicitud de pruebas adicionales es de <strong>7 a 10 días hábiles</strong>. Durante este proceso, facilitaremos la comunicación entre el cliente y el fabricante, gestionando el envío de la información y las evidencias requeridas.</p><ul><li>Para iniciar el proceso de garantía, brindaremos al cliente asesoría y acompañamiento sobre las pruebas, verificaciones y revisiones que deberá realizar su técnico instalador, conforme a los requerimientos del fabricante. Nuestra actividad comercial se especializa en el suministro de equipos e insumos, por lo que no comprende la fabricación ni la instalación de los productos comercializados.</li><li>La integración de las evidencias y pruebas solicitadas por el fabricante es indispensable para la evaluación de la garantía. En caso de que la información proporcionada sea insuficiente, la generación del folio y la continuidad del procedimiento podrán quedar pendientes hasta contar con los elementos necesarios para su revisión.</li></ul>",
             "gris": false,
             "lh": 165,
             "fs": 15,
@@ -283,10 +411,10 @@
             "m_espacio_lista": 4
           }
         },
-        "subtitulo_jnJad3": {
+        "subtitulo_Ea7Xqc": {
           "type": "subtitulo",
           "settings": {
-            "texto": "Finalidades secundarias",
+            "texto": "Para conservar tu garantía",
             "fw": "700",
             "fs": 15,
             "espacio_arriba": 5,
@@ -299,7 +427,7 @@
         "texto_33jEjR": {
           "type": "texto",
           "settings": {
-            "contenido": "<ul><li>Envío de promociones y boletines, con tu consentimiento.</li><li>Encuestas de satisfacción.</li><li>Análisis estadístico y de mercado.</li><li>Personalización del sitio web.</li></ul><p>Si no deseas que tus datos se usen para fines secundarios, puedes indicarlo enviando un correo a <a href=\"mailto:hola@albercasy.mx\">hola@albercasy.mx</a>.</p>",
+            "contenido": "<ul><li>Instala el equipo conforme a su manual y con un instalador calificado.</li><li>No abras ni manipules el equipo: si lo haces, pierdes la garantía por completo.</li></ul>",
             "gris": false,
             "lh": 165,
             "fs": 15,
@@ -310,6 +438,53 @@
             "m_espacio_parrafos": 10,
             "m_espacio_abajo": 9,
             "m_espacio_lista": 4
+          }
+        },
+        "subtitulo_TPEbn6": {
+          "type": "subtitulo",
+          "settings": {
+            "texto": "La garantía no cubre",
+            "fw": "700",
+            "fs": 15,
+            "espacio_arriba": 5,
+            "espacio_abajo": 11,
+            "m_fs": 13,
+            "m_espacio_arriba": 5,
+            "m_espacio_abajo": 10
+          }
+        },
+        "texto_bcRXGF": {
+          "type": "texto",
+          "settings": {
+            "contenido": "<ul><li>Partes eléctricas: reflectores, focos, capacitores, motores y compresores quemados o dañados por oxidación.</li><li>Materiales filtrantes y partes de desgaste.</li><li>Daños por mala instalación, mala operación o un uso distinto al recomendado.</li><li>Daños por mal manejo, maniobras de transporte, descargas eléctricas o cables modificados.</li><li>Equipos para interior instalados a la intemperie.</li><li>Gastos de envío, instalación o desinstalación, ni daños a propiedades o personas.</li></ul>",
+            "gris": false,
+            "lh": 165,
+            "fs": 15,
+            "espacio_parrafos": 12,
+            "espacio_abajo": 10,
+            "espacio_lista": 4,
+            "m_fs": 13,
+            "m_espacio_parrafos": 10,
+            "m_espacio_abajo": 9,
+            "m_espacio_lista": 4
+          }
+        },
+        "nota_7MwcG3": {
+          "type": "nota",
+          "settings": {
+            "contenido": "<p><strong>Nota:</strong> las presentes condiciones se aplicarán sin perjuicio de los derechos que correspondan al consumidor conforme a la legislación vigente.</p>",
+            "lh": 160,
+            "radio": 15,
+            "fs": 15,
+            "espacio_abajo": 0,
+            "relleno_v": 24,
+            "relleno_h": 24,
+            "espacio_parrafos": 12,
+            "m_fs": 13,
+            "m_espacio_abajo": 0,
+            "m_relleno_v": 20,
+            "m_relleno_h": 20,
+            "m_espacio_parrafos": 10
           }
         },
         "divisor_QC3xQD": {
@@ -329,227 +504,7 @@
           "type": "encabezado",
           "settings": {
             "numero": "04",
-            "titulo": "Con quién los compartimos",
-            "ancla": "",
-            "mayusculas": true,
-            "con_serif": false,
-            "fw_titulo": "500",
-            "ls_titulo": 20,
-            "mostrar_linea": true,
-            "largo_linea": 50,
-            "fs_numero": 40,
-            "fs_titulo": 18,
-            "espacio_arriba": 0,
-            "espacio_abajo": 15,
-            "m_fs_numero": 30,
-            "m_fs_titulo": 13,
-            "m_espacio_arriba": 0,
-            "m_espacio_abajo": 14
-          }
-        },
-        "texto_3pPBP7": {
-          "type": "texto",
-          "settings": {
-            "contenido": "<p>Solo compartimos lo necesario para cumplir las finalidades anteriores:</p><ul><li>Empresas de paquetería, para entregar tu pedido.</li><li>Nuestra plataforma de tienda en línea y los procesadores de pago.</li><li>Fabricantes, cuando tramitamos una garantía.</li><li>Proveedores de analítica y publicidad (Google, Microsoft y Meta).</li><li>Autoridades, cuando la ley lo requiera.</li></ul>",
-            "gris": false,
-            "lh": 165,
-            "fs": 15,
-            "espacio_parrafos": 12,
-            "espacio_abajo": 10,
-            "espacio_lista": 4,
-            "m_fs": 13,
-            "m_espacio_parrafos": 10,
-            "m_espacio_abajo": 9,
-            "m_espacio_lista": 4
-          }
-        },
-        "divisor_hdGrn4": {
-          "type": "divisor",
-          "settings": {
-            "alineacion": "completo",
-            "ancho": 100,
-            "grosor": 1,
-            "color": "#e7e1d4",
-            "espacio_arriba": 40,
-            "espacio_abajo": 40,
-            "m_espacio_arriba": 30,
-            "m_espacio_abajo": 30
-          }
-        },
-        "encabezado_whjGD9": {
-          "type": "encabezado",
-          "settings": {
-            "numero": "05",
-            "titulo": "Nuestro compromiso con tu privacidad",
-            "ancla": "",
-            "mayusculas": true,
-            "con_serif": false,
-            "fw_titulo": "500",
-            "ls_titulo": 20,
-            "mostrar_linea": true,
-            "largo_linea": 50,
-            "fs_numero": 40,
-            "fs_titulo": 18,
-            "espacio_arriba": 0,
-            "espacio_abajo": 15,
-            "m_fs_numero": 30,
-            "m_fs_titulo": 13,
-            "m_espacio_arriba": 0,
-            "m_espacio_abajo": 14
-          }
-        },
-        "texto_zhtttC": {
-          "type": "texto",
-          "settings": {
-            "contenido": "<p>La seguridad y confidencialidad de tu información personal son una prioridad para nosotros. Por esta razón, adoptamos medidas de protección administrativas, técnicas y físicas destinadas a prevenir cualquier acceso, uso, modificación, pérdida, destrucción o tratamiento no autorizado de tus datos personales..</p>",
-            "gris": false,
-            "lh": 165,
-            "fs": 15,
-            "espacio_parrafos": 12,
-            "espacio_abajo": 10,
-            "espacio_lista": 4,
-            "m_fs": 13,
-            "m_espacio_parrafos": 10,
-            "m_espacio_abajo": 9,
-            "m_espacio_lista": 4
-          }
-        },
-        "divisor_agF6mK": {
-          "type": "divisor",
-          "settings": {
-            "alineacion": "completo",
-            "ancho": 100,
-            "grosor": 1,
-            "color": "#e7e1d4",
-            "espacio_arriba": 40,
-            "espacio_abajo": 40,
-            "m_espacio_arriba": 30,
-            "m_espacio_abajo": 30
-          }
-        },
-        "encabezado_emxRUa": {
-          "type": "encabezado",
-          "settings": {
-            "numero": "06",
-            "titulo": "Tus derechos (ARCO)",
-            "ancla": "",
-            "mayusculas": true,
-            "con_serif": false,
-            "fw_titulo": "500",
-            "ls_titulo": 20,
-            "mostrar_linea": true,
-            "largo_linea": 50,
-            "fs_numero": 40,
-            "fs_titulo": 18,
-            "espacio_arriba": 0,
-            "espacio_abajo": 15,
-            "m_fs_numero": 30,
-            "m_fs_titulo": 13,
-            "m_espacio_arriba": 0,
-            "m_espacio_abajo": 14
-          }
-        },
-        "texto_8DrTVh": {
-          "type": "texto",
-          "settings": {
-            "contenido": "<p>Puedes solicitar <strong>acceso</strong> a tus datos, su <strong>rectificación</strong> o <strong>cancelación</strong>, u <strong>oponerte</strong> a su uso.</p>",
-            "gris": false,
-            "lh": 165,
-            "fs": 15,
-            "espacio_parrafos": 12,
-            "espacio_abajo": 10,
-            "espacio_lista": 4,
-            "m_fs": 13,
-            "m_espacio_parrafos": 10,
-            "m_espacio_abajo": 9,
-            "m_espacio_lista": 4
-          }
-        },
-        "pasos_9CtWfF": {
-          "type": "pasos",
-          "settings": {
-            "contenido": "<ol><li>Envía tu solicitud a <a href=\"mailto:hola@albercasy.mx\">hola@albercasy.mx</a>.</li><li>Incluye tu nombre completo, una copia de tu identificación oficial, una descripción clara de tu solicitud y un medio para responderte.</li><li>Puedes solicitar el formato ARCO por el mismo medio.</li></ol>",
-            "lh": 160,
-            "separacion_circulo": 12,
-            "fs": 15,
-            "circulo": 30,
-            "espacio_pasos": 10,
-            "espacio_abajo": 12,
-            "m_fs": 13,
-            "m_circulo": 25,
-            "m_espacio_pasos": 10,
-            "m_espacio_abajo": 10
-          }
-        },
-        "divisor_wMCCjJ": {
-          "type": "divisor",
-          "settings": {
-            "alineacion": "completo",
-            "ancho": 100,
-            "grosor": 1,
-            "color": "#e7e1d4",
-            "espacio_arriba": 40,
-            "espacio_abajo": 40,
-            "m_espacio_arriba": 30,
-            "m_espacio_abajo": 30
-          }
-        },
-        "encabezado_KyhCJr": {
-          "type": "encabezado",
-          "settings": {
-            "numero": "07",
-            "titulo": "Cambios a este aviso",
-            "ancla": "",
-            "mayusculas": true,
-            "con_serif": false,
-            "fw_titulo": "500",
-            "ls_titulo": 20,
-            "mostrar_linea": true,
-            "largo_linea": 50,
-            "fs_numero": 40,
-            "fs_titulo": 18,
-            "espacio_arriba": 0,
-            "espacio_abajo": 15,
-            "m_fs_numero": 30,
-            "m_fs_titulo": 13,
-            "m_espacio_arriba": 0,
-            "m_espacio_abajo": 14
-          }
-        },
-        "texto_iGrtNx": {
-          "type": "texto",
-          "settings": {
-            "contenido": "<p>Si actualizamos este aviso, publicaremos la nueva versión en esta página con su fecha de actualización&nbsp;</p>",
-            "gris": false,
-            "lh": 165,
-            "fs": 15,
-            "espacio_parrafos": 12,
-            "espacio_abajo": 10,
-            "espacio_lista": 4,
-            "m_fs": 13,
-            "m_espacio_parrafos": 10,
-            "m_espacio_abajo": 9,
-            "m_espacio_lista": 4
-          }
-        },
-        "divisor_EkU9VE": {
-          "type": "divisor",
-          "settings": {
-            "alineacion": "completo",
-            "ancho": 100,
-            "grosor": 1,
-            "color": "#e7e1d4",
-            "espacio_arriba": 40,
-            "espacio_abajo": 40,
-            "m_espacio_arriba": 30,
-            "m_espacio_abajo": 30
-          }
-        },
-        "encabezado_cDUmqW": {
-          "type": "encabezado",
-          "settings": {
-            "numero": "08",
-            "titulo": "Contacto",
+            "titulo": "Aclaraciones y contacto",
             "ancla": "",
             "mayusculas": true,
             "con_serif": false,
@@ -570,7 +525,7 @@
         "texto_GVWJTK": {
           "type": "texto",
           "settings": {
-            "contenido": "<p>Si tienes dudas sobre este aviso o sobre el uso de tus datos:</p>",
+            "contenido": "<p>Si tienes una duda o reclamación sobre tu compra o el sitio, buscamos resolverla contigo de forma amistosa:</p>",
             "gris": false,
             "lh": 165,
             "fs": 15,
@@ -586,12 +541,12 @@
         "contacto_94NJkw": {
           "type": "contacto",
           "settings": {
-            "etiqueta_1": "Correo",
-            "valor_1": "<p><a href=\"mailto:hola@albercasy.mx\">hola@albercasy.mx</a></p>",
-            "etiqueta_2": "Teléfono y WhatsApp",
-            "valor_2": "<p><a href=\"tel:+523126890164\">+52 312 689 0164</a></p><p><a href=\"https://wa.me/523122015705\">WhatsApp +52 312 201 5705</a></p>",
-            "etiqueta_3": "Domicilio",
-            "valor_3": "<p>Edificio A, Av. Constitución 2080-Local 07, Residencial Hacienda el Volantin, 28017 Colima, Col.</p>",
+            "etiqueta_1": "ATENCIÓN A CLIENTES",
+            "valor_1": "<p><a href=\"tel:+523126890164\">+52 312 689 0164</a></p>",
+            "etiqueta_2": "WHATSAPP",
+            "valor_2": "<p><a href=\"https://wa.me/523122015705\">+52 312 201 5705</a></p>",
+            "etiqueta_3": "CORREO",
+            "valor_3": "<p><a href=\"mailto:hola@albercasy.mx\">hola@albercasy.mx</a></p>",
             "horario": "",
             "radio": 15,
             "fs_etiqueta": 14,
@@ -628,72 +583,35 @@
             "m_espacio_abajo": 9,
             "m_espacio_lista": 4
           }
-        },
-        "cierre_GKHaUk": {
-          "type": "cierre",
-          "settings": {
-            "titulo": "En Albercas y Punto cuidamos tu privacidad",
-            "texto": "<p>El uso de nuestro sitio implica su conocimiento del contenido de este Aviso de Privacidad. Nos reservamos el derecho de modificar este aviso. Los cambios se notificarán en nuestra página web o vía correo electrónico, si así lo requiere la ley.</p>",
-            "boton_texto": "",
-            "boton_enlace": "",
-            "radio": 20,
-            "lh": 150,
-            "boton_alto": 32,
-            "boton_relleno": 30,
-            "boton_fs": 15,
-            "boton_radio": 8,
-            "fs_titulo": 20,
-            "fs": 15,
-            "espacio_arriba": 50,
-            "espacio_abajo": 10,
-            "espacio_titulo": 8,
-            "espacio_parrafos": 0,
-            "espacio_boton": 16,
-            "relleno_v": 24,
-            "relleno_h": 24,
-            "m_fs_titulo": 18,
-            "m_fs": 13,
-            "m_espacio_arriba": 40,
-            "m_espacio_abajo": 10,
-            "m_espacio_titulo": 8,
-            "m_espacio_parrafos": 0,
-            "m_espacio_boton": 14,
-            "m_relleno_v": 20,
-            "m_relleno_h": 20
-          }
         }
       },
       "block_order": [
-        "encabezado_wMFezY",
-        "texto_yXnqcM",
+        "tarjetas_weRTy9",
         "divisor_if3QNR",
+        "encabezado_wMFezY",
+        "alerta_UPpXYV",
+        "subtitulo_KbVFdD",
+        "texto_yXnqcM",
+        "subtitulo_jnJad3",
+        "texto_zhtttC",
+        "subtitulo_eiT7aa",
+        "texto_iGrtNx",
+        "divisor_XiFgxM",
         "encabezado_qNG6rr",
         "texto_9bxMha",
         "divisor_tieLRV",
         "encabezado_kCL6UB",
-        "subtitulo_KbVFdD",
         "texto_edyAhi",
-        "subtitulo_jnJad3",
+        "subtitulo_Ea7Xqc",
         "texto_33jEjR",
+        "subtitulo_TPEbn6",
+        "texto_bcRXGF",
+        "nota_7MwcG3",
         "divisor_QC3xQD",
         "encabezado_ARGE4A",
-        "texto_3pPBP7",
-        "divisor_hdGrn4",
-        "encabezado_whjGD9",
-        "texto_zhtttC",
-        "divisor_agF6mK",
-        "encabezado_emxRUa",
-        "texto_8DrTVh",
-        "pasos_9CtWfF",
-        "divisor_wMCCjJ",
-        "encabezado_KyhCJr",
-        "texto_iGrtNx",
-        "divisor_EkU9VE",
-        "encabezado_cDUmqW",
         "texto_GVWJTK",
         "contacto_94NJkw",
-        "texto_rKPXUp",
-        "cierre_GKHaUk"
+        "texto_rKPXUp"
       ],
       "name": "Políticas AyP",
       "settings": {
