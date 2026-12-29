@@ -145,7 +145,7 @@
             "fs_numero": 40,
             "fs_titulo": 18,
             "espacio_arriba": 0,
-            "espacio_abajo": 10,
+            "espacio_abajo": 15,
             "m_fs_numero": 30,
             "m_fs_titulo": 13,
             "m_espacio_arriba": 0,
@@ -172,7 +172,7 @@
             "alineacion": "completo",
             "ancho": 100,
             "grosor": 1,
-            "color": "#E7E1D4",
+            "color": "#e7e1d4",
             "espacio_arriba": 40,
             "espacio_abajo": 40,
             "m_espacio_arriba": 30,
@@ -194,7 +194,7 @@
             "fs_numero": 40,
             "fs_titulo": 18,
             "espacio_arriba": 0,
-            "espacio_abajo": 10,
+            "espacio_abajo": 15,
             "m_fs_numero": 30,
             "m_fs_titulo": 13,
             "m_espacio_arriba": 0,
@@ -221,7 +221,7 @@
             "alineacion": "completo",
             "ancho": 100,
             "grosor": 1,
-            "color": "#E7E1D4",
+            "color": "#e7e1d4",
             "espacio_arriba": 40,
             "espacio_abajo": 40,
             "m_espacio_arriba": 30,
@@ -243,7 +243,7 @@
             "fs_numero": 40,
             "fs_titulo": 18,
             "espacio_arriba": 0,
-            "espacio_abajo": 10,
+            "espacio_abajo": 15,
             "m_fs_numero": 30,
             "m_fs_titulo": 13,
             "m_espacio_arriba": 0,
@@ -255,12 +255,12 @@
           "settings": {
             "texto": "Finalidades necesarias para atenderte",
             "fw": "700",
-            "fs": 14,
-            "espacio_arriba": 0,
-            "espacio_abajo": 0,
-            "m_fs": 14,
-            "m_espacio_arriba": 6,
-            "m_espacio_abajo": 8
+            "fs": 15,
+            "espacio_arriba": 5,
+            "espacio_abajo": 11,
+            "m_fs": 13,
+            "m_espacio_arriba": 5,
+            "m_espacio_abajo": 10
           }
         },
         "texto_edyAhi": {
@@ -277,6 +277,19 @@
             "m_espacio_abajo": 9
           }
         },
+        "subtitulo_jnJad3": {
+          "type": "subtitulo",
+          "settings": {
+            "texto": "Finalidades secundarias",
+            "fw": "700",
+            "fs": 15,
+            "espacio_arriba": 5,
+            "espacio_abajo": 11,
+            "m_fs": 13,
+            "m_espacio_arriba": 5,
+            "m_espacio_abajo": 10
+          }
+        },
         "texto_33jEjR": {
           "type": "texto",
           "settings": {
@@ -290,6 +303,285 @@
             "m_espacio_parrafos": 10,
             "m_espacio_abajo": 9
           }
+        },
+        "divisor_QC3xQD": {
+          "type": "divisor",
+          "settings": {
+            "alineacion": "completo",
+            "ancho": 100,
+            "grosor": 1,
+            "color": "#e7e1d4",
+            "espacio_arriba": 40,
+            "espacio_abajo": 40,
+            "m_espacio_arriba": 30,
+            "m_espacio_abajo": 30
+          }
+        },
+        "encabezado_ARGE4A": {
+          "type": "encabezado",
+          "settings": {
+            "numero": "04",
+            "titulo": "Con quién los compartimos",
+            "ancla": "",
+            "mayusculas": true,
+            "con_serif": false,
+            "fw_titulo": "500",
+            "ls_titulo": 20,
+            "mostrar_linea": true,
+            "largo_linea": 50,
+            "fs_numero": 40,
+            "fs_titulo": 18,
+            "espacio_arriba": 0,
+            "espacio_abajo": 15,
+            "m_fs_numero": 30,
+            "m_fs_titulo": 13,
+            "m_espacio_arriba": 0,
+            "m_espacio_abajo": 14
+          }
+        },
+        "texto_3pPBP7": {
+          "type": "texto",
+          "settings": {
+            "contenido": "<p>Solo compartimos lo necesario para cumplir las finalidades anteriores:</p><ul><li>Empresas de paquetería, para entregar tu pedido.</li><li>Nuestra plataforma de tienda en línea y los procesadores de pago.</li><li>Fabricantes, cuando tramitamos una garantía.</li><li>Proveedores de analítica y publicidad (Google, Microsoft y Meta).</li><li>Autoridades, cuando la ley lo requiera.</li></ul>",
+            "gris": false,
+            "lh": 165,
+            "fs": 15,
+            "espacio_parrafos": 12,
+            "espacio_abajo": 10,
+            "m_fs": 13,
+            "m_espacio_parrafos": 10,
+            "m_espacio_abajo": 9
+          }
+        },
+        "divisor_hdGrn4": {
+          "type": "divisor",
+          "settings": {
+            "alineacion": "completo",
+            "ancho": 100,
+            "grosor": 1,
+            "color": "#e7e1d4",
+            "espacio_arriba": 40,
+            "espacio_abajo": 40,
+            "m_espacio_arriba": 30,
+            "m_espacio_abajo": 30
+          }
+        },
+        "encabezado_whjGD9": {
+          "type": "encabezado",
+          "settings": {
+            "numero": "05",
+            "titulo": "Nuestro compromiso con tu privacidad",
+            "ancla": "",
+            "mayusculas": true,
+            "con_serif": false,
+            "fw_titulo": "500",
+            "ls_titulo": 20,
+            "mostrar_linea": true,
+            "largo_linea": 50,
+            "fs_numero": 40,
+            "fs_titulo": 18,
+            "espacio_arriba": 0,
+            "espacio_abajo": 15,
+            "m_fs_numero": 30,
+            "m_fs_titulo": 13,
+            "m_espacio_arriba": 0,
+            "m_espacio_abajo": 14
+          }
+        },
+        "texto_zhtttC": {
+          "type": "texto",
+          "settings": {
+            "contenido": "<p>La seguridad y confidencialidad de tu información personal son una prioridad para nosotros. Por esta razón, adoptamos medidas de protección administrativas, técnicas y físicas destinadas a prevenir cualquier acceso, uso, modificación, pérdida, destrucción o tratamiento no autorizado de tus datos personales..</p>",
+            "gris": false,
+            "lh": 165,
+            "fs": 15,
+            "espacio_parrafos": 12,
+            "espacio_abajo": 10,
+            "m_fs": 13,
+            "m_espacio_parrafos": 10,
+            "m_espacio_abajo": 9
+          }
+        },
+        "divisor_agF6mK": {
+          "type": "divisor",
+          "settings": {
+            "alineacion": "completo",
+            "ancho": 100,
+            "grosor": 1,
+            "color": "#e7e1d4",
+            "espacio_arriba": 40,
+            "espacio_abajo": 40,
+            "m_espacio_arriba": 30,
+            "m_espacio_abajo": 30
+          }
+        },
+        "encabezado_emxRUa": {
+          "type": "encabezado",
+          "settings": {
+            "numero": "06",
+            "titulo": "Tus derechos (ARCO)",
+            "ancla": "",
+            "mayusculas": true,
+            "con_serif": false,
+            "fw_titulo": "500",
+            "ls_titulo": 20,
+            "mostrar_linea": true,
+            "largo_linea": 50,
+            "fs_numero": 40,
+            "fs_titulo": 18,
+            "espacio_arriba": 0,
+            "espacio_abajo": 15,
+            "m_fs_numero": 30,
+            "m_fs_titulo": 13,
+            "m_espacio_arriba": 0,
+            "m_espacio_abajo": 14
+          }
+        },
+        "texto_8DrTVh": {
+          "type": "texto",
+          "settings": {
+            "contenido": "<p>Puedes solicitar <strong>acceso</strong> a tus datos, su <strong>rectificación</strong> o <strong>cancelación</strong>, u <strong>oponerte</strong> a su uso.</p>",
+            "gris": false,
+            "lh": 165,
+            "fs": 15,
+            "espacio_parrafos": 12,
+            "espacio_abajo": 10,
+            "m_fs": 13,
+            "m_espacio_parrafos": 10,
+            "m_espacio_abajo": 9
+          }
+        },
+        "pasos_9CtWfF": {
+          "type": "pasos",
+          "settings": {
+            "contenido": "<ol><li>Envía tu solicitud a <a href=\"mailto:hola@albercasy.mx\">hola@albercasy.mx</a>.</li><li>Incluye tu nombre completo, una copia de tu identificación oficial, una descripción clara de tu solicitud y un medio para responderte.</li><li>Puedes solicitar el formato ARCO por el mismo medio.</li></ol>",
+            "lh": 160,
+            "fs": 15,
+            "circulo": 30,
+            "espacio_pasos": 10,
+            "espacio_abajo": 12,
+            "m_fs": 13,
+            "m_circulo": 25,
+            "m_espacio_pasos": 10,
+            "m_espacio_abajo": 10
+          }
+        },
+        "divisor_wMCCjJ": {
+          "type": "divisor",
+          "settings": {
+            "alineacion": "completo",
+            "ancho": 100,
+            "grosor": 1,
+            "color": "#e7e1d4",
+            "espacio_arriba": 40,
+            "espacio_abajo": 40,
+            "m_espacio_arriba": 30,
+            "m_espacio_abajo": 30
+          }
+        },
+        "encabezado_KyhCJr": {
+          "type": "encabezado",
+          "settings": {
+            "numero": "07",
+            "titulo": "Cambios a este aviso",
+            "ancla": "",
+            "mayusculas": true,
+            "con_serif": false,
+            "fw_titulo": "500",
+            "ls_titulo": 20,
+            "mostrar_linea": true,
+            "largo_linea": 50,
+            "fs_numero": 40,
+            "fs_titulo": 18,
+            "espacio_arriba": 0,
+            "espacio_abajo": 15,
+            "m_fs_numero": 30,
+            "m_fs_titulo": 13,
+            "m_espacio_arriba": 0,
+            "m_espacio_abajo": 14
+          }
+        },
+        "texto_iGrtNx": {
+          "type": "texto",
+          "settings": {
+            "contenido": "<p>Si actualizamos este aviso, publicaremos la nueva versión en esta página con su fecha de actualización&nbsp;</p>",
+            "gris": false,
+            "lh": 165,
+            "fs": 15,
+            "espacio_parrafos": 12,
+            "espacio_abajo": 10,
+            "m_fs": 13,
+            "m_espacio_parrafos": 10,
+            "m_espacio_abajo": 9
+          }
+        },
+        "divisor_EkU9VE": {
+          "type": "divisor",
+          "settings": {
+            "alineacion": "completo",
+            "ancho": 100,
+            "grosor": 1,
+            "color": "#e7e1d4",
+            "espacio_arriba": 40,
+            "espacio_abajo": 40,
+            "m_espacio_arriba": 30,
+            "m_espacio_abajo": 30
+          }
+        },
+        "encabezado_cDUmqW": {
+          "type": "encabezado",
+          "settings": {
+            "numero": "08",
+            "titulo": "Contacto",
+            "ancla": "",
+            "mayusculas": true,
+            "con_serif": false,
+            "fw_titulo": "500",
+            "ls_titulo": 20,
+            "mostrar_linea": true,
+            "largo_linea": 50,
+            "fs_numero": 40,
+            "fs_titulo": 18,
+            "espacio_arriba": 0,
+            "espacio_abajo": 15,
+            "m_fs_numero": 30,
+            "m_fs_titulo": 13,
+            "m_espacio_arriba": 0,
+            "m_espacio_abajo": 14
+          }
+        },
+        "texto_GVWJTK": {
+          "type": "texto",
+          "settings": {
+            "contenido": "<p>Si tienes dudas sobre este aviso o sobre el uso de tus datos:</p>",
+            "gris": false,
+            "lh": 165,
+            "fs": 15,
+            "espacio_parrafos": 12,
+            "espacio_abajo": 10,
+            "m_fs": 13,
+            "m_espacio_parrafos": 10,
+            "m_espacio_abajo": 9
+          }
+        },
+        "contacto_94NJkw": {
+          "type": "contacto",
+          "settings": {
+            "etiqueta_1": "Correo",
+            "valor_1": "<p><a href=\"mailto:hola@albercasy.mx\">hola@albercasy.mx</a></p>",
+            "etiqueta_2": "Teléfono y WhatsApp",
+            "valor_2": "<p><a href=\"tel:+523126890164\">+52 312 689 0164</a></p><p><a href=\"https://wa.me/523122015705\">WhatsApp +52 312 201 5705</a></p>",
+            "etiqueta_3": "Domicilio",
+            "valor_3": "<p>Edificio A, Av. Constitución 2080-Local 07, Residencial Hacienda el Volantin, 28017 Colima, Col.</p>",
+            "horario": "Horario: lunes a viernes de 9:00 a 14:00 y de 15:00 a 18:00 h.",
+            "radio": 15,
+            "fs_etiqueta": 13,
+            "fs_horario": 15,
+            "fs": 15,
+            "espacio_abajo": 0,
+            "m_fs": 13,
+            "m_espacio_abajo": 10
+          }
         }
       },
       "block_order": [
@@ -302,7 +594,25 @@
         "encabezado_kCL6UB",
         "subtitulo_KbVFdD",
         "texto_edyAhi",
-        "texto_33jEjR"
+        "subtitulo_jnJad3",
+        "texto_33jEjR",
+        "divisor_QC3xQD",
+        "encabezado_ARGE4A",
+        "texto_3pPBP7",
+        "divisor_hdGrn4",
+        "encabezado_whjGD9",
+        "texto_zhtttC",
+        "divisor_agF6mK",
+        "encabezado_emxRUa",
+        "texto_8DrTVh",
+        "pasos_9CtWfF",
+        "divisor_wMCCjJ",
+        "encabezado_KyhCJr",
+        "texto_iGrtNx",
+        "divisor_EkU9VE",
+        "encabezado_cDUmqW",
+        "texto_GVWJTK",
+        "contacto_94NJkw"
       ],
       "name": "Políticas AyP",
       "settings": {
@@ -321,8 +631,8 @@
         "color_fondo": "#ffffff",
         "color_texto": "#2b2b2b",
         "color_titulos": "#161616",
-        "color_numero": "#A8853F",
-        "color_gris": "#5f5f5f",
+        "color_numero": "#a8853f",
+        "color_gris": "#161616",
         "color_dorado": "#c9a55c",
         "color_dorado_texto": "#8c6d2f",
         "color_oscuro": "#141414",
