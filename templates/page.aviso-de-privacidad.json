@@ -266,7 +266,7 @@
         "texto_edyAhi": {
           "type": "texto",
           "settings": {
-            "contenido": "<p>En Albercas y Punto recabamos tus datos a través de formularios de contacto, cotizaciones o procesos de compra en cualquiera de nuestros medios oficiales. Los datos son:</p><ul><li><strong>Identificación y contacto:</strong> nombre completo, correo electrónico y teléfono.</li><li><strong>Envío:</strong> dirección de entrega.</li><li><strong>Facturación:</strong> nombre o razón social, domicilio fiscal, uso del CFDI y constancia de situación fiscal.</li><li><strong>Pago:</strong> datos de pago (tarjetas o cuentas bancarias).</li><li><strong>Navegación:</strong> dirección IP, tipo de dispositivo y páginas visitadas, mediante cookies y herramientas de analítica.</li></ul>",
+            "contenido": "<ul><li>Procesar cotizaciones, pedidos y pagos.</li><li>Gestionar envíos, entregas y recolecciones en bodega.</li><li>Emitir tus facturas.</li><li>Atender dudas, cambios, devoluciones y garantías.</li><li>Cumplir con nuestras obligaciones legales.</li></ul>",
             "gris": false,
             "lh": 165,
             "fs": 15,
