@@ -57,9 +57,9 @@
   {{ sid }} .ayp-serif { font-family: var(--ayp-f-titulos); font-weight: 600; }
 
   /* Cada bloque guarda sus valores de escritorio (-d) y celular (-m) en su propio elemento */
-  {{ sid }} .ayp-blk { --fs: var(--fs-d); --t-fs: var(--t-fs-d); --num-fs: var(--num-fs-d); --h2-fs: var(--h2-fs-d); --mt: var(--mt-d); --mb: var(--mb-d); --sec-gap: var(--sec-gap-d); --h2-gap: var(--h2-gap-d); --p-gap: var(--p-gap-d); --paso-gap: var(--paso-gap-d); --dot: var(--dot-d); --h: var(--h-d); }
+  {{ sid }} .ayp-blk { --fs: var(--fs-d); --t-fs: var(--t-fs-d); --num-fs: var(--num-fs-d); --h2-fs: var(--h2-fs-d); --mt: var(--mt-d); --mb: var(--mb-d); --sec-gap: var(--sec-gap-d); --h2-gap: var(--h2-gap-d); --p-gap: var(--p-gap-d); --paso-gap: var(--paso-gap-d); --dot: var(--dot-d); --h: var(--h-d); --lbl-gap: var(--lbl-gap-d); --pad-y: var(--pad-y-d); --pad-x: var(--pad-x-d); --gap: var(--gap-d); --in-gap: var(--in-gap-d); --val-gap: var(--val-gap-d); --nota-gap: var(--nota-gap-d); --li-gap: var(--li-gap-d); }
   @media (max-width: 749px) {
-    {{ sid }} .ayp-blk { --fs: var(--fs-m); --t-fs: var(--t-fs-m); --num-fs: var(--num-fs-m); --h2-fs: var(--h2-fs-m); --mt: var(--mt-m); --mb: var(--mb-m); --sec-gap: var(--sec-gap-m); --h2-gap: var(--h2-gap-m); --p-gap: var(--p-gap-m); --paso-gap: var(--paso-gap-m); --dot: var(--dot-m); --h: var(--h-m); }
+    {{ sid }} .ayp-blk { --fs: var(--fs-m); --t-fs: var(--t-fs-m); --num-fs: var(--num-fs-m); --h2-fs: var(--h2-fs-m); --mt: var(--mt-m); --mb: var(--mb-m); --sec-gap: var(--sec-gap-m); --h2-gap: var(--h2-gap-m); --p-gap: var(--p-gap-m); --paso-gap: var(--paso-gap-m); --dot: var(--dot-m); --h: var(--h-m); --lbl-gap: var(--lbl-gap-m); --pad-y: var(--pad-y-m); --pad-x: var(--pad-x-m); --gap: var(--gap-m); --in-gap: var(--in-gap-m); --val-gap: var(--val-gap-m); --nota-gap: var(--nota-gap-m); --li-gap: var(--li-gap-m); }
   }
   {{ sid }} .ayp-esp { height: var(--h, 32px); }
 
@@ -82,23 +82,24 @@
   {{ sid }} .ayp-body { font-size: var(--fs, 16px); line-height: var(--lh, 1.65); }
   {{ sid }} .ayp-body p, {{ sid }} .ayp-body ul, {{ sid }} .ayp-body ol { margin: 0 0 var(--p-gap, 12px); }
   {{ sid }} .ayp-body ul, {{ sid }} .ayp-body ol { padding-left: 20px; }
-  {{ sid }} .ayp-body li { margin-bottom: 4px; }
+  {{ sid }} .ayp-body li { margin: 0 0 var(--li-gap, 4px); }
   {{ sid }} .ayp-body > :last-child { margin-bottom: 0; }
   {{ sid }} .ayp-gris { color: var(--ayp-gris); }
-  {{ sid }} .ayp-alerta { border: 1px solid var(--ayp-dorado); background: #FFFBF0; border-radius: var(--r, 12px); padding: 16px 20px; }
-  {{ sid }} .ayp-caja { background: var(--ayp-caja); border-radius: var(--r, 12px); padding: 20px 24px; }
+  {{ sid }} .ayp-alerta { border: 1px solid var(--ayp-dorado); background: #FFFBF0; border-radius: var(--r, 12px); padding: var(--pad-y, 16px) var(--pad-x, 20px); }
+  {{ sid }} .ayp-caja { background: var(--ayp-caja); border-radius: var(--r, 12px); padding: var(--pad-y, 20px) var(--pad-x, 24px); }
   {{ sid }} .ayp-etiqueta { margin: 0 0 6px; font-size: var(--lbl-fs, 12px); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ayp-gris); }
+  {{ sid }} .ayp-etiqueta-sup { margin-bottom: var(--lbl-gap, 12px) !important; }
 
   /* Pasos numerados */
   {{ sid }} .ayp-pasos ol, {{ sid }} .ayp-pasos ul { list-style: none; padding: 0; margin: 0; counter-reset: ayp-paso; }
-  {{ sid }} .ayp-pasos li { position: relative; counter-increment: ayp-paso; padding-left: calc(var(--dot, 32px) + 12px); min-height: var(--dot, 32px); margin-bottom: var(--paso-gap, 12px); }
+  {{ sid }} .ayp-pasos li { position: relative; counter-increment: ayp-paso; padding-left: calc(var(--dot, 32px) + var(--dot-gap, 12px)); min-height: var(--dot, 32px); margin-bottom: var(--paso-gap, 12px); }
   {{ sid }} .ayp-pasos li:last-child { margin-bottom: 0; }
   {{ sid }} .ayp-pasos li::before { content: counter(ayp-paso); position: absolute; left: 0; top: -2px; width: var(--dot, 32px); height: var(--dot, 32px); border-radius: 50%; background: var(--ayp-oscuro); color: #E2C27F; font-weight: 700; font-size: calc(var(--dot, 32px) * .44); display: flex; align-items: center; justify-content: center; }
 
   /* Tarjetas de acceso rápido */
-  {{ sid }} .ayp-tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
-  {{ sid }} .ayp-tarjeta { display: flex; flex-direction: column; gap: 8px; padding: 24px 22px; border-radius: var(--r, 20px); text-decoration: none; background: var(--ayp-beige); color: var(--ayp-texto); }
-  {{ sid }} .ayp-tarjeta::after { content: ""; order: 1; width: 32px; height: 2px; background: var(--ayp-dorado); }
+  {{ sid }} .ayp-tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--gap, 12px); }
+  {{ sid }} .ayp-tarjeta { display: flex; flex-direction: column; gap: var(--in-gap, 8px); padding: var(--pad-y, 24px) var(--pad-x, 22px); border-radius: var(--r, 20px); text-decoration: none; background: var(--ayp-beige); color: var(--ayp-texto); }
+  {{ sid }} .ayp-tarjeta::after { content: ""; order: 1; width: var(--barra, 32px); height: 2px; background: var(--ayp-dorado); }
   {{ sid }} .ayp-tarjeta-titulo { font-size: var(--t-fs, 20px); color: var(--ayp-titulos); }
   {{ sid }} .ayp-tarjeta-texto { order: 2; font-size: var(--fs, 14px); color: var(--ayp-gris); }
   {{ sid }} .ayp-tarjeta:nth-child(even) { background: var(--ayp-oscuro); }
@@ -106,36 +107,39 @@
   {{ sid }} .ayp-tarjeta:nth-child(even) .ayp-tarjeta-texto { color: #D9D4CA; }
 
   /* Tarjeta destacada */
-  {{ sid }} .ayp-destacada { max-width: var(--maxw, 560px); padding: 24px; border-radius: var(--r, 20px); }
+  {{ sid }} .ayp-destacada { max-width: var(--maxw, 560px); padding: var(--pad-y, 24px) var(--pad-x, 24px); border-radius: var(--r, 20px); }
   {{ sid }} .ayp-destacada-oscuro { background: var(--ayp-oscuro); color: #fff; }
   {{ sid }} .ayp-destacada-beige { background: var(--ayp-beige); color: var(--ayp-texto); }
   {{ sid }} .ayp-destacada-oscuro .ayp-etiqueta { color: #E2C27F; }
-  {{ sid }} .ayp-destacada-valor { margin: 0 0 8px; font-size: var(--t-fs, 30px); line-height: 1.2; }
+  {{ sid }} .ayp-destacada-valor { margin: 0 0 var(--val-gap, 8px) !important; font-size: var(--t-fs, 30px); line-height: 1.2; }
   {{ sid }} .ayp-destacada-texto { margin: 0; font-size: var(--fs, 15px); line-height: 1.55; }
   {{ sid }} .ayp-destacada-oscuro .ayp-destacada-texto { color: #D9D4CA; }
-  {{ sid }} .ayp-destacada-nota { margin: 12px 0 0; font-size: var(--nota-fs, 14px); color: var(--ayp-gris); }
+  {{ sid }} .ayp-destacada-nota { margin: var(--nota-gap, 12px) 0 0 !important; font-size: var(--nota-fs, 14px); color: var(--ayp-gris); }
 
   /* Línea de pasos horizontal */
-  {{ sid }} .ayp-linea { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
-  {{ sid }} .ayp-linea li { display: flex; flex-direction: column; gap: 6px; }
+  {{ sid }} .ayp-linea { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--gap, 16px); }
+  {{ sid }} .ayp-linea li { display: flex; flex-direction: column; gap: var(--in-gap, 6px); margin: 0; }
   {{ sid }} .ayp-linea-titulo { font-size: var(--t-fs, 15px); }
   {{ sid }} .ayp-linea-texto { font-size: var(--fs, 14px); color: #4A4A4A; }
   {{ sid }} .ayp-dot { width: var(--dot, 32px); height: var(--dot, 32px); border-radius: 50%; background: var(--ayp-oscuro); color: #E2C27F; font-weight: 700; font-size: calc(var(--dot, 32px) * .44); display: flex; align-items: center; justify-content: center; }
 
   /* Contacto y datos bancarios */
-  {{ sid }} .ayp-grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-  {{ sid }} .ayp-grid3 .ayp-caja { padding: 18px 20px; font-size: var(--fs, 15px); line-height: 1.6; }
-  {{ sid }} .ayp-grid3 .ayp-caja p { margin: 0; }
-  {{ sid }} .ayp-horario { margin: 16px 0 0; font-size: var(--nota-fs, 14px); color: var(--ayp-gris); }
-  {{ sid }} .ayp-banco { font-size: var(--fs, 15px); line-height: 1.6; }
-  {{ sid }} .ayp-banco p { margin: 0 0 6px; }
+  {{ sid }} .ayp-grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--gap, 12px); }
+  {{ sid }} .ayp-grid3 .ayp-caja { padding: var(--pad-y, 18px) var(--pad-x, 20px); font-size: var(--fs, 15px); line-height: var(--lh, 1.6); }
+  {{ sid }} .ayp-grid3 .ayp-caja p { margin: 0 !important; }
+  {{ sid }} .ayp-grid3 .ayp-caja .ayp-etiqueta { margin: 0 0 var(--lbl-gap, 6px) !important; }
+  {{ sid }} .ayp-horario { margin: var(--nota-gap, 16px) 0 0 !important; font-size: var(--nota-fs, 14px); color: var(--ayp-gris); }
+  {{ sid }} .ayp-banco { font-size: var(--fs, 15px); line-height: var(--lh, 1.6); }
+  {{ sid }} .ayp-banco p { margin: 0 0 var(--p-gap, 6px) !important; }
+  {{ sid }} .ayp-banco p:last-child { margin-bottom: 0 !important; }
 
   /* Banner de cierre */
-  {{ sid }} .ayp-cierre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 32px; border-radius: var(--r, 16px); background: var(--ayp-oscuro); color: #fff; }
-  {{ sid }} .ayp-cierre-titulo { margin: 0 0 6px; font-size: var(--t-fs, 24px); }
-  {{ sid }} .ayp-cierre-texto { font-size: var(--fs, 15px); color: #D9D4CA; }
-  {{ sid }} .ayp-cierre-texto p { margin: 0; }
-  {{ sid }} .ayp-boton { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 8px; background: var(--ayp-dorado); color: var(--ayp-oscuro); font-weight: 700; font-size: 15px; text-decoration: none; }
+  {{ sid }} .ayp-cierre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gap, 16px); padding: var(--pad-y, 28px) var(--pad-x, 32px); border-radius: var(--r, 16px); background: var(--ayp-oscuro); color: #fff; }
+  {{ sid }} .ayp-cierre-titulo { margin: 0 0 var(--val-gap, 6px) !important; line-height: 1.25; font-size: var(--t-fs, 24px); }
+  {{ sid }} .ayp-cierre-texto { font-size: var(--fs, 15px); line-height: var(--lh, 1.5); color: #D9D4CA; }
+  {{ sid }} .ayp-cierre-texto p { margin: 0 0 var(--p-gap, 0px) !important; }
+  {{ sid }} .ayp-cierre-texto p:last-child { margin-bottom: 0 !important; }
+  {{ sid }} .ayp-boton { display: inline-flex; align-items: center; min-height: var(--btn-h, 48px); padding: 0 var(--btn-px, 24px); border-radius: var(--btn-r, 8px); background: var(--ayp-dorado); color: var(--ayp-oscuro); font-weight: 700; font-size: var(--btn-fs, 15px); text-decoration: none; }
 
   /* Línea divisoria */
   {{ sid }} .ayp-divisor { margin: var(--mt, 28px) 0 var(--mb, 0px) !important; padding: 0; }
@@ -170,33 +174,33 @@
           </div>
 
         {%- when 'texto' -%}
-          <div class="ayp-row ayp-blk {{ bc }}" style="--fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --p-gap-d: {{ b.espacio_parrafos }}px; --p-gap-m: {{ b.m_espacio_parrafos }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --lh: {{ b.lh | divided_by: 100.0 }};" {{ block.shopify_attributes }}>
+          <div class="ayp-row ayp-blk {{ bc }}" style="--fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --p-gap-d: {{ b.espacio_parrafos }}px; --p-gap-m: {{ b.m_espacio_parrafos }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --lh: {{ b.lh | divided_by: 100.0 }}; --li-gap-d: {{ b.espacio_lista }}px; --li-gap-m: {{ b.m_espacio_lista }}px;" {{ block.shopify_attributes }}>
             <div class="ayp-vacio"></div>
             <div class="ayp-body{% if b.gris %} ayp-gris{% endif %}">{{ b.contenido }}</div>
           </div>
 
         {%- when 'pasos' -%}
-          <div class="ayp-row ayp-blk {{ bc }}" style="--fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --dot-d: {{ b.circulo }}px; --dot-m: {{ b.m_circulo }}px; --paso-gap-d: {{ b.espacio_pasos }}px; --paso-gap-m: {{ b.m_espacio_pasos }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --lh: {{ b.lh | divided_by: 100.0 }};" {{ block.shopify_attributes }}>
+          <div class="ayp-row ayp-blk {{ bc }}" style="--fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --dot-d: {{ b.circulo }}px; --dot-m: {{ b.m_circulo }}px; --paso-gap-d: {{ b.espacio_pasos }}px; --paso-gap-m: {{ b.m_espacio_pasos }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --lh: {{ b.lh | divided_by: 100.0 }}; --dot-gap: {{ b.separacion_circulo }}px;" {{ block.shopify_attributes }}>
             <div class="ayp-vacio"></div>
             <div class="ayp-body ayp-pasos">{{ b.contenido }}</div>
           </div>
 
         {%- when 'alerta' -%}
-          <div class="ayp-row ayp-blk {{ bc }}" style="--fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --lh: {{ b.lh | divided_by: 100.0 }}; --r: {{ b.radio }}px;" {{ block.shopify_attributes }}>
+          <div class="ayp-row ayp-blk {{ bc }}" style="--fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --lh: {{ b.lh | divided_by: 100.0 }}; --r: {{ b.radio }}px; --pad-y-d: {{ b.relleno_v }}px; --pad-y-m: {{ b.m_relleno_v }}px; --pad-x-d: {{ b.relleno_h }}px; --pad-x-m: {{ b.m_relleno_h }}px; --p-gap-d: {{ b.espacio_parrafos }}px; --p-gap-m: {{ b.m_espacio_parrafos }}px;" {{ block.shopify_attributes }}>
             <div class="ayp-vacio"></div>
             <div class="ayp-body ayp-alerta">{{ b.contenido }}</div>
           </div>
 
         {%- when 'nota' -%}
-          <div class="ayp-row ayp-blk {{ bc }}" style="--fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --lh: {{ b.lh | divided_by: 100.0 }}; --r: {{ b.radio }}px;" {{ block.shopify_attributes }}>
+          <div class="ayp-row ayp-blk {{ bc }}" style="--fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --lh: {{ b.lh | divided_by: 100.0 }}; --r: {{ b.radio }}px; --pad-y-d: {{ b.relleno_v }}px; --pad-y-m: {{ b.m_relleno_v }}px; --pad-x-d: {{ b.relleno_h }}px; --pad-x-m: {{ b.m_relleno_h }}px; --p-gap-d: {{ b.espacio_parrafos }}px; --p-gap-m: {{ b.m_espacio_parrafos }}px;" {{ block.shopify_attributes }}>
             <div class="ayp-vacio"></div>
             <div class="ayp-body ayp-caja">{{ b.contenido }}</div>
           </div>
 
         {%- when 'tarjetas' -%}
-          <div class="ayp-ancho ayp-blk {{ bc }}" style="--t-fs-d: {{ b.fs_titulo }}px; --t-fs-m: {{ b.m_fs_titulo }}px; --fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --mt-d: {{ b.espacio_arriba }}px; --mt-m: {{ b.m_espacio_arriba }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --lbl-fs: {{ b.fs_etiqueta }}px; --r: {{ b.radio }}px;" {{ block.shopify_attributes }}>
+          <div class="ayp-ancho ayp-blk {{ bc }}" style="--t-fs-d: {{ b.fs_titulo }}px; --t-fs-m: {{ b.m_fs_titulo }}px; --fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --mt-d: {{ b.espacio_arriba }}px; --mt-m: {{ b.m_espacio_arriba }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --lbl-fs: {{ b.fs_etiqueta }}px; --r: {{ b.radio }}px; --lbl-gap-d: {{ b.espacio_etiqueta }}px; --lbl-gap-m: {{ b.m_espacio_etiqueta }}px; --gap-d: {{ b.espacio_tarjetas }}px; --gap-m: {{ b.m_espacio_tarjetas }}px; --in-gap-d: {{ b.espacio_interno }}px; --in-gap-m: {{ b.m_espacio_interno }}px; --pad-y-d: {{ b.relleno_v }}px; --pad-y-m: {{ b.m_relleno_v }}px; --pad-x-d: {{ b.relleno_h }}px; --pad-x-m: {{ b.m_relleno_h }}px; --barra: {{ b.largo_linea }}px;" {{ block.shopify_attributes }}>
             {%- if b.etiqueta != blank -%}
-              <p class="ayp-etiqueta" style="margin-bottom:14px">{{ b.etiqueta }}</p>
+              <p class="ayp-etiqueta ayp-etiqueta-sup">{{ b.etiqueta }}</p>
             {%- endif -%}
             <div class="ayp-tarjetas">
               {%- for i in (1..4) -%}
@@ -216,9 +220,9 @@
           </div>
 
         {%- when 'destacada' -%}
-          <div class="ayp-ancho ayp-blk {{ bc }}" style="--t-fs-d: {{ b.fs_valor }}px; --t-fs-m: {{ b.m_fs_valor }}px; --fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --mt-d: {{ b.espacio_arriba }}px; --mt-m: {{ b.m_espacio_arriba }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --lbl-fs: {{ b.fs_etiqueta }}px; --nota-fs: {{ b.fs_nota }}px; --maxw: {{ b.ancho }}px; --r: {{ b.radio }}px;" {{ block.shopify_attributes }}>
+          <div class="ayp-ancho ayp-blk {{ bc }}" style="--t-fs-d: {{ b.fs_valor }}px; --t-fs-m: {{ b.m_fs_valor }}px; --fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --mt-d: {{ b.espacio_arriba }}px; --mt-m: {{ b.m_espacio_arriba }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --lbl-fs: {{ b.fs_etiqueta }}px; --nota-fs: {{ b.fs_nota }}px; --maxw: {{ b.ancho }}px; --r: {{ b.radio }}px; --lbl-gap-d: {{ b.espacio_etiqueta }}px; --lbl-gap-m: {{ b.m_espacio_etiqueta }}px; --val-gap-d: {{ b.espacio_valor }}px; --val-gap-m: {{ b.m_espacio_valor }}px; --nota-gap-d: {{ b.espacio_nota }}px; --nota-gap-m: {{ b.m_espacio_nota }}px; --pad-y-d: {{ b.relleno_v }}px; --pad-y-m: {{ b.m_relleno_v }}px; --pad-x-d: {{ b.relleno_h }}px; --pad-x-m: {{ b.m_relleno_h }}px;" {{ block.shopify_attributes }}>
             <div class="ayp-destacada ayp-destacada-{{ b.estilo }}">
-              {%- if b.etiqueta != blank -%}<p class="ayp-etiqueta" style="margin-bottom:8px">{{ b.etiqueta }}</p>{%- endif -%}
+              {%- if b.etiqueta != blank -%}<p class="ayp-etiqueta ayp-etiqueta-sup">{{ b.etiqueta }}</p>{%- endif -%}
               {%- if b.valor != blank -%}<p class="ayp-destacada-valor ayp-serif">{{ b.valor }}</p>{%- endif -%}
               {%- if b.texto != blank -%}<p class="ayp-destacada-texto">{{ b.texto }}</p>{%- endif -%}
             </div>
@@ -228,9 +232,9 @@
           </div>
 
         {%- when 'linea' -%}
-          <div class="ayp-ancho ayp-caja ayp-blk {{ bc }}" style="--t-fs-d: {{ b.fs_titulo }}px; --t-fs-m: {{ b.m_fs_titulo }}px; --fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --mt-d: {{ b.espacio_arriba }}px; --mt-m: {{ b.m_espacio_arriba }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --dot-d: {{ b.circulo }}px; --dot-m: {{ b.circulo }}px; --lbl-fs: {{ b.fs_etiqueta }}px; --r: {{ b.radio }}px;" {{ block.shopify_attributes }}>
+          <div class="ayp-ancho ayp-caja ayp-blk {{ bc }}" style="--t-fs-d: {{ b.fs_titulo }}px; --t-fs-m: {{ b.m_fs_titulo }}px; --fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --mt-d: {{ b.espacio_arriba }}px; --mt-m: {{ b.m_espacio_arriba }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --dot-d: {{ b.circulo }}px; --dot-m: {{ b.circulo }}px; --lbl-fs: {{ b.fs_etiqueta }}px; --r: {{ b.radio }}px; --lbl-gap-d: {{ b.espacio_etiqueta }}px; --lbl-gap-m: {{ b.m_espacio_etiqueta }}px; --gap-d: {{ b.espacio_pasos }}px; --gap-m: {{ b.m_espacio_pasos }}px; --in-gap-d: {{ b.espacio_interno }}px; --in-gap-m: {{ b.m_espacio_interno }}px; --pad-y-d: {{ b.relleno_v }}px; --pad-y-m: {{ b.m_relleno_v }}px; --pad-x-d: {{ b.relleno_h }}px; --pad-x-m: {{ b.m_relleno_h }}px;" {{ block.shopify_attributes }}>
             {%- if b.etiqueta != blank -%}
-              <p class="ayp-etiqueta" style="margin-bottom:16px">{{ b.etiqueta }}</p>
+              <p class="ayp-etiqueta ayp-etiqueta-sup">{{ b.etiqueta }}</p>
             {%- endif -%}
             <ol class="ayp-linea">
               {%- assign n = 0 -%}
@@ -252,7 +256,7 @@
           </div>
 
         {%- when 'contacto' -%}
-          <div class="ayp-row ayp-blk {{ bc }}" style="--fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --lbl-fs: {{ b.fs_etiqueta }}px; --nota-fs: {{ b.fs_horario }}px; --r: {{ b.radio }}px;" {{ block.shopify_attributes }}>
+          <div class="ayp-row ayp-blk {{ bc }}" style="--fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --lbl-fs: {{ b.fs_etiqueta }}px; --nota-fs: {{ b.fs_horario }}px; --r: {{ b.radio }}px; --lbl-gap-d: {{ b.espacio_etiqueta }}px; --lbl-gap-m: {{ b.m_espacio_etiqueta }}px; --pad-y-d: {{ b.relleno_v }}px; --pad-y-m: {{ b.m_relleno_v }}px; --pad-x-d: {{ b.relleno_h }}px; --pad-x-m: {{ b.m_relleno_h }}px; --gap-d: {{ b.espacio_tarjetas }}px; --gap-m: {{ b.m_espacio_tarjetas }}px; --nota-gap-d: {{ b.espacio_horario }}px; --nota-gap-m: {{ b.m_espacio_horario }}px; --lh: {{ b.lh | divided_by: 100.0 }};" {{ block.shopify_attributes }}>
             <div class="ayp-vacio"></div>
             <div>
               <div class="ayp-grid3">
@@ -274,16 +278,16 @@
           </div>
 
         {%- when 'banco' -%}
-          <div class="ayp-row ayp-blk {{ bc }}" style="--fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --lbl-fs: {{ b.fs_etiqueta }}px; --r: {{ b.radio }}px;" {{ block.shopify_attributes }}>
+          <div class="ayp-row ayp-blk {{ bc }}" style="--fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --lbl-fs: {{ b.fs_etiqueta }}px; --r: {{ b.radio }}px; --lbl-gap-d: {{ b.espacio_etiqueta }}px; --lbl-gap-m: {{ b.m_espacio_etiqueta }}px; --p-gap-d: {{ b.espacio_datos }}px; --p-gap-m: {{ b.m_espacio_datos }}px; --pad-y-d: {{ b.relleno_v }}px; --pad-y-m: {{ b.m_relleno_v }}px; --pad-x-d: {{ b.relleno_h }}px; --pad-x-m: {{ b.m_relleno_h }}px; --lh: {{ b.lh | divided_by: 100.0 }};" {{ block.shopify_attributes }}>
             <div class="ayp-vacio"></div>
             <div class="ayp-caja">
-              {%- if b.etiqueta != blank -%}<p class="ayp-etiqueta" style="margin-bottom:10px">{{ b.etiqueta }}</p>{%- endif -%}
+              {%- if b.etiqueta != blank -%}<p class="ayp-etiqueta ayp-etiqueta-sup">{{ b.etiqueta }}</p>{%- endif -%}
               <div class="ayp-banco">{{ b.datos }}</div>
             </div>
           </div>
 
         {%- when 'cierre' -%}
-          <div class="ayp-ancho ayp-cierre ayp-blk {{ bc }}" style="--t-fs-d: {{ b.fs_titulo }}px; --t-fs-m: {{ b.m_fs_titulo }}px; --fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --mt-d: {{ b.espacio_arriba }}px; --mt-m: {{ b.m_espacio_arriba }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --r: {{ b.radio }}px;" {{ block.shopify_attributes }}>
+          <div class="ayp-ancho ayp-cierre ayp-blk {{ bc }}" style="--t-fs-d: {{ b.fs_titulo }}px; --t-fs-m: {{ b.m_fs_titulo }}px; --fs-d: {{ b.fs }}px; --fs-m: {{ b.m_fs }}px; --mt-d: {{ b.espacio_arriba }}px; --mt-m: {{ b.m_espacio_arriba }}px; --mb-d: {{ b.espacio_abajo }}px; --mb-m: {{ b.m_espacio_abajo }}px; --r: {{ b.radio }}px; --val-gap-d: {{ b.espacio_titulo }}px; --val-gap-m: {{ b.m_espacio_titulo }}px; --p-gap-d: {{ b.espacio_parrafos }}px; --p-gap-m: {{ b.m_espacio_parrafos }}px; --gap-d: {{ b.espacio_boton }}px; --gap-m: {{ b.m_espacio_boton }}px; --pad-y-d: {{ b.relleno_v }}px; --pad-y-m: {{ b.m_relleno_v }}px; --pad-x-d: {{ b.relleno_h }}px; --pad-x-m: {{ b.m_relleno_h }}px; --lh: {{ b.lh | divided_by: 100.0 }}; --btn-h: {{ b.boton_alto }}px; --btn-px: {{ b.boton_relleno }}px; --btn-fs: {{ b.boton_fs }}px; --btn-r: {{ b.boton_radio }}px;" {{ block.shopify_attributes }}>
             <div style="flex:1 1 360px">
               {%- if b.titulo != blank -%}<p class="ayp-cierre-titulo ayp-serif">{{ b.titulo }}</p>{%- endif -%}
               {%- if b.texto != blank -%}<div class="ayp-cierre-texto">{{ b.texto }}</div>{%- endif -%}
@@ -848,6 +852,16 @@
           "unit": "px"
         },
         {
+          "type": "range",
+          "id": "espacio_lista",
+          "label": "Espacio entre elementos de lista",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "default": 4,
+          "unit": "px"
+        },
+        {
           "type": "header",
           "content": "Estilo · celular"
         },
@@ -880,6 +894,16 @@
           "step": 1,
           "default": 10,
           "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_espacio_lista",
+          "label": "Espacio entre elementos de lista",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "default": 4,
+          "unit": "px"
         }
       ]
     },
@@ -903,6 +927,16 @@
           "step": 5,
           "default": 160,
           "unit": "%"
+        },
+        {
+          "type": "range",
+          "id": "separacion_circulo",
+          "label": "Separación entre círculo y texto",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 12,
+          "unit": "px"
         },
         {
           "type": "header",
@@ -1049,6 +1083,36 @@
           "unit": "px"
         },
         {
+          "type": "range",
+          "id": "relleno_v",
+          "label": "Relleno interior arriba y abajo",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 16,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "relleno_h",
+          "label": "Relleno interior a los lados",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 20,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "espacio_parrafos",
+          "label": "Espacio entre párrafos",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 12,
+          "unit": "px"
+        },
+        {
           "type": "header",
           "content": "Estilo · celular"
         },
@@ -1070,6 +1134,36 @@
           "max": 60,
           "step": 1,
           "default": 12,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_relleno_v",
+          "label": "Relleno interior arriba y abajo",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 14,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_relleno_h",
+          "label": "Relleno interior a los lados",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 16,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_espacio_parrafos",
+          "label": "Espacio entre párrafos",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 10,
           "unit": "px"
         }
       ]
@@ -1129,6 +1223,36 @@
           "unit": "px"
         },
         {
+          "type": "range",
+          "id": "relleno_v",
+          "label": "Relleno interior arriba y abajo",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 20,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "relleno_h",
+          "label": "Relleno interior a los lados",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 24,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "espacio_parrafos",
+          "label": "Espacio entre párrafos",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 12,
+          "unit": "px"
+        },
+        {
           "type": "header",
           "content": "Estilo · celular"
         },
@@ -1150,6 +1274,36 @@
           "max": 60,
           "step": 1,
           "default": 12,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_relleno_v",
+          "label": "Relleno interior arriba y abajo",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 16,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_relleno_h",
+          "label": "Relleno interior a los lados",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 18,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_espacio_parrafos",
+          "label": "Espacio entre párrafos",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 10,
           "unit": "px"
         }
       ]
@@ -1267,6 +1421,16 @@
           "unit": "px"
         },
         {
+          "type": "range",
+          "id": "largo_linea",
+          "label": "Largo de la línea dorada",
+          "min": 0,
+          "max": 80,
+          "step": 2,
+          "default": 32,
+          "unit": "px"
+        },
+        {
           "type": "header",
           "content": "Estilo · escritorio"
         },
@@ -1311,6 +1475,56 @@
           "unit": "px"
         },
         {
+          "type": "range",
+          "id": "espacio_etiqueta",
+          "label": "Espacio bajo la etiqueta",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 14,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "espacio_tarjetas",
+          "label": "Espacio entre tarjetas",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 12,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "espacio_interno",
+          "label": "Espacio entre título, línea y descripción",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 8,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "relleno_v",
+          "label": "Relleno interior arriba y abajo",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 24,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "relleno_h",
+          "label": "Relleno interior a los lados",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 22,
+          "unit": "px"
+        },
+        {
           "type": "header",
           "content": "Estilo · celular"
         },
@@ -1352,6 +1566,56 @@
           "max": 96,
           "step": 2,
           "default": 20,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_espacio_etiqueta",
+          "label": "Espacio bajo la etiqueta",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 12,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_espacio_tarjetas",
+          "label": "Espacio entre tarjetas",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 10,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_espacio_interno",
+          "label": "Espacio entre título, línea y descripción",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 8,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_relleno_v",
+          "label": "Relleno interior arriba y abajo",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 20,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_relleno_h",
+          "label": "Relleno interior a los lados",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 18,
           "unit": "px"
         }
       ]
@@ -1487,6 +1751,56 @@
           "unit": "px"
         },
         {
+          "type": "range",
+          "id": "espacio_etiqueta",
+          "label": "Espacio bajo la etiqueta",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 8,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "espacio_valor",
+          "label": "Espacio bajo el dato principal",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 8,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "espacio_nota",
+          "label": "Espacio antes de la nota",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 12,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "relleno_v",
+          "label": "Relleno interior arriba y abajo",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 24,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "relleno_h",
+          "label": "Relleno interior a los lados",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 24,
+          "unit": "px"
+        },
+        {
           "type": "header",
           "content": "Estilo · celular"
         },
@@ -1527,6 +1841,56 @@
           "min": 0,
           "max": 96,
           "step": 2,
+          "default": 20,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_espacio_etiqueta",
+          "label": "Espacio bajo la etiqueta",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 8,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_espacio_valor",
+          "label": "Espacio bajo el dato principal",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 6,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_espacio_nota",
+          "label": "Espacio antes de la nota",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 10,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_relleno_v",
+          "label": "Relleno interior arriba y abajo",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 20,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_relleno_h",
+          "label": "Relleno interior a los lados",
+          "min": 0,
+          "max": 60,
+          "step": 1,
           "default": 20,
           "unit": "px"
         }
@@ -1691,6 +2055,56 @@
           "unit": "px"
         },
         {
+          "type": "range",
+          "id": "espacio_etiqueta",
+          "label": "Espacio bajo la etiqueta",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 16,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "espacio_pasos",
+          "label": "Espacio entre pasos",
+          "min": 0,
+          "max": 48,
+          "step": 1,
+          "default": 16,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "espacio_interno",
+          "label": "Espacio entre círculo, título y texto",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "default": 6,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "relleno_v",
+          "label": "Relleno interior arriba y abajo",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 20,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "relleno_h",
+          "label": "Relleno interior a los lados",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 24,
+          "unit": "px"
+        },
+        {
           "type": "header",
           "content": "Estilo · celular"
         },
@@ -1732,6 +2146,56 @@
           "max": 96,
           "step": 2,
           "default": 20,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_espacio_etiqueta",
+          "label": "Espacio bajo la etiqueta",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 14,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_espacio_pasos",
+          "label": "Espacio entre pasos",
+          "min": 0,
+          "max": 48,
+          "step": 1,
+          "default": 14,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_espacio_interno",
+          "label": "Espacio entre círculo, título y texto",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "default": 6,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_relleno_v",
+          "label": "Relleno interior arriba y abajo",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 18,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_relleno_h",
+          "label": "Relleno interior a los lados",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 18,
           "unit": "px"
         }
       ]
@@ -1833,6 +2297,16 @@
           "unit": "px"
         },
         {
+          "type": "range",
+          "id": "lh",
+          "label": "Interlineado",
+          "min": 120,
+          "max": 220,
+          "step": 5,
+          "default": 160,
+          "unit": "%"
+        },
+        {
           "type": "header",
           "content": "Estilo · escritorio"
         },
@@ -1848,12 +2322,62 @@
         },
         {
           "type": "range",
+          "id": "espacio_etiqueta",
+          "label": "Espacio entre etiqueta y dato",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 6,
+          "unit": "px"
+        },
+        {
+          "type": "range",
           "id": "espacio_abajo",
           "label": "Espacio abajo",
           "min": 0,
           "max": 60,
           "step": 1,
           "default": 12,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "espacio_tarjetas",
+          "label": "Espacio entre tarjetas",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 12,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "espacio_horario",
+          "label": "Espacio antes del horario",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 16,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "relleno_v",
+          "label": "Relleno interior arriba y abajo",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 18,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "relleno_h",
+          "label": "Relleno interior a los lados",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 20,
           "unit": "px"
         },
         {
@@ -1872,12 +2396,62 @@
         },
         {
           "type": "range",
+          "id": "m_espacio_etiqueta",
+          "label": "Espacio entre etiqueta y dato",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 6,
+          "unit": "px"
+        },
+        {
+          "type": "range",
           "id": "m_espacio_abajo",
           "label": "Espacio abajo",
           "min": 0,
           "max": 60,
           "step": 1,
           "default": 10,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_espacio_tarjetas",
+          "label": "Espacio entre tarjetas",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 10,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_espacio_horario",
+          "label": "Espacio antes del horario",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 12,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_relleno_v",
+          "label": "Relleno interior arriba y abajo",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 16,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_relleno_h",
+          "label": "Relleno interior a los lados",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 18,
           "unit": "px"
         }
       ]
@@ -1923,6 +2497,16 @@
           "unit": "px"
         },
         {
+          "type": "range",
+          "id": "lh",
+          "label": "Interlineado",
+          "min": 120,
+          "max": 220,
+          "step": 5,
+          "default": 160,
+          "unit": "%"
+        },
+        {
           "type": "header",
           "content": "Estilo · escritorio"
         },
@@ -1947,6 +2531,46 @@
           "unit": "px"
         },
         {
+          "type": "range",
+          "id": "espacio_etiqueta",
+          "label": "Espacio bajo la etiqueta",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 10,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "espacio_datos",
+          "label": "Espacio entre líneas de datos",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "default": 6,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "relleno_v",
+          "label": "Relleno interior arriba y abajo",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 20,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "relleno_h",
+          "label": "Relleno interior a los lados",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 24,
+          "unit": "px"
+        },
+        {
           "type": "header",
           "content": "Estilo · celular"
         },
@@ -1968,6 +2592,46 @@
           "max": 60,
           "step": 1,
           "default": 10,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_espacio_etiqueta",
+          "label": "Espacio bajo la etiqueta",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 10,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_espacio_datos",
+          "label": "Espacio entre líneas de datos",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "default": 6,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_relleno_v",
+          "label": "Relleno interior arriba y abajo",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 16,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_relleno_h",
+          "label": "Relleno interior a los lados",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 18,
           "unit": "px"
         }
       ]
@@ -2009,6 +2673,60 @@
           "max": 40,
           "step": 1,
           "default": 16,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "lh",
+          "label": "Interlineado",
+          "min": 120,
+          "max": 220,
+          "step": 5,
+          "default": 150,
+          "unit": "%"
+        },
+        {
+          "type": "header",
+          "content": "Botón"
+        },
+        {
+          "type": "range",
+          "id": "boton_alto",
+          "label": "Alto del botón",
+          "min": 32,
+          "max": 64,
+          "step": 1,
+          "default": 48,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "boton_relleno",
+          "label": "Relleno a los lados del botón",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "default": 24,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "boton_fs",
+          "label": "Tamaño de letra del botón",
+          "min": 11,
+          "max": 20,
+          "step": 1,
+          "default": 15,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "boton_radio",
+          "label": "Redondeo del botón",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "default": 8,
           "unit": "px"
         },
         {
@@ -2056,6 +2774,56 @@
           "unit": "px"
         },
         {
+          "type": "range",
+          "id": "espacio_titulo",
+          "label": "Espacio bajo el título",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 6,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "espacio_parrafos",
+          "label": "Espacio entre párrafos",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "espacio_boton",
+          "label": "Separación entre texto y botón",
+          "min": 0,
+          "max": 48,
+          "step": 1,
+          "default": 16,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "relleno_v",
+          "label": "Relleno interior arriba y abajo",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 28,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "relleno_h",
+          "label": "Relleno interior a los lados",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 32,
+          "unit": "px"
+        },
+        {
           "type": "header",
           "content": "Estilo · celular"
         },
@@ -2096,6 +2864,56 @@
           "min": 0,
           "max": 96,
           "step": 2,
+          "default": 20,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_espacio_titulo",
+          "label": "Espacio bajo el título",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 6,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_espacio_parrafos",
+          "label": "Espacio entre párrafos",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_espacio_boton",
+          "label": "Separación entre texto y botón",
+          "min": 0,
+          "max": 48,
+          "step": 1,
+          "default": 14,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_relleno_v",
+          "label": "Relleno interior arriba y abajo",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "default": 22,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "m_relleno_h",
+          "label": "Relleno interior a los lados",
+          "min": 0,
+          "max": 60,
+          "step": 1,
           "default": 20,
           "unit": "px"
         }
