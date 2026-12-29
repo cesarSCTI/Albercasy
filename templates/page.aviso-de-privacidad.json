@@ -582,6 +582,24 @@
             "m_fs": 13,
             "m_espacio_abajo": 10
           }
+        },
+        "cierre_GKHaUk": {
+          "type": "cierre",
+          "settings": {
+            "titulo": "En Albercas y Punto cuidamos tu privacidad",
+            "texto": "<p>El uso de nuestro sitio implica su conocimiento del contenido de este Aviso de Privacidad. Nos reservamos el derecho de modificar este aviso. Los cambios se notificarán en nuestra página web o vía correo electrónico, si así lo requiere la ley.</p>",
+            "boton_texto": "",
+            "boton_enlace": "",
+            "radio": 16,
+            "fs_titulo": 20,
+            "fs": 15,
+            "espacio_arriba": 30,
+            "espacio_abajo": 30,
+            "m_fs_titulo": 20,
+            "m_fs": 13,
+            "m_espacio_arriba": 20,
+            "m_espacio_abajo": 20
+          }
         }
       },
       "block_order": [
@@ -612,7 +630,8 @@
         "divisor_EkU9VE",
         "encabezado_cDUmqW",
         "texto_GVWJTK",
-        "contacto_94NJkw"
+        "contacto_94NJkw",
+        "cierre_GKHaUk"
       ],
       "name": "Políticas AyP",
       "settings": {
