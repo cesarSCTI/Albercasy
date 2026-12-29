@@ -142,14 +142,13 @@
             "ls_titulo": 20,
             "mostrar_linea": true,
             "largo_linea": 50,
-            "mostrar_divisor": true,
             "fs_numero": 40,
             "fs_titulo": 18,
-            "espacio_arriba": 40,
+            "espacio_arriba": 0,
             "espacio_abajo": 10,
             "m_fs_numero": 30,
             "m_fs_titulo": 13,
-            "m_espacio_arriba": 32,
+            "m_espacio_arriba": 0,
             "m_espacio_abajo": 14
           }
         },
@@ -164,14 +163,27 @@
             "espacio_abajo": 10,
             "m_fs": 13,
             "m_espacio_parrafos": 10,
-            "m_espacio_abajo": 10
+            "m_espacio_abajo": 9
           }
         },
-        "encabezado_GBCFEm": {
+        "divisor_if3QNR": {
+          "type": "divisor",
+          "settings": {
+            "alineacion": "completo",
+            "ancho": 100,
+            "grosor": 1,
+            "color": "#E7E1D4",
+            "espacio_arriba": 40,
+            "espacio_abajo": 40,
+            "m_espacio_arriba": 30,
+            "m_espacio_abajo": 30
+          }
+        },
+        "encabezado_qNG6rr": {
           "type": "encabezado",
           "settings": {
-            "numero": "01",
-            "titulo": "Responsable de tus datos",
+            "numero": "02",
+            "titulo": "Datos que recabamos",
             "ancla": "",
             "mayusculas": true,
             "con_serif": false,
@@ -179,48 +191,129 @@
             "ls_titulo": 20,
             "mostrar_linea": true,
             "largo_linea": 50,
-            "mostrar_divisor": true,
             "fs_numero": 40,
             "fs_titulo": 18,
-            "espacio_arriba": 40,
+            "espacio_arriba": 0,
             "espacio_abajo": 10,
             "m_fs_numero": 30,
             "m_fs_titulo": 13,
-            "m_espacio_arriba": 32,
+            "m_espacio_arriba": 0,
             "m_espacio_abajo": 14
+          }
+        },
+        "texto_9bxMha": {
+          "type": "texto",
+          "settings": {
+            "contenido": "<p>En Albercas y Punto recabamos tus datos a través de formularios de contacto, cotizaciones o procesos de compra en cualquiera de nuestros medios oficiales. Los datos son:</p><ul><li><strong>Identificación y contacto:</strong> nombre completo, correo electrónico y teléfono.</li><li><strong>Envío:</strong> dirección de entrega.</li><li><strong>Facturación:</strong> nombre o razón social, domicilio fiscal, uso del CFDI y constancia de situación fiscal.</li><li><strong>Pago:</strong> datos de pago (tarjetas o cuentas bancarias).</li><li><strong>Navegación:</strong> dirección IP, tipo de dispositivo y páginas visitadas, mediante cookies y herramientas de analítica.</li></ul>",
+            "gris": false,
+            "lh": 165,
+            "fs": 15,
+            "espacio_parrafos": 12,
+            "espacio_abajo": 10,
+            "m_fs": 13,
+            "m_espacio_parrafos": 10,
+            "m_espacio_abajo": 9
+          }
+        },
+        "divisor_tieLRV": {
+          "type": "divisor",
+          "settings": {
+            "alineacion": "completo",
+            "ancho": 100,
+            "grosor": 1,
+            "color": "#E7E1D4",
+            "espacio_arriba": 40,
+            "espacio_abajo": 40,
+            "m_espacio_arriba": 30,
+            "m_espacio_abajo": 30
+          }
+        },
+        "encabezado_kCL6UB": {
+          "type": "encabezado",
+          "settings": {
+            "numero": "03",
+            "titulo": "Para qué los usamos",
+            "ancla": "",
+            "mayusculas": true,
+            "con_serif": false,
+            "fw_titulo": "500",
+            "ls_titulo": 20,
+            "mostrar_linea": true,
+            "largo_linea": 50,
+            "fs_numero": 40,
+            "fs_titulo": 18,
+            "espacio_arriba": 0,
+            "espacio_abajo": 10,
+            "m_fs_numero": 30,
+            "m_fs_titulo": 13,
+            "m_espacio_arriba": 0,
+            "m_espacio_abajo": 14
+          }
+        },
+        "subtitulo_KbVFdD": {
+          "type": "subtitulo",
+          "settings": {
+            "texto": "Finalidades necesarias para atenderte",
+            "fw": "700",
+            "fs": 14,
+            "espacio_arriba": 0,
+            "espacio_abajo": 0,
+            "m_fs": 14,
+            "m_espacio_arriba": 6,
+            "m_espacio_abajo": 8
+          }
+        },
+        "texto_edyAhi": {
+          "type": "texto",
+          "settings": {
+            "contenido": "<p>En Albercas y Punto recabamos tus datos a través de formularios de contacto, cotizaciones o procesos de compra en cualquiera de nuestros medios oficiales. Los datos son:</p><ul><li><strong>Identificación y contacto:</strong> nombre completo, correo electrónico y teléfono.</li><li><strong>Envío:</strong> dirección de entrega.</li><li><strong>Facturación:</strong> nombre o razón social, domicilio fiscal, uso del CFDI y constancia de situación fiscal.</li><li><strong>Pago:</strong> datos de pago (tarjetas o cuentas bancarias).</li><li><strong>Navegación:</strong> dirección IP, tipo de dispositivo y páginas visitadas, mediante cookies y herramientas de analítica.</li></ul>",
+            "gris": false,
+            "lh": 165,
+            "fs": 15,
+            "espacio_parrafos": 12,
+            "espacio_abajo": 10,
+            "m_fs": 13,
+            "m_espacio_parrafos": 10,
+            "m_espacio_abajo": 9
           }
         }
       },
       "block_order": [
         "encabezado_wMFezY",
         "texto_yXnqcM",
-        "encabezado_GBCFEm"
+        "divisor_if3QNR",
+        "encabezado_qNG6rr",
+        "texto_9bxMha",
+        "divisor_tieLRV",
+        "encabezado_kCL6UB",
+        "subtitulo_KbVFdD",
+        "texto_edyAhi"
       ],
       "name": "Políticas AyP",
       "settings": {
         "ancho_maximo": 1280,
         "padding_lateral": 120,
         "padding_superior": 60,
-        "padding_inferior": 64,
-        "ancho_columna_numero": 72,
-        "separacion_columnas": 24,
-        "m_padding_lateral": 24,
-        "m_padding_superior": 32,
-        "m_padding_inferior": 48,
+        "padding_inferior": 60,
+        "ancho_columna_numero": 68,
+        "separacion_columnas": 20,
+        "m_padding_lateral": 20,
+        "m_padding_superior": 40,
+        "m_padding_inferior": 40,
         "cargar_fuentes": true,
         "fuente_texto_personalizada": "",
         "fuente_titulos_personalizada": "",
         "color_fondo": "#ffffff",
         "color_texto": "#2b2b2b",
         "color_titulos": "#161616",
-        "color_numero": "#a8853f",
+        "color_numero": "#A8853F",
         "color_gris": "#5f5f5f",
         "color_dorado": "#c9a55c",
         "color_dorado_texto": "#8c6d2f",
         "color_oscuro": "#141414",
         "color_beige": "#f3f1ec",
         "color_caja": "#faf8f3",
-        "color_linea": "#D6D6D6"
+        "color_linea": "#d6d6d6"
       }
     }
   },
