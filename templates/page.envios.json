@@ -21,7 +21,7 @@
           "type": "slider_list",
           "settings": {
             "image": "shopify://shop_images/Envios_junto_a_la_piscina.png",
-            "image_mobile": "shopify://shop_images/Reembolsos_y_garantias_junto_a_la_piscina_1_copy.png",
+            "image_mobile": "shopify://shop_images/Envios__guia_para_recibir_tu_pedido_copy.png",
             "banner_link": "",
             "position": "left",
             "imgpositionvertical": "center",
@@ -116,7 +116,7 @@
         "bg_round_r": 6,
         "img_fullscreen": false,
         "customwidthvalue": "1920",
-        "customheightvalue": "570",
+        "customheightvalue": "500",
         "customwidthvalue_mobile": "750",
         "customheightvalue_mobile": "680",
         "delay_time": "3000",
