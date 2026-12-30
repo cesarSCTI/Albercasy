@@ -20,8 +20,8 @@
         "slider_list_zdREhG": {
           "type": "slider_list",
           "settings": {
-            "image": "shopify://shop_images/Politicas_de_Privacidad_junto_a_la_Piscina.png",
-            "image_mobile": "shopify://shop_images/Privacidad_junto_a_la_piscina.png",
+            "image": "shopify://shop_images/Envios_junto_a_la_piscina.png",
+            "image_mobile": "shopify://shop_images/Envios__guia_para_recibir_tu_pedido.png",
             "banner_link": "",
             "position": "left",
             "imgpositionvertical": "center",
@@ -130,11 +130,93 @@
     "politicas_ayp_gMhjK4": {
       "type": "politicas-ayp",
       "blocks": {
+        "destacada_QXUPM8": {
+          "type": "destacada",
+          "settings": {
+            "estilo": "oscuro",
+            "etiqueta": "Tiempo de preparación",
+            "valor": "1 a 3 días hábiles",
+            "texto": "Lo que tardamos en preparar y entregar tu pedido a la paquetería, a partir de que se confirma.",
+            "nota": "Si surge algún imprevisto, tu asesor se pondrá en contacto contigo.",
+            "ancho": 1080,
+            "radio": 20,
+            "fs_etiqueta": 13,
+            "fs_nota": 13,
+            "fs_valor": 28,
+            "fs": 15,
+            "espacio_arriba": 24,
+            "espacio_abajo": 24,
+            "espacio_etiqueta": 10,
+            "espacio_valor": 10,
+            "espacio_nota": 10,
+            "relleno_v": 24,
+            "relleno_h": 24,
+            "m_fs_valor": 20,
+            "m_fs": 13,
+            "m_espacio_arriba": 0,
+            "m_espacio_abajo": 20,
+            "m_espacio_etiqueta": 10,
+            "m_espacio_valor": 10,
+            "m_espacio_nota": 0,
+            "m_relleno_v": 20,
+            "m_relleno_h": 20
+          }
+        },
+        "linea_DePcCP": {
+          "type": "linea",
+          "settings": {
+            "etiqueta": "Así llega tu pedido",
+            "paso_titulo_1": "Confirmas tu pedido",
+            "paso_texto_1": "Con tu pago registrado.",
+            "paso_titulo_2": "Preparamos tu pedido",
+            "paso_texto_2": "1 a 3 días hábiles.",
+            "paso_titulo_3": "La paquetería entrega",
+            "paso_texto_3": "",
+            "paso_titulo_4": "Revisas y reportas",
+            "paso_texto_4": "Tienes 24 horas para reportar daños o faltantes.",
+            "paso_titulo_5": "",
+            "paso_texto_5": "",
+            "circulo": 30,
+            "radio": 12,
+            "fs_etiqueta": 13,
+            "fs_titulo": 15,
+            "fs": 15,
+            "espacio_arriba": 24,
+            "espacio_abajo": 50,
+            "espacio_etiqueta": 20,
+            "espacio_pasos": 16,
+            "espacio_interno": 11,
+            "relleno_v": 24,
+            "relleno_h": 24,
+            "m_fs_titulo": 13,
+            "m_fs": 13,
+            "m_espacio_arriba": 20,
+            "m_espacio_abajo": 20,
+            "m_espacio_etiqueta": 20,
+            "m_espacio_pasos": 16,
+            "m_espacio_interno": 8,
+            "m_relleno_v": 18,
+            "m_relleno_h": 18
+          }
+        },
+        "divisor_UYqMq6": {
+          "type": "divisor",
+          "settings": {
+            "alineacion": "completo",
+            "ancho": 100,
+            "grosor": 1,
+            "color": "#e7e1d4",
+            "espacio_arriba": 40,
+            "espacio_abajo": 40,
+            "m_espacio_arriba": 30,
+            "m_espacio_abajo": 30
+          }
+        },
         "encabezado_wMFezY": {
           "type": "encabezado",
           "settings": {
             "numero": "01",
-            "titulo": "Responsable de tus datos",
+            "titulo": "Cobertura y costo",
             "ancla": "",
             "mayusculas": true,
             "con_serif": false,
@@ -155,7 +237,7 @@
         "texto_yXnqcM": {
           "type": "texto",
           "settings": {
-            "contenido": "<p>PROVEEDORA DE EQUIPOS PARA EL AGUA Y PUNTO, S.A. de C.V. («Albercas y Punto»), con domicilio en Edificio A, Av. Constitución 2080-Local 07, Residencial Hacienda el Volantin, 28017 Colima, Col., es responsable del tratamiento y la protección de tus datos personales.</p>",
+            "contenido": "<ul><li>Enviamos a las principales ciudades de la República Mexicana, con logística propia o con paqueterías externas.</li><li>El costo de envío no está incluido en el precio, salvo que tu cotización formal indique «Envío gratis». No aplica en precios de oferta.</li><li>Antes de comprar, consulta con tu asesor la disponibilidad y el método de envío: hay restricciones y zonas de cobertura.</li><li><strong>Flete por cobrar:</strong> el costo lo fija la empresa transportista y lo pagas directamente a ella, según sus políticas.</li></ul>",
             "gris": false,
             "lh": 165,
             "fs": 15,
@@ -185,7 +267,7 @@
           "type": "encabezado",
           "settings": {
             "numero": "02",
-            "titulo": "Datos que recabamos",
+            "titulo": "Al recibir por paquetería",
             "ancla": "",
             "mayusculas": true,
             "con_serif": false,
@@ -206,7 +288,7 @@
         "texto_9bxMha": {
           "type": "texto",
           "settings": {
-            "contenido": "<p>En Albercas y Punto recabamos tus datos a través de formularios de contacto, cotizaciones o procesos de compra en cualquiera de nuestros medios oficiales. Los datos son:</p><ul><li><strong>Identificación y contacto:</strong> nombre completo, correo electrónico y teléfono.</li><li><strong>Envío:</strong> dirección de entrega.</li><li><strong>Facturación:</strong> nombre o razón social, domicilio fiscal, uso del CFDI y constancia de situación fiscal.</li><li><strong>Pago:</strong> datos de pago (tarjetas o cuentas bancarias).</li><li><strong>Navegación:</strong> dirección IP, tipo de dispositivo y páginas visitadas, mediante cookies y herramientas de analítica.</li></ul>",
+            "contenido": "<p>Nuestros productos son de alto valor y viajan bien empacados. Sigue estos pasos al recibirlos:</p>",
             "gris": false,
             "lh": 165,
             "fs": 15,
@@ -217,6 +299,22 @@
             "m_espacio_parrafos": 10,
             "m_espacio_abajo": 9,
             "m_espacio_lista": 4
+          }
+        },
+        "pasos_8UyVUT": {
+          "type": "pasos",
+          "settings": {
+            "contenido": "<ol><li>Pide al repartidor que espere unos minutos mientras revisas el producto.</li><li>Si no puede esperar, revisa el exterior: caja abierta, golpeada, perforada, mojada o con emplaye que no es de origen.</li><li>Si ves señales de maltrato, anótalo en la guía de la paquetería. <strong>Sin esa anotación, el paquete se considera recibido en buen estado.</strong></li><li>Si el repartidor no te deja hacer la anotación, no recibas el paquete.</li><li>Graba un video al abrir el paquete. Nos ayuda si hay que reclamar un daño.</li><li>Reporta cualquier daño o faltante dentro de las 24 horas siguientes a la entrega.</li></ol>",
+            "lh": 160,
+            "separacion_circulo": 12,
+            "fs": 15,
+            "circulo": 30,
+            "espacio_pasos": 10,
+            "espacio_abajo": 12,
+            "m_fs": 13,
+            "m_circulo": 25,
+            "m_espacio_pasos": 10,
+            "m_espacio_abajo": 10
           }
         },
         "divisor_tieLRV": {
@@ -236,7 +334,7 @@
           "type": "encabezado",
           "settings": {
             "numero": "03",
-            "titulo": "Para qué los usamos",
+            "titulo": "Al recoger en bodega",
             "ancla": "",
             "mayusculas": true,
             "con_serif": false,
@@ -254,62 +352,20 @@
             "m_espacio_abajo": 14
           }
         },
-        "subtitulo_KbVFdD": {
-          "type": "subtitulo",
+        "pasos_qTEyiz": {
+          "type": "pasos",
           "settings": {
-            "texto": "Finalidades necesarias para atenderte",
-            "fw": "700",
+            "contenido": "<ol><li>Espera el aviso de que tu pedido está listo: no todos los productos están en todas las bodegas.</li><li>Presenta tu número de pedido y una identificación oficial. Si va un familiar o amigo, debe mostrar la confirmación de compra y su identificación; la entrega queda bajo responsabilidad del titular.</li><li>Antes de retirarte, revisa el empaque: caja abierta, golpeada, perforada, mojada o con emplaye que no es de origen.</li><li>Si ves señales de maltrato, avisa de inmediato a tu asesor. Si no te permiten llamarlo, no recibas el pedido.</li><li>Si es posible, graba un video al recibirlo.</li></ol>",
+            "lh": 160,
+            "separacion_circulo": 12,
             "fs": 15,
-            "espacio_arriba": 5,
-            "espacio_abajo": 11,
+            "circulo": 30,
+            "espacio_pasos": 10,
+            "espacio_abajo": 12,
             "m_fs": 13,
-            "m_espacio_arriba": 5,
+            "m_circulo": 25,
+            "m_espacio_pasos": 10,
             "m_espacio_abajo": 10
-          }
-        },
-        "texto_edyAhi": {
-          "type": "texto",
-          "settings": {
-            "contenido": "<ul><li>Procesar cotizaciones, pedidos y pagos.</li><li>Gestionar envíos, entregas y recolecciones en bodega.</li><li>Emitir tus facturas.</li><li>Atender dudas, cambios, devoluciones y garantías.</li><li>Cumplir con nuestras obligaciones legales.</li></ul>",
-            "gris": false,
-            "lh": 165,
-            "fs": 15,
-            "espacio_parrafos": 12,
-            "espacio_abajo": 10,
-            "espacio_lista": 4,
-            "m_fs": 13,
-            "m_espacio_parrafos": 10,
-            "m_espacio_abajo": 9,
-            "m_espacio_lista": 4
-          }
-        },
-        "subtitulo_jnJad3": {
-          "type": "subtitulo",
-          "settings": {
-            "texto": "Finalidades secundarias",
-            "fw": "700",
-            "fs": 15,
-            "espacio_arriba": 5,
-            "espacio_abajo": 11,
-            "m_fs": 13,
-            "m_espacio_arriba": 5,
-            "m_espacio_abajo": 10
-          }
-        },
-        "texto_33jEjR": {
-          "type": "texto",
-          "settings": {
-            "contenido": "<ul><li>Envío de promociones y boletines, con tu consentimiento.</li><li>Encuestas de satisfacción.</li><li>Análisis estadístico y de mercado.</li><li>Personalización del sitio web.</li></ul><p>Si no deseas que tus datos se usen para fines secundarios, puedes indicarlo enviando un correo a <a href=\"mailto:hola@albercasy.mx\">hola@albercasy.mx</a>.</p>",
-            "gris": false,
-            "lh": 165,
-            "fs": 15,
-            "espacio_parrafos": 12,
-            "espacio_abajo": 10,
-            "espacio_lista": 4,
-            "m_fs": 13,
-            "m_espacio_parrafos": 10,
-            "m_espacio_abajo": 9,
-            "m_espacio_lista": 4
           }
         },
         "divisor_QC3xQD": {
@@ -613,6 +669,19 @@
             "m_relleno_h": 15
           }
         },
+        "subtitulo_jnJad3": {
+          "type": "subtitulo",
+          "settings": {
+            "texto": "Finalidades secundarias",
+            "fw": "700",
+            "fs": 15,
+            "espacio_arriba": 5,
+            "espacio_abajo": 11,
+            "m_fs": 13,
+            "m_espacio_arriba": 5,
+            "m_espacio_abajo": 10
+          }
+        },
         "texto_rKPXUp": {
           "type": "texto",
           "settings": {
@@ -664,17 +733,18 @@
         }
       },
       "block_order": [
+        "destacada_QXUPM8",
+        "linea_DePcCP",
+        "divisor_UYqMq6",
         "encabezado_wMFezY",
         "texto_yXnqcM",
         "divisor_if3QNR",
         "encabezado_qNG6rr",
         "texto_9bxMha",
+        "pasos_8UyVUT",
         "divisor_tieLRV",
         "encabezado_kCL6UB",
-        "subtitulo_KbVFdD",
-        "texto_edyAhi",
-        "subtitulo_jnJad3",
-        "texto_33jEjR",
+        "pasos_qTEyiz",
         "divisor_QC3xQD",
         "encabezado_ARGE4A",
         "texto_3pPBP7",
@@ -692,6 +762,7 @@
         "encabezado_cDUmqW",
         "texto_GVWJTK",
         "contacto_94NJkw",
+        "subtitulo_jnJad3",
         "texto_rKPXUp",
         "cierre_GKHaUk"
       ],
