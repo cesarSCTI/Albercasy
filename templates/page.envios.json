@@ -21,7 +21,7 @@
           "type": "slider_list",
           "settings": {
             "image": "shopify://shop_images/Envios_junto_a_la_piscina.png",
-            "image_mobile": "shopify://shop_images/Envios__guia_para_recibir_tu_pedido.png",
+            "image_mobile": "shopify://shop_images/Reembolsos_y_garantias_junto_a_la_piscina_1_copy.png",
             "banner_link": "",
             "position": "left",
             "imgpositionvertical": "center",
@@ -37,7 +37,7 @@
             "info_point": "100",
             "info_point_v": "-20",
             "info_point_mobile": "130",
-            "info_point_v_mobile": "-550",
+            "info_point_v_mobile": "-400",
             "textbackground_s": false,
             "textbackground_r": 6,
             "textbackground_c": "#000000",
@@ -106,8 +106,8 @@
         "slider_list_zdREhG"
       ],
       "custom_css": [
-        ".slider-revolution .tp-caption1-wd-1 {font-size: 16px !important; line-height: 1.2em !important;}",
-        "@media screen and (max-width: 769px) {.slider-revolution .tp-caption1-wd-1 {font-size: 12px !important; line-height: 1.2em !important; }}"
+        ".slider-revolution .tp-caption1-wd-1 {font-size: 15px !important; line-height: 1.2em !important;}",
+        "@media screen and (max-width: 769px) {.slider-revolution .tp-caption1-wd-1 {font-size: 11px !important; line-height: 1.2em !important; }}"
       ],
       "settings": {
         "top_offset": "none",
@@ -118,7 +118,7 @@
         "customwidthvalue": "1920",
         "customheightvalue": "570",
         "customwidthvalue_mobile": "750",
-        "customheightvalue_mobile": "900",
+        "customheightvalue_mobile": "680",
         "delay_time": "3000",
         "use_same_desc_width": false,
         "same_width": "330",
