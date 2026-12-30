@@ -424,7 +424,7 @@
         "texto_3pPBP7": {
           "type": "texto",
           "settings": {
-            "contenido": "<p>No hay cambios ni devoluciones por compra de producto incorrecto. Para reportar un daño de envío, un faltante o una falla, consulta <a href=\"#\" title=\"#\">Reembolsos y garantías</a>.</p>",
+            "contenido": "<p>No hay cambios ni devoluciones por compra de producto incorrecto. Para reportar un daño de envío, un faltante o una falla, consulta <a href=\"https://albercasy.mx/pages/politicas-de-reembolsos-y-garantias\" title=\"https://albercasy.mx/pages/politicas-de-reembolsos-y-garantias\">Reembolsos y garantías</a>.</p>",
             "gris": false,
             "lh": 165,
             "fs": 15,
