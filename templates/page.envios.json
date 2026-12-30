@@ -368,6 +368,24 @@
             "m_espacio_abajo": 10
           }
         },
+        "alerta_eUg4fi": {
+          "type": "alerta",
+          "settings": {
+            "contenido": "<p>Una vez que recibes tu pedido en bodega, no proceden cambios ni reclamaciones.</p>",
+            "lh": 160,
+            "radio": 12,
+            "fs": 15,
+            "espacio_abajo": 15,
+            "relleno_v": 15,
+            "relleno_h": 20,
+            "espacio_parrafos": 10,
+            "m_fs": 13,
+            "m_espacio_abajo": 12,
+            "m_relleno_v": 12,
+            "m_relleno_h": 15,
+            "m_espacio_parrafos": 10
+          }
+        },
         "divisor_QC3xQD": {
           "type": "divisor",
           "settings": {
@@ -385,7 +403,7 @@
           "type": "encabezado",
           "settings": {
             "numero": "04",
-            "titulo": "Con quién los compartimos",
+            "titulo": "Devoluciones y garantías",
             "ancla": "",
             "mayusculas": true,
             "con_serif": false,
@@ -406,7 +424,7 @@
         "texto_3pPBP7": {
           "type": "texto",
           "settings": {
-            "contenido": "<p>Solo compartimos lo necesario para cumplir las finalidades anteriores:</p><ul><li>Empresas de paquetería, para entregar tu pedido.</li><li>Nuestra plataforma de tienda en línea y los procesadores de pago.</li><li>Fabricantes, cuando tramitamos una garantía.</li><li>Proveedores de analítica y publicidad (Google, Microsoft y Meta).</li><li>Autoridades, cuando la ley lo requiera.</li></ul>",
+            "contenido": "<p>No hay cambios ni devoluciones por compra de producto incorrecto. Para reportar un daño de envío, un faltante o una falla, consulta <a href=\"#\" title=\"#\">Reembolsos y garantías</a>.</p>",
             "gris": false,
             "lh": 165,
             "fs": 15,
@@ -436,7 +454,7 @@
           "type": "encabezado",
           "settings": {
             "numero": "05",
-            "titulo": "Nuestro compromiso con tu privacidad",
+            "titulo": "Pagos",
             "ancla": "",
             "mayusculas": true,
             "con_serif": false,
@@ -457,7 +475,7 @@
         "texto_zhtttC": {
           "type": "texto",
           "settings": {
-            "contenido": "<p>La seguridad y confidencialidad de tu información personal son una prioridad para nosotros. Por esta razón, adoptamos medidas de protección administrativas, técnicas y físicas destinadas a prevenir cualquier acceso, uso, modificación, pérdida, destrucción o tratamiento no autorizado de tus datos personales..</p>",
+            "contenido": "<p>Aceptamos depósito bancario, transferencia electrónica y tarjetas de crédito o débito.</p><p>Si pagas por depósito o transferencia, envía tu comprobante a tu asesor o a <a href=\"mailto:hola@albercasy.mx\">hola@albercasy.mx</a>, con tu número de pedido o cotización, tus datos de facturación y tu dirección de envío.</p>",
             "gris": false,
             "lh": 165,
             "fs": 15,
@@ -468,6 +486,28 @@
             "m_espacio_parrafos": 10,
             "m_espacio_abajo": 9,
             "m_espacio_lista": 4
+          }
+        },
+        "banco_mT9drm": {
+          "type": "banco",
+          "settings": {
+            "etiqueta": "Datos bancarios · Santander",
+            "datos": "<p><strong>Titular:</strong> PROVEEDORA DE EQUIPOS PARA EL AGUA Y PUNTO SA DE CV</p><p><strong>RFC:</strong> PEA230227FL6</p><p><strong>Sucursal:</strong> 0274 Madero</p><p><strong>Cuenta:</strong> 65 50980478-7</p><p><strong>CLABE:</strong> 01 40 90 65 50 98 04 78 79</p>",
+            "radio": 20,
+            "fs_etiqueta": 13,
+            "lh": 170,
+            "fs": 15,
+            "espacio_abajo": 10,
+            "espacio_etiqueta": 10,
+            "espacio_datos": 10,
+            "relleno_v": 24,
+            "relleno_h": 24,
+            "m_fs": 13,
+            "m_espacio_abajo": 10,
+            "m_espacio_etiqueta": 10,
+            "m_espacio_datos": 10,
+            "m_relleno_v": 18,
+            "m_relleno_h": 18
           }
         },
         "divisor_agF6mK": {
@@ -487,7 +527,7 @@
           "type": "encabezado",
           "settings": {
             "numero": "06",
-            "titulo": "Tus derechos (ARCO)",
+            "titulo": "Facturación",
             "ancla": "",
             "mayusculas": true,
             "con_serif": false,
@@ -505,174 +545,28 @@
             "m_espacio_abajo": 14
           }
         },
-        "texto_8DrTVh": {
-          "type": "texto",
+        "alerta_zxiGkH": {
+          "type": "alerta",
           "settings": {
-            "contenido": "<p>Puedes solicitar <strong>acceso</strong> a tus datos, su <strong>rectificación</strong> o <strong>cancelación</strong>, u <strong>oponerte</strong> a su uso.</p>",
-            "gris": false,
-            "lh": 165,
-            "fs": 15,
-            "espacio_parrafos": 12,
-            "espacio_abajo": 10,
-            "espacio_lista": 4,
-            "m_fs": 13,
-            "m_espacio_parrafos": 10,
-            "m_espacio_abajo": 9,
-            "m_espacio_lista": 4
-          }
-        },
-        "pasos_9CtWfF": {
-          "type": "pasos",
-          "settings": {
-            "contenido": "<ol><li>Envía tu solicitud a <a href=\"mailto:hola@albercasy.mx\">hola@albercasy.mx</a>.</li><li>Incluye tu nombre completo, una copia de tu identificación oficial, una descripción clara de tu solicitud y un medio para responderte.</li><li>Puedes solicitar el formato ARCO por el mismo medio.</li></ol>",
+            "contenido": "<p>Solicita tu factura a tu asesor <strong>al concluir tu compra</strong>. No procede después de 24 horas.</p>",
             "lh": 160,
-            "separacion_circulo": 12,
+            "radio": 12,
             "fs": 15,
-            "circulo": 30,
-            "espacio_pasos": 10,
-            "espacio_abajo": 12,
-            "m_fs": 13,
-            "m_circulo": 25,
-            "m_espacio_pasos": 10,
-            "m_espacio_abajo": 10
-          }
-        },
-        "divisor_wMCCjJ": {
-          "type": "divisor",
-          "settings": {
-            "alineacion": "completo",
-            "ancho": 100,
-            "grosor": 1,
-            "color": "#e7e1d4",
-            "espacio_arriba": 40,
-            "espacio_abajo": 40,
-            "m_espacio_arriba": 30,
-            "m_espacio_abajo": 30
-          }
-        },
-        "encabezado_KyhCJr": {
-          "type": "encabezado",
-          "settings": {
-            "numero": "07",
-            "titulo": "Cambios a este aviso",
-            "ancla": "",
-            "mayusculas": true,
-            "con_serif": false,
-            "fw_titulo": "500",
-            "ls_titulo": 20,
-            "mostrar_linea": true,
-            "largo_linea": 50,
-            "fs_numero": 40,
-            "fs_titulo": 18,
-            "espacio_arriba": 0,
             "espacio_abajo": 15,
-            "m_fs_numero": 30,
-            "m_fs_titulo": 13,
-            "m_espacio_arriba": 0,
-            "m_espacio_abajo": 14
-          }
-        },
-        "texto_iGrtNx": {
-          "type": "texto",
-          "settings": {
-            "contenido": "<p>Si actualizamos este aviso, publicaremos la nueva versión en esta página con su fecha de actualización&nbsp;</p>",
-            "gris": false,
-            "lh": 165,
-            "fs": 15,
-            "espacio_parrafos": 12,
-            "espacio_abajo": 10,
-            "espacio_lista": 4,
-            "m_fs": 13,
-            "m_espacio_parrafos": 10,
-            "m_espacio_abajo": 9,
-            "m_espacio_lista": 4
-          }
-        },
-        "divisor_EkU9VE": {
-          "type": "divisor",
-          "settings": {
-            "alineacion": "completo",
-            "ancho": 100,
-            "grosor": 1,
-            "color": "#e7e1d4",
-            "espacio_arriba": 40,
-            "espacio_abajo": 40,
-            "m_espacio_arriba": 30,
-            "m_espacio_abajo": 30
-          }
-        },
-        "encabezado_cDUmqW": {
-          "type": "encabezado",
-          "settings": {
-            "numero": "08",
-            "titulo": "Contacto",
-            "ancla": "",
-            "mayusculas": true,
-            "con_serif": false,
-            "fw_titulo": "500",
-            "ls_titulo": 20,
-            "mostrar_linea": true,
-            "largo_linea": 50,
-            "fs_numero": 40,
-            "fs_titulo": 18,
-            "espacio_arriba": 0,
-            "espacio_abajo": 15,
-            "m_fs_numero": 30,
-            "m_fs_titulo": 13,
-            "m_espacio_arriba": 0,
-            "m_espacio_abajo": 14
-          }
-        },
-        "texto_GVWJTK": {
-          "type": "texto",
-          "settings": {
-            "contenido": "<p>Si tienes dudas sobre este aviso o sobre el uso de tus datos:</p>",
-            "gris": false,
-            "lh": 165,
-            "fs": 15,
-            "espacio_parrafos": 12,
-            "espacio_abajo": 10,
-            "espacio_lista": 4,
-            "m_fs": 13,
-            "m_espacio_parrafos": 10,
-            "m_espacio_abajo": 9,
-            "m_espacio_lista": 4
-          }
-        },
-        "contacto_94NJkw": {
-          "type": "contacto",
-          "settings": {
-            "etiqueta_1": "Correo",
-            "valor_1": "<p><a href=\"mailto:hola@albercasy.mx\">hola@albercasy.mx</a></p>",
-            "etiqueta_2": "Teléfono y WhatsApp",
-            "valor_2": "<p><a href=\"tel:+523126890164\">+52 312 689 0164</a></p><p><a href=\"https://wa.me/523122015705\">WhatsApp +52 312 201 5705</a></p>",
-            "etiqueta_3": "Domicilio",
-            "valor_3": "<p>Edificio A, Av. Constitución 2080-Local 07, Residencial Hacienda el Volantin, 28017 Colima, Col.</p>",
-            "horario": "",
-            "radio": 15,
-            "fs_etiqueta": 14,
-            "fs_horario": 15,
-            "lh": 160,
-            "fs": 15,
-            "espacio_etiqueta": 6,
-            "espacio_abajo": 14,
-            "espacio_tarjetas": 10,
-            "espacio_horario": 0,
-            "relleno_v": 20,
+            "relleno_v": 15,
             "relleno_h": 20,
+            "espacio_parrafos": 10,
             "m_fs": 13,
-            "m_espacio_etiqueta": 6,
-            "m_espacio_abajo": 10,
-            "m_espacio_tarjetas": 10,
-            "m_espacio_horario": 0,
-            "m_relleno_v": 15,
-            "m_relleno_h": 15
+            "m_espacio_abajo": 12,
+            "m_relleno_v": 12,
+            "m_relleno_h": 15,
+            "m_espacio_parrafos": 10
           }
         },
         "subtitulo_jnJad3": {
           "type": "subtitulo",
           "settings": {
-            "texto": "Finalidades secundarias",
+            "texto": "Datos que necesitamos",
             "fw": "700",
             "fs": 15,
             "espacio_arriba": 5,
@@ -682,53 +576,20 @@
             "m_espacio_abajo": 10
           }
         },
-        "texto_rKPXUp": {
+        "texto_8DrTVh": {
           "type": "texto",
           "settings": {
-            "contenido": "<p>Horario: lunes a viernes de 9:00 a 14:00 y de 15:00 a 18:00 h.</p>",
+            "contenido": "<ul><li>Nombre completo o razón social.</li><li>Domicilio fiscal completo: calle, colonia, municipio o alcaldía, estado y código postal.</li><li>Uso del CFDI (adquisición de mercancía, gastos generales, construcción o por definir).</li><li>Forma de pago.</li><li>Correo electrónico.</li></ul><p>Una vez emitida, la factura no puede modificarse ni reemitirse. Se emite tal como el pedido: no podemos cambiar descripciones, usar otros conceptos ni indicar un método de pago distinto al real.</p>",
             "gris": false,
             "lh": 165,
             "fs": 15,
             "espacio_parrafos": 12,
             "espacio_abajo": 10,
             "espacio_lista": 4,
-            "m_fs": 12,
+            "m_fs": 13,
             "m_espacio_parrafos": 10,
             "m_espacio_abajo": 9,
             "m_espacio_lista": 4
-          }
-        },
-        "cierre_GKHaUk": {
-          "type": "cierre",
-          "settings": {
-            "titulo": "En Albercas y Punto cuidamos tu privacidad",
-            "texto": "<p>El uso de nuestro sitio implica su conocimiento del contenido de este Aviso de Privacidad. Nos reservamos el derecho de modificar este aviso. Los cambios se notificarán en nuestra página web o vía correo electrónico, si así lo requiere la ley.</p>",
-            "boton_texto": "",
-            "boton_enlace": "",
-            "radio": 20,
-            "lh": 150,
-            "boton_alto": 32,
-            "boton_relleno": 30,
-            "boton_fs": 15,
-            "boton_radio": 8,
-            "fs_titulo": 20,
-            "fs": 15,
-            "espacio_arriba": 50,
-            "espacio_abajo": 10,
-            "espacio_titulo": 8,
-            "espacio_parrafos": 0,
-            "espacio_boton": 16,
-            "relleno_v": 24,
-            "relleno_h": 24,
-            "m_fs_titulo": 18,
-            "m_fs": 13,
-            "m_espacio_arriba": 40,
-            "m_espacio_abajo": 10,
-            "m_espacio_titulo": 8,
-            "m_espacio_parrafos": 0,
-            "m_espacio_boton": 14,
-            "m_relleno_v": 20,
-            "m_relleno_h": 20
           }
         }
       },
@@ -745,26 +606,19 @@
         "divisor_tieLRV",
         "encabezado_kCL6UB",
         "pasos_qTEyiz",
+        "alerta_eUg4fi",
         "divisor_QC3xQD",
         "encabezado_ARGE4A",
         "texto_3pPBP7",
         "divisor_hdGrn4",
         "encabezado_whjGD9",
         "texto_zhtttC",
+        "banco_mT9drm",
         "divisor_agF6mK",
         "encabezado_emxRUa",
-        "texto_8DrTVh",
-        "pasos_9CtWfF",
-        "divisor_wMCCjJ",
-        "encabezado_KyhCJr",
-        "texto_iGrtNx",
-        "divisor_EkU9VE",
-        "encabezado_cDUmqW",
-        "texto_GVWJTK",
-        "contacto_94NJkw",
+        "alerta_zxiGkH",
         "subtitulo_jnJad3",
-        "texto_rKPXUp",
-        "cierre_GKHaUk"
+        "texto_8DrTVh"
       ],
       "name": "Políticas AyP",
       "settings": {
