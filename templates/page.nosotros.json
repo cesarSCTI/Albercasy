@@ -355,155 +355,6 @@
         "bgco": "#d7bd60"
       }
     },
-    "equipo_slider_9N9QDd": {
-      "type": "equipo-slider",
-      "blocks": {
-        "member_KKtBHx": {
-          "type": "member",
-          "settings": {
-            "image": "shopify://shop_images/7_b1f5c219-6264-42c1-832d-af06055245d6.png",
-            "name": "Andrea Mendoza",
-            "role": "",
-            "link": ""
-          }
-        },
-        "member_hJCbVM": {
-          "type": "member",
-          "settings": {
-            "image": "shopify://shop_images/5_eede8d68-7257-440d-bb75-48a0152e0ea4.png",
-            "name": "Brianda Valdovinos",
-            "role": "",
-            "link": ""
-          }
-        },
-        "member_3e9VbE": {
-          "type": "member",
-          "settings": {
-            "image": "shopify://shop_images/4_b9c32281-cfd0-4fb3-a75d-376da9d139df.png",
-            "name": "Fernanda Carrillo",
-            "role": "",
-            "link": ""
-          }
-        },
-        "member_pBBqHy": {
-          "type": "member",
-          "settings": {
-            "image": "shopify://shop_images/8_027b82ca-6574-4f38-8885-cf64e795dfe4.png",
-            "name": "Rosa Silva",
-            "role": "",
-            "link": ""
-          }
-        },
-        "member_eRVePz": {
-          "type": "member",
-          "settings": {
-            "image": "shopify://shop_images/9_0f8bba7f-0cdb-49da-8442-29e6f507338d.png",
-            "name": "Sujey Díaz",
-            "role": "",
-            "link": ""
-          }
-        },
-        "member_pRVhHy": {
-          "type": "member",
-          "settings": {
-            "image": "shopify://shop_images/2_6e0befbf-5ada-47d6-9149-b5008a2b19e1.png",
-            "name": "Fátima Vergara",
-            "role": "",
-            "link": ""
-          }
-        },
-        "member_n7FHzC": {
-          "type": "member",
-          "settings": {
-            "image": "shopify://shop_images/3_3c3c1355-8489-4dbd-8ad0-9b4ec669c01f.png",
-            "name": "Mariana Navarrete",
-            "role": "",
-            "link": ""
-          }
-        },
-        "member_qWQWmm": {
-          "type": "member",
-          "settings": {
-            "image": "shopify://shop_images/6_9908cdba-001e-4a65-b498-f58ce1d8db16.png",
-            "name": "Elizabeth Espiritu",
-            "role": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "member_KKtBHx",
-        "member_hJCbVM",
-        "member_3e9VbE",
-        "member_pBBqHy",
-        "member_eRVePz",
-        "member_pRVhHy",
-        "member_n7FHzC",
-        "member_qWQWmm"
-      ],
-      "name": "Equipo / Slider",
-      "settings": {
-        "bg_color": "#ffffff",
-        "container_width": 1200,
-        "padding_top_desktop": 64,
-        "padding_bottom_desktop": 28,
-        "padding_side_desktop": 32,
-        "padding_top_mobile": 40,
-        "padding_bottom_mobile": 12,
-        "padding_side_mobile": 16,
-        "header_align": "center",
-        "eyebrow": "¿Quiénes somos?",
-        "eyebrow_size": 14,
-        "eyebrow_spacing": 4,
-        "eyebrow_color": "#c9a961",
-        "show_eyebrow_lines": true,
-        "eyebrow_line_width": 60,
-        "title": "Nuestro equipo",
-        "title_highlight": "",
-        "highlight_new_line": true,
-        "highlight_italic": false,
-        "title_font": "serif",
-        "title_weight": "600",
-        "title_size_desktop": 52,
-        "title_size_mobile": 34,
-        "title_color": "#1a1a1a",
-        "highlight_color": "#c9a961",
-        "subtitle": "Asesoría especializada en cada proyecto.",
-        "subtitle_size_desktop": 19,
-        "subtitle_size_mobile": 16,
-        "subtitle_max_width": 500,
-        "subtitle_color": "#555555",
-        "header_margin_desktop": 40,
-        "header_margin_mobile": 24,
-        "per_view_desktop": 4,
-        "per_view_mobile": 2,
-        "gap_desktop": 24,
-        "gap_mobile": 12,
-        "autoplay": true,
-        "autoplay_speed": 6,
-        "image_ratio": "4 / 5",
-        "image_position": "top",
-        "image_radius": 12,
-        "image_hover_zoom": true,
-        "card_align": "center",
-        "name_size_desktop": 19,
-        "name_size_mobile": 16,
-        "name_weight": "600",
-        "name_color": "#1a1a1a",
-        "role_size_desktop": 16,
-        "role_size_mobile": 14,
-        "role_color": "#666666",
-        "show_dots": true,
-        "dot_size": 10,
-        "dot_color": "#d9d9e3",
-        "dot_active_color": "#c9a961",
-        "show_arrows_desktop": false,
-        "show_arrows_mobile": false,
-        "arrow_color": "#1a1a1a",
-        "arrow_bg_color": "#ffffff",
-        "arrow_border_color": "#c9a961"
-      }
-    },
     "equipo_slider_JfHmPA": {
       "type": "equipo-slider",
       "blocks": {
@@ -590,7 +441,6 @@
         "member_p6Bhee",
         "member_xBR9tM"
       ],
-      "disabled": true,
       "name": "Equipo / Slider",
       "settings": {
         "bg_color": "#ffffff",
@@ -1196,7 +1046,6 @@
     "2317a475-48a9-4962-954b-0c4d19d34cd5",
     "753a643e-3a53-449b-a894-8f2bf31d7311",
     "7db15780-caaa-45ed-9984-a872340ad279",
-    "equipo_slider_9N9QDd",
     "equipo_slider_JfHmPA",
     "valores_tarjeta_3HgPEA",
     "f8b7f111-ad69-4b4b-b6e6-dd2b5185501a",
